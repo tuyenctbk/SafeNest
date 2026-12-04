@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Iniciar sesión con Google</string>
     <string name="auth_continue_google">Continuar con Google</string>
     <string name="auth_signing_in">Iniciando sesión con Google…</string>
-    <string name="auth_privacy_badge_1">IA 100% en el dispositivo — los chats nunca salen del teléfono</string>
+    <string name="auth_privacy_badge_1" formatted="false">IA 100% en el dispositivo — los chats nunca salen del teléfono</string>
     <string name="auth_privacy_badge_2">VPN DNS local sin costo con SafeSearch</string>
     <string name="auth_privacy_badge_3">Reglas parentales sincronizadas &amp; alertas redactadas</string>
     <string name="auth_error_cd">Error de inicio de sesión</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Eliminar perfil</string>
     <string name="dialog_keep_profile">Conservar perfil</string>
     <string name="privacy_disclosure_cd">Aviso de privacidad</string>
-    <string name="privacy_guarantee_note">Garantía de privacidad: Todo análisis de texto con IA y filtrado de dominios DNS se ejecuta 100% localmente en este dispositivo.</string>
+    <string name="privacy_guarantee_note" formatted="false">Garantía de privacidad: Todo análisis de texto con IA y filtrado de dominios DNS se ejecuta 100% localmente en este dispositivo.</string>
     <string name="action_not_now">Ahora no</string>
     <string name="vpn_disclosure_title">Aviso de VPN DNS Local</string>
     <string name="vpn_disclosure_body">SafeNest usa Android VpnService localmente en este dispositivo para inspeccionar consultas DNS (puerto 53) y bloquear sitios para adultos, apuestas, malware o restringidos por los padres.
@@ -699,7 +699,7 @@
     <string name="ai_coach_action_open_limits">Abrir límites por categoría</string>
     <string name="ai_coach_action_open_blocked_sites">Abrir sitios bloqueados</string>
     <string name="ai_coach_settings_title">Motor IA y Plan BYOK</string>
-    <string name="ai_coach_settings_intro">El coach local de SafeNest es 100 % gratis y sin conexión. Opcionalmente añade tu propia clave API de Gemini con tope diario y respaldo automático.</string>
+    <string name="ai_coach_settings_intro" formatted="false">El coach local de SafeNest es 100 % gratis y sin conexión. Opcionalmente añade tu propia clave API de Gemini con tope diario y respaldo automático.</string>
     <string name="ai_coach_mode_section_label">Modo del motor IA</string>
     <string name="ai_coach_mode_free_option">Local Gratis ($0)</string>
     <string name="ai_coach_mode_byok_option">Nube BYOK + Respaldo</string>
@@ -855,7 +855,7 @@
     <string name="onboard_page2_pill_3">Resumen semanal</string>
     <string name="onboard_page2_image_cd">Ilustración de estudio equilibrado, descanso nocturno y hábitos digitales sanos</string>
     <string name="onboard_page3_title">Asistente de seguridad privado en el dispositivo</string>
-    <string name="onboard_page3_body">Detecta alertas de riesgo localmente, consulta dudas de crianza digital en privado y elige sincronización en la nube o modo privado 100 % local.</string>
+    <string name="onboard_page3_body" formatted="false">Detecta alertas de riesgo localmente, consulta dudas de crianza digital en privado y elige sincronización en la nube o modo privado 100 % local.</string>
     <string name="onboard_page3_pill_1">IA privada local</string>
     <string name="onboard_page3_pill_2">Protección con PIN</string>
     <string name="onboard_page3_pill_3">Modo nube o local</string>
@@ -865,9 +865,9 @@
     <string name="insights_duration_h">%1$dh</string>
     <string name="vpn_session_name">Proxy DNS local de SafeNest</string>
     <string name="auth_continue_local_device">Continuar en privado en el dispositivo</string>
-    <string name="auth_local_device_hint">Sin cuenta • DNS, reglas y seguridad IA 100% en el dispositivo</string>
+    <string name="auth_local_device_hint" formatted="false">Sin cuenta • DNS, reglas y seguridad IA 100% en el dispositivo</string>
     <string name="auth_local_mode_badge">Modo privado en el dispositivo</string>
     <string name="auth_switch_account_mode">Cambiar cuenta / modo</string>
     <string name="shield_privacy_policy_button">Ver política de privacidad</string>
-    <string name="banner_privacy_policy_note">DNS y seguridad IA 100% en el dispositivo • Sin anuncios • Sin venta de datos.</string>
+    <string name="banner_privacy_policy_note" formatted="false">DNS y seguridad IA 100% en el dispositivo • Sin anuncios • Sin venta de datos.</string>
 </resources>

@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">ลงชื่อเข้าใช้ด้วย Google</string>
     <string name="auth_continue_google">ดำเนินการต่อด้วย Google</string>
     <string name="auth_signing_in">กำลังลงชื่อเข้าใช้ด้วย Google…</string>
-    <string name="auth_privacy_badge_1">AI บนอุปกรณ์ 100% — แชทไม่เคยออกจากโทรศัพท์</string>
+    <string name="auth_privacy_badge_1" formatted="false">AI บนอุปกรณ์ 100% — แชทไม่เคยออกจากโทรศัพท์</string>
     <string name="auth_privacy_badge_2">VPN DNS ท้องถิ่นฟรีพร้อม SafeSearch</string>
     <string name="auth_privacy_badge_3">ซิงค์กฎผู้ปกครองบนคลาวด์พร้อมการแจ้งเตือนที่ปกปิดข้อมูลส่วนตัว</string>
     <string name="auth_error_cd">ข้อผิดพลาดการลงชื่อเข้าใช้</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">ลบโปรไฟล์</string>
     <string name="dialog_keep_profile">เก็บโปรไฟล์ไว้</string>
     <string name="privacy_disclosure_cd">คำชี้แจงความเป็นส่วนตัว</string>
-    <string name="privacy_guarantee_note">รับประกันความเป็นส่วนตัว: การวิเคราะห์ข้อความ AI และการตรวจสอบโดเมน DNS ทำงานบนอุปกรณ์นี้ 100%</string>
+    <string name="privacy_guarantee_note" formatted="false">รับประกันความเป็นส่วนตัว: การวิเคราะห์ข้อความ AI และการตรวจสอบโดเมน DNS ทำงานบนอุปกรณ์นี้ 100%</string>
     <string name="action_not_now">ไม่ใช่ตอนนี้</string>
     <string name="vpn_disclosure_title">คำชี้แจง VPN DNS ท้องถิ่น</string>
     <string name="vpn_disclosure_body">SafeNest ใช้ Android VpnService บนอุปกรณ์นี้เพื่อตรวจสอบคำขอโดเมน DNS (พอร์ต 53) และบล็อกเว็บไซต์สำหรับผู้ใหญ่ การพนัน มัลแวร์ หรือเว็บที่ผู้ปกครองบล็อก
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">เปิดขีดจำกัดหมวดหมู่</string>
     <string name="ai_coach_action_open_blocked_sites">เปิดเว็บไซต์ที่ถูกบล็อก</string>
     <string name="ai_coach_settings_title">ระบบ AI และแผน BYOK</string>
-    <string name="ai_coach_settings_intro">โค้ช AI บนเครื่องของ SafeNest ใช้งานฟรี 100% และออฟไลน์ สามารถเพิ่ม Gemini API Key ส่วนตัวพร้อมโควตารายวันและระบบสำรองอัตโนมัติได้</string>
+    <string name="ai_coach_settings_intro" formatted="false">โค้ช AI บนเครื่องของ SafeNest ใช้งานฟรี 100% และออฟไลน์ สามารถเพิ่ม Gemini API Key ส่วนตัวพร้อมโควตารายวันและระบบสำรองอัตโนมัติได้</string>
     <string name="ai_coach_mode_section_label">โหมดระบบ AI</string>
     <string name="ai_coach_mode_free_option">บนเครื่องฟรี ($0)</string>
     <string name="ai_coach_mode_byok_option">คลาวด์ BYOK + สำรอง</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">สรุปรายสัปดาห์</string>
     <string name="onboard_page2_image_cd">ภาพประกอบความสมดุลระหว่างการเรียน เวลานอน และการใช้หน้าจออย่างเหมาะสม</string>
     <string name="onboard_page3_title">โค้ชความปลอดภัยส่วนตัวในเครื่อง</string>
-    <string name="onboard_page3_body">ตรวจจับการแจ้งเตือนเสี่ยงบนอุปกรณ์โดยตรง ปรึกษาคำถามดูแลลูกแบบส่วนตัว และเลือกซิงก์คลาวด์หรือโหมดส่วนตัวในเครื่อง 100% ได้ทุกเมื่อ</string>
+    <string name="onboard_page3_body" formatted="false">ตรวจจับการแจ้งเตือนเสี่ยงบนอุปกรณ์โดยตรง ปรึกษาคำถามดูแลลูกแบบส่วนตัว และเลือกซิงก์คลาวด์หรือโหมดส่วนตัวในเครื่อง 100% ได้ทุกเมื่อ</string>
     <string name="onboard_page3_pill_1">AI ส่วนตัวในเครื่อง</string>
     <string name="onboard_page3_pill_2">ล็อก PIN ผู้ปกครอง</string>
     <string name="onboard_page3_pill_3">โหมดคลาวด์หรือในเครื่อง</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$dชม.</string>
     <string name="vpn_session_name">พร็อกซี DNS ในเครื่อง SafeNest</string>
     <string name="auth_continue_local_device">ใช้งานแบบส่วนตัวบนอุปกรณ์</string>
-    <string name="auth_local_device_hint">ไม่ต้องใช้บัญชี • DNS กฎ และความปลอดภัย AI ในเครื่อง 100%</string>
+    <string name="auth_local_device_hint" formatted="false">ไม่ต้องใช้บัญชี • DNS กฎ และความปลอดภัย AI ในเครื่อง 100%</string>
     <string name="auth_local_mode_badge">โหมดส่วนตัวบนอุปกรณ์</string>
     <string name="auth_switch_account_mode">สลับบัญชี / โหมด</string>
     <string name="shield_privacy_policy_button">ดูนโยบายความเป็นส่วนตัว</string>
-    <string name="banner_privacy_policy_note">DNS และความปลอดภัย AI ในเครื่อง 100% • ไม่มีโฆษณา • ไม่ขายข้อมูล</string>
+    <string name="banner_privacy_policy_note" formatted="false">DNS และความปลอดภัย AI ในเครื่อง 100% • ไม่มีโฆษณา • ไม่ขายข้อมูล</string>
 </resources>

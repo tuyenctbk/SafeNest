@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Googleでサインイン</string>
     <string name="auth_continue_google">Googleで続行</string>
     <string name="auth_signing_in">Googleでサインイン中…</string>
-    <string name="auth_privacy_badge_1">100%端末内AI — チャット内容は端末外へ送信されません</string>
+    <string name="auth_privacy_badge_1" formatted="false">100%端末内AI — チャット内容は端末外へ送信されません</string>
     <string name="auth_privacy_badge_2">SafeSearch対応の無料ローカルDNS VPN</string>
     <string name="auth_privacy_badge_3">保護者ルール同期 &amp; 個人情報マスク済みアラート</string>
     <string name="auth_error_cd">サインインエラー</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">プロフィールを削除</string>
     <string name="dialog_keep_profile">残す</string>
     <string name="privacy_disclosure_cd">プライバシー開示</string>
-    <string name="privacy_guarantee_note">プライバシー保証: すべてのAIテキスト解析とDNSドメイン検査は100%この端末内でローカル実行されます。</string>
+    <string name="privacy_guarantee_note" formatted="false">プライバシー保証: すべてのAIテキスト解析とDNSドメイン検査は100%この端末内でローカル実行されます。</string>
     <string name="action_not_now">今はしない</string>
     <string name="vpn_disclosure_title">ローカルDNS VPNに関する開示</string>
     <string name="vpn_disclosure_body">SafeNestは端末内でAndroid VpnServiceを使用し、DNS要求（ポート53）を検査して成人向け・ギャンブル・マルウェア・保護者指定サイトを遮断します。
@@ -699,7 +699,7 @@
     <string name="ai_coach_action_open_limits">カテゴリ制限を開く</string>
     <string name="ai_coach_action_open_blocked_sites">ブロック済みサイトを開く</string>
     <string name="ai_coach_settings_title">AIエンジンとBYOKプラン</string>
-    <string name="ai_coach_settings_intro">SafeNestの端末内AIコーチは完全無料・オフラインで動作します。必要に応じて個人のGemini APIキーを日次上限と自動フォールバック付きで追加できます。</string>
+    <string name="ai_coach_settings_intro" formatted="false">SafeNestの端末内AIコーチは完全無料・オフラインで動作します。必要に応じて個人のGemini APIキーを日次上限と自動フォールバック付きで追加できます。</string>
     <string name="ai_coach_mode_section_label">AIエンジンモード</string>
     <string name="ai_coach_mode_free_option">端末内無料 ($0)</string>
     <string name="ai_coach_mode_byok_option">BYOKクラウド + フォールバック</string>
@@ -855,7 +855,7 @@
     <string name="onboard_page2_pill_3">週間レポート</string>
     <string name="onboard_page2_image_cd">学習と就寝時間、健康的な画面利用のバランスを示すイラスト</string>
     <string name="onboard_page3_title">端末内プライベート安全コーチ</string>
-    <string name="onboard_page3_body">危険な通知を端末内で検知し、安全相談もプライベートに対応。クラウド同期と100%ローカルモードをいつでも選べます。</string>
+    <string name="onboard_page3_body" formatted="false">危険な通知を端末内で検知し、安全相談もプライベートに対応。クラウド同期と100%ローカルモードをいつでも選べます。</string>
     <string name="onboard_page3_pill_1">端末内プライベートAI</string>
     <string name="onboard_page3_pill_2">保護者PIN保護</string>
     <string name="onboard_page3_pill_3">クラウド／ローカル選択</string>
@@ -865,9 +865,9 @@
     <string name="insights_duration_h">%1$d時間</string>
     <string name="vpn_session_name">SafeNest ローカルDNSプロキシ</string>
     <string name="auth_continue_local_device">端末内でプライベートに続行</string>
-    <string name="auth_local_device_hint">アカウント不要 • 100%端末内のDNS・ルール・AI安全機能</string>
+    <string name="auth_local_device_hint" formatted="false">アカウント不要 • 100%端末内のDNS・ルール・AI安全機能</string>
     <string name="auth_local_mode_badge">端末内プライベートモード</string>
     <string name="auth_switch_account_mode">アカウント / モード切替</string>
     <string name="shield_privacy_policy_button">プライバシーポリシーを見る</string>
-    <string name="banner_privacy_policy_note">100%端末内DNS・AI保護 • 広告なし • データ販売なし。</string>
+    <string name="banner_privacy_policy_note" formatted="false">100%端末内DNS・AI保護 • 広告なし • データ販売なし。</string>
 </resources>

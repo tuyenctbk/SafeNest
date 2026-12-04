@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Entrar com o Google</string>
     <string name="auth_continue_google">Continuar com o Google</string>
     <string name="auth_signing_in">Entrando com o Google…</string>
-    <string name="auth_privacy_badge_1">IA 100% local — conversas nunca saem do celular</string>
+    <string name="auth_privacy_badge_1" formatted="false">IA 100% local — conversas nunca saem do celular</string>
     <string name="auth_privacy_badge_2">VPN DNS local sem custo com SafeSearch</string>
     <string name="auth_privacy_badge_3">Regras parentais sincronizadas &amp; alertas anonimizados</string>
     <string name="auth_error_cd">Erro de login</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Remover perfil</string>
     <string name="dialog_keep_profile">Manter perfil</string>
     <string name="privacy_disclosure_cd">Aviso de privacidade</string>
-    <string name="privacy_guarantee_note">Garantia de privacidade: Toda análise de texto por IA e inspeção DNS roda 100% localmente neste dispositivo.</string>
+    <string name="privacy_guarantee_note" formatted="false">Garantia de privacidade: Toda análise de texto por IA e inspeção DNS roda 100% localmente neste dispositivo.</string>
     <string name="action_not_now">Agora não</string>
     <string name="vpn_disclosure_title">Aviso de VPN DNS Local</string>
     <string name="vpn_disclosure_body">O SafeNest usa o Android VpnService localmente neste dispositivo para inspecionar consultas DNS (porta 53) e bloquear sites adultos, de apostas, malware ou bloqueados pelos pais.
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">Abrir limites por categoria</string>
     <string name="ai_coach_action_open_blocked_sites">Abrir sites bloqueados</string>
     <string name="ai_coach_settings_title">Motor IA e Plano BYOK</string>
-    <string name="ai_coach_settings_intro">O Coach IA local do SafeNest funciona 100% grátis e offline. Opcionalmente adicione sua chave API pessoal do Gemini com limite diário e fallback automático.</string>
+    <string name="ai_coach_settings_intro" formatted="false">O Coach IA local do SafeNest funciona 100% grátis e offline. Opcionalmente adicione sua chave API pessoal do Gemini com limite diário e fallback automático.</string>
     <string name="ai_coach_mode_section_label">Modo do Motor IA</string>
     <string name="ai_coach_mode_free_option">Local Grátis ($0)</string>
     <string name="ai_coach_mode_byok_option">Nuvem BYOK + Fallback</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">Insights semanais</string>
     <string name="onboard_page2_image_cd">Ilustração de estudo equilibrado, hora de dormir e hábitos digitais saudáveis</string>
     <string name="onboard_page3_title">Assistente de segurança privado local</string>
-    <string name="onboard_page3_body">Detecte alertas de risco localmente, tire dúvidas sobre segurança familiar com privacidade e escolha sincronização na nuvem ou modo 100% local.</string>
+    <string name="onboard_page3_body" formatted="false">Detecte alertas de risco localmente, tire dúvidas sobre segurança familiar com privacidade e escolha sincronização na nuvem ou modo 100% local.</string>
     <string name="onboard_page3_pill_1">IA privada no dispositivo</string>
     <string name="onboard_page3_pill_2">Proteção por PIN</string>
     <string name="onboard_page3_pill_3">Modo nuvem ou local</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$dh</string>
     <string name="vpn_session_name">Proxy DNS local SafeNest</string>
     <string name="auth_continue_local_device">Continuar com privacidade no dispositivo</string>
-    <string name="auth_local_device_hint">Sem conta • DNS, regras e segurança de IA 100% no dispositivo</string>
+    <string name="auth_local_device_hint" formatted="false">Sem conta • DNS, regras e segurança de IA 100% no dispositivo</string>
     <string name="auth_local_mode_badge">Modo privado no dispositivo</string>
     <string name="auth_switch_account_mode">Trocar conta / modo</string>
     <string name="shield_privacy_policy_button">Ver política de privacidade</string>
-    <string name="banner_privacy_policy_note">DNS e segurança de IA 100% no dispositivo • Sem anúncios • Sem venda de dados.</string>
+    <string name="banner_privacy_policy_note" formatted="false">DNS e segurança de IA 100% no dispositivo • Sem anúncios • Sem venda de dados.</string>
 </resources>

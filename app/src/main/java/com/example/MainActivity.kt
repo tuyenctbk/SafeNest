@@ -313,7 +313,11 @@ private fun SafeNestMainShell(
                 val db = if (useCloud) {
                     val databaseId = app.getString(R.string.firestore_database_id).trim()
                     runCatching {
-                        FirebaseFirestore.getInstance(databaseId)
+                        if (databaseId.isBlank() || databaseId == "(default)") {
+                            FirebaseFirestore.getInstance()
+                        } else {
+                            FirebaseFirestore.getInstance(databaseId)
+                        }
                     }.getOrNull()
                 } else {
                     null
@@ -381,7 +385,9 @@ private fun SafeNestMainShell(
             secondaryScreen = SecondaryScreen.USAGE_INSIGHTS
         }
     }
-    BackHandler(enabled = secondaryScreen != SecondaryScreen.NONE || currentTab != SafeNestTab.HOME) {
+    BackHandler(
+        enabled = !showOnboardingReplay && (secondaryScreen != SecondaryScreen.NONE || currentTab != SafeNestTab.HOME)
+    ) {
         if (secondaryScreen != SecondaryScreen.NONE) {
             secondaryScreen = SecondaryScreen.NONE
         } else {
@@ -417,18 +423,18 @@ private fun SafeNestMainShell(
     }
 
     // Keep live modal context synced so delayed auto-prompts never fire or count impressions behind another dialog
-    LaunchedEffect(showAddChildDialog, pendingDisclosure, pinModalMode) {
-        val hasOpenModal = showAddChildDialog || pendingDisclosure != null || pinModalMode != null
+    LaunchedEffect(showAddChildDialog, pendingDisclosure, pinModalMode, showOnboardingReplay) {
+        val hasOpenModal = showAddChildDialog || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
         viewModel.updateUiPromptContext(
             hasOpenModal = hasOpenModal,
-            isOnBlockingFlow = pinModalMode != null || pendingDisclosure != null
+            isOnBlockingFlow = pinModalMode != null || pendingDisclosure != null || showOnboardingReplay
         )
     }
 
     // Evaluate optional app update only after each session has settled (never at cold start)
     LaunchedEffect(currentUserId, sessionVersion) {
         delay(16_000L)
-        val hasOpenModal = showAddChildDialog || pendingDisclosure != null || pinModalMode != null
+        val hasOpenModal = showAddChildDialog || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
         viewModel.onSessionSettled(hasOpenModal = hasOpenModal)
     }
 
@@ -493,7 +499,7 @@ private fun SafeNestMainShell(
     val hasParentPin = !parentProfile?.pinHash.isNullOrBlank()
     val isChildMode = parentProfile?.childModeEnabled == true
 
-    // Child Guard Lock Mode Overlay
+    // Child Guard Lock Mode & Onboarding Replay Exclusive Overlays
     if (isChildMode) {
         ChildGuardModeScreen(
             activeChild = activeChild,
@@ -502,6 +508,11 @@ private fun SafeNestMainShell(
                 pinErrorText = null
                 pinModalMode = PinModalMode.UNLOCK_PARENT_MODE
             }
+        )
+    } else if (showOnboardingReplay) {
+        OnboardingScreen(
+            isReplay = true,
+            onFinish = { showOnboardingReplay = false }
         )
     } else {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -902,13 +913,6 @@ private fun SafeNestMainShell(
         }
     }
 
-    if (showOnboardingReplay) {
-        OnboardingScreen(
-            isReplay = true,
-            onFinish = { showOnboardingReplay = false }
-        )
-    }
-
     // Add Child Profile Modal
     if (showAddChildDialog) {
         AddChildDialog(
@@ -1042,6 +1046,7 @@ private fun SafeNestMainShell(
 
     // Smart Auto-Popup Host (Update / Rate / Share) — suppressed if any higher-priority modal or Child Guard is active
     val canDisplayEngagementPrompt = !isChildMode &&
+        !showOnboardingReplay &&
         !showAddChildDialog &&
         pendingDisclosure == null &&
         pinModalMode == null

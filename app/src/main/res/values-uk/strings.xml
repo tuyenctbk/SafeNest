@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Увійти через Google</string>
     <string name="auth_continue_google">Продовжити з Google</string>
     <string name="auth_signing_in">Вхід через Google…</string>
-    <string name="auth_privacy_badge_1">100% локальний ШІ — чати ніколи не залишають телефон</string>
+    <string name="auth_privacy_badge_1" formatted="false">100% локальний ШІ — чати ніколи не залишають телефон</string>
     <string name="auth_privacy_badge_2">Безкоштовний локальний DNS VPN із SafeSearch</string>
     <string name="auth_privacy_badge_3">Хмарна синхронізація правил батьків та знеособлені сповіщення</string>
     <string name="auth_error_cd">Помилка входу</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Видалити профіль</string>
     <string name="dialog_keep_profile">Залишити профіль</string>
     <string name="privacy_disclosure_cd">Повідомлення про приватність</string>
-    <string name="privacy_guarantee_note">Гарантія приватності: весь ШІ-аналіз тексту та перевірка DNS-доменів виконуються на 100% локально на цьому пристрої.</string>
+    <string name="privacy_guarantee_note" formatted="false">Гарантія приватності: весь ШІ-аналіз тексту та перевірка DNS-доменів виконуються на 100% локально на цьому пристрої.</string>
     <string name="action_not_now">Не зараз</string>
     <string name="vpn_disclosure_title">Повідомлення про локальний DNS VPN</string>
     <string name="vpn_disclosure_body">SafeNest використовує Android VpnService локально на цьому пристрої для перевірки DNS-запитів (порт 53) і блокування сайтів 18+, азартних ігор, шкідливих або заблокованих батьками ресурсів.
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">Відкрити ліміти категорій</string>
     <string name="ai_coach_action_open_blocked_sites">Відкрити заблоковані сайти</string>
     <string name="ai_coach_settings_title">Рушій ШІ та план BYOK</string>
-    <string name="ai_coach_settings_intro">Локальний ШІ-наставник SafeNest працює на 100% безкоштовно й офлайн. За бажанням додайте власний ключ Gemini API для глибокого хмарного аналізу та перевірки скріншотів із денним лімітом і авторезервом.</string>
+    <string name="ai_coach_settings_intro" formatted="false">Локальний ШІ-наставник SafeNest працює на 100% безкоштовно й офлайн. За бажанням додайте власний ключ Gemini API для глибокого хмарного аналізу та перевірки скріншотів із денним лімітом і авторезервом.</string>
     <string name="ai_coach_mode_section_label">Режим рушія ШІ</string>
     <string name="ai_coach_mode_free_option">Локально безкоштовно ($0)</string>
     <string name="ai_coach_mode_byok_option">Хмара BYOK + резерв</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">Тижневі звіти</string>
     <string name="onboard_page2_image_cd">Ілюстрація збалансованого навчання, сну та здорових цифрових звичок</string>
     <string name="onboard_page3_title">Приватний ШІ-наставник на пристрої</string>
-    <string name="onboard_page3_body">Виявляйте ризикові сповіщення локально, ставте запитання про безпеку приватно та обирайте хмарну синхронізацію або 100% локальний режим у будь-який час.</string>
+    <string name="onboard_page3_body" formatted="false">Виявляйте ризикові сповіщення локально, ставте запитання про безпеку приватно та обирайте хмарну синхронізацію або 100% локальний режим у будь-який час.</string>
     <string name="onboard_page3_pill_1">Приватний локальний ШІ</string>
     <string name="onboard_page3_pill_2">Захист PIN-кодом</string>
     <string name="onboard_page3_pill_3">Хмарний або локальний</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$dгод</string>
     <string name="vpn_session_name">Локальний DNS-проксі SafeNest</string>
     <string name="auth_continue_local_device">Продовжити приватно на пристрої</string>
-    <string name="auth_local_device_hint">Без акаунта • 100% локальний DNS, правила та ШІ-захист</string>
+    <string name="auth_local_device_hint" formatted="false">Без акаунта • 100% локальний DNS, правила та ШІ-захист</string>
     <string name="auth_local_mode_badge">Локальний приватний режим</string>
     <string name="auth_switch_account_mode">Змінити акаунт / режим</string>
     <string name="shield_privacy_policy_button">Переглянути політику конфіденційності</string>
-    <string name="banner_privacy_policy_note">100% локальний DNS і ШІ-захист • Без реклами • Без продажу даних.</string>
+    <string name="banner_privacy_policy_note" formatted="false">100% локальний DNS і ШІ-захист • Без реклами • Без продажу даних.</string>
 </resources>

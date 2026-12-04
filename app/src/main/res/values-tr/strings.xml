@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Google ile oturum aç</string>
     <string name="auth_continue_google">Google ile devam et</string>
     <string name="auth_signing_in">Google ile oturum açılıyor…</string>
-    <string name="auth_privacy_badge_1">%100 Cihaz İçi AI — sohbetler telefondan asla ayrılmaz</string>
+    <string name="auth_privacy_badge_1" formatted="false">%100 Cihaz İçi AI — sohbetler telefondan asla ayrılmaz</string>
     <string name="auth_privacy_badge_2">SafeSearch destekli ücretsiz Yerel DNS VPN</string>
     <string name="auth_privacy_badge_3">Bulut senkronlu ebeveyn kuralları &amp; gizlilik maskeli uyarılar</string>
     <string name="auth_error_cd">Oturum Açma Hatası</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Profili Kaldır</string>
     <string name="dialog_keep_profile">Profili Koru</string>
     <string name="privacy_disclosure_cd">Gizlilik Bildirimi</string>
-    <string name="privacy_guarantee_note">Gizlilik Garantisi: Tüm AI metin analizleri ve DNS alan adı denetimleri bu cihazda %100 yerel olarak çalışır.</string>
+    <string name="privacy_guarantee_note" formatted="false">Gizlilik Garantisi: Tüm AI metin analizleri ve DNS alan adı denetimleri bu cihazda %100 yerel olarak çalışır.</string>
     <string name="action_not_now">Şimdi Değil</string>
     <string name="vpn_disclosure_title">Yerel DNS VPN Bildirimi</string>
     <string name="vpn_disclosure_body">SafeNest, yalnızca DNS alan adı isteklerini (port 53) incelemek ve yetişkin, kumar, zararlı yazılım veya ebeveyn tarafından engellenen siteleri engellemek için bu cihazda yerel olarak Android VpnService kullanır.
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">Kategori Sınırlarını Aç</string>
     <string name="ai_coach_action_open_blocked_sites">Engellenen Web Sitelerini Aç</string>
     <string name="ai_coach_settings_title">Yapay Zeka Motoru ve BYOK Planı</string>
-    <string name="ai_coach_settings_intro">SafeNest\'in cihaz içi Yapay Zeka Koçu %100 ücretsiz ve çevrimdışı çalışır. İsteğe bağlı olarak derin bulut koçluğu ve ekran görüntüsü analizi için kendi kişisel Gemini API anahtarınızı günlük bütçe sınırı ve otomatik yedekleme ile ekleyebilirsiniz.</string>
+    <string name="ai_coach_settings_intro" formatted="false">SafeNest\'in cihaz içi Yapay Zeka Koçu %100 ücretsiz ve çevrimdışı çalışır. İsteğe bağlı olarak derin bulut koçluğu ve ekran görüntüsü analizi için kendi kişisel Gemini API anahtarınızı günlük bütçe sınırı ve otomatik yedekleme ile ekleyebilirsiniz.</string>
     <string name="ai_coach_mode_section_label">Yapay Zeka Motor Modu</string>
     <string name="ai_coach_mode_free_option">Cihaz İçi Ücretsiz ($0)</string>
     <string name="ai_coach_mode_byok_option">BYOK Bulut + Yedekleme</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">Haftalık İçgörüler</string>
     <string name="onboard_page2_image_cd">Dengeli çalışma, uyku vakti ve sağlıklı ekran alışkanlıkları illüstrasyonu</string>
     <string name="onboard_page3_title">Cihaz İçi Gizli Güvenlik Koçu</string>
-    <string name="onboard_page3_body">Riskli bildirimleri yerel olarak yakalayın, ebeveynlik güvenliği sorularını gizlice sorun ve dilediğinizde Bulut Senkronizasyonu veya yüzde 100 Yerel Gizli Modu seçin.</string>
+    <string name="onboard_page3_body" formatted="false">Riskli bildirimleri yerel olarak yakalayın, ebeveynlik güvenliği sorularını gizlice sorun ve dilediğinizde Bulut Senkronizasyonu veya yüzde 100 Yerel Gizli Modu seçin.</string>
     <string name="onboard_page3_pill_1">Cihaz İçi Gizli AI</string>
     <string name="onboard_page3_pill_2">Ebeveyn PIN Koruması</string>
     <string name="onboard_page3_pill_3">Bulut veya Yerel Mod</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$dsa</string>
     <string name="vpn_session_name">SafeNest Yerel DNS Proxy</string>
     <string name="auth_continue_local_device">Cihazda Gizli Olarak Devam Et</string>
-    <string name="auth_local_device_hint">Hesap gerekmez • Cihazda tam yerel DNS, kurallar ve AI güvenliği</string>
+    <string name="auth_local_device_hint" formatted="false">Hesap gerekmez • Cihazda tam yerel DNS, kurallar ve AI güvenliği</string>
     <string name="auth_local_mode_badge">Cihaz İçi Gizli Mod</string>
     <string name="auth_switch_account_mode">Hesap / Mod Değiştir</string>
     <string name="shield_privacy_policy_button">Gizlilik Politikasını Görüntüle</string>
-    <string name="banner_privacy_policy_note">Cihaz içi tam yerel DNS ve AI güvenliği • Reklamsız • Veri satışı yok.</string>
+    <string name="banner_privacy_policy_note" formatted="false">Cihaz içi tam yerel DNS ve AI güvenliği • Reklamsız • Veri satışı yok.</string>
 </resources>

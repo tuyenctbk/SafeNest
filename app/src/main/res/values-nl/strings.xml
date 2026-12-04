@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Inloggen met Google</string>
     <string name="auth_continue_google">Doorgaan met Google</string>
     <string name="auth_signing_in">Inloggen met Google…</string>
-    <string name="auth_privacy_badge_1">100% On-Device AI — chats verlaten de telefoon nooit</string>
+    <string name="auth_privacy_badge_1" formatted="false">100% On-Device AI — chats verlaten de telefoon nooit</string>
     <string name="auth_privacy_badge_2">Gratis lokale DNS-VPN met SafeSearch</string>
     <string name="auth_privacy_badge_3">Cloud-gesynchroniseerde ouderregels &amp; geanonimiseerde meldingen</string>
     <string name="auth_error_cd">Inlogfout</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Profiel verwijderen</string>
     <string name="dialog_keep_profile">Profiel behouden</string>
     <string name="privacy_disclosure_cd">Privacyverklaring</string>
-    <string name="privacy_guarantee_note">Privacygarantie: alle AI-tekstanalyse en DNS-domeininspectie draaien 100% lokaal op dit apparaat.</string>
+    <string name="privacy_guarantee_note" formatted="false">Privacygarantie: alle AI-tekstanalyse en DNS-domeininspectie draaien 100% lokaal op dit apparaat.</string>
     <string name="action_not_now">Niet nu</string>
     <string name="vpn_disclosure_title">Verklaring Lokale DNS-VPN</string>
     <string name="vpn_disclosure_body">SafeNest gebruikt Android VpnService lokaal op dit apparaat om DNS-domeinverzoeken (poort 53) te controleren en websites voor volwassenen, gokken, malware of door ouders geblokkeerde sites te blokkeren.
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">Open categorielimieten</string>
     <string name="ai_coach_action_open_blocked_sites">Open geblokkeerde sites</string>
     <string name="ai_coach_settings_title">AI-Engine &amp; BYOK-Plan</string>
-    <string name="ai_coach_settings_intro">De lokale AI-coach van SafeNest werkt 100% gratis en offline. Voeg optioneel uw eigen persoonlijke Gemini API-sleutel toe met daglimiet en automatische terugval.</string>
+    <string name="ai_coach_settings_intro" formatted="false">De lokale AI-coach van SafeNest werkt 100% gratis en offline. Voeg optioneel uw eigen persoonlijke Gemini API-sleutel toe met daglimiet en automatische terugval.</string>
     <string name="ai_coach_mode_section_label">AI-Engine Modus</string>
     <string name="ai_coach_mode_free_option">Lokaal Gratis ($0)</string>
     <string name="ai_coach_mode_byok_option">BYOK Cloud + Terugval</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">Weekoverzichten</string>
     <string name="onboard_page2_image_cd">Illustratie van gebalanceerd leren, bedtijd en gezonde schermgewoonten</string>
     <string name="onboard_page3_title">Privé veiligheidscoach op het apparaat</string>
-    <string name="onboard_page3_body">Detecteer risicomeldingen lokaal, stel opvoedvragen privé en kies op elk moment voor Cloud-sync of 100% lokale privémodus.</string>
+    <string name="onboard_page3_body" formatted="false">Detecteer risicomeldingen lokaal, stel opvoedvragen privé en kies op elk moment voor Cloud-sync of 100% lokale privémodus.</string>
     <string name="onboard_page3_pill_1">Lokale privé-AI</string>
     <string name="onboard_page3_pill_2">Ouder-PIN-slot</string>
     <string name="onboard_page3_pill_3">Cloud- of lokale modus</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$du</string>
     <string name="vpn_session_name">SafeNest lokale DNS-proxy</string>
     <string name="auth_continue_local_device">Privé doorgaan op apparaat</string>
-    <string name="auth_local_device_hint">Geen account nodig • 100% lokale DNS, regels &amp; AI-veiligheid</string>
+    <string name="auth_local_device_hint" formatted="false">Geen account nodig • 100% lokale DNS, regels &amp; AI-veiligheid</string>
     <string name="auth_local_mode_badge">Lokale privémodus</string>
     <string name="auth_switch_account_mode">Account / modus wisselen</string>
     <string name="shield_privacy_policy_button">Privacybeleid bekijken</string>
-    <string name="banner_privacy_policy_note">100% lokale DNS &amp; AI-veiligheid • Geen advertenties • Geen dataverkoop.</string>
+    <string name="banner_privacy_policy_note" formatted="false">100% lokale DNS &amp; AI-veiligheid • Geen advertenties • Geen dataverkoop.</string>
 </resources>

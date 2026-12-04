@@ -27,9 +27,13 @@ class FamilyRepository(
     private val auth: FirebaseAuth = Firebase.auth
 ) : SafeNestRepository {
     constructor(context: Context) : this(
-        FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id).trim()
-        )
+        context.applicationContext.getString(R.string.firestore_database_id).trim().let { dbId ->
+            if (dbId.isBlank() || dbId == "(default)") {
+                FirebaseFirestore.getInstance()
+            } else {
+                FirebaseFirestore.getInstance(dbId)
+            }
+        }
     )
 
     private fun requireUserId(expectedUid: String? = null): String {
@@ -206,9 +210,45 @@ class FamilyRepository(
         return try {
             val uid = requireUserId(userId)
             require(childId.isNotBlank()) { "Child ID must not be blank" }
-            val sanitized = updates.toMutableMap().apply {
-                this["updatedAt"] = FieldValue.serverTimestamp()
+            val sanitized = mutableMapOf<String, Any>()
+            updates.forEach { (key, rawValue) ->
+                when (key) {
+                    "name" -> (rawValue as? String)?.trim()?.takeIf { it.isNotEmpty() }?.take(40)
+                        ?.let { sanitized[key] = it }
+                    "age" -> (rawValue as? Number)?.toLong()?.coerceIn(3L, 18L)
+                        ?.let { sanitized[key] = it }
+                    "deviceModel" -> (rawValue as? String)?.trim()?.takeIf { it.isNotEmpty() }?.take(60)
+                        ?.let { sanitized[key] = it }
+                    "avatarColor" -> (rawValue as? String)?.takeIf { it in VALID_AVATAR_COLORS }
+                        ?.let { sanitized[key] = it }
+                    "dailyLimitMin" -> (rawValue as? Number)?.toLong()?.coerceIn(15L, 720L)
+                        ?.let { sanitized[key] = it }
+                    "bedtimeStart", "bedtimeEnd" -> (rawValue as? String)?.takeIf { TIME_REGEX.matches(it) }
+                        ?.let { sanitized[key] = it }
+                    "downtimePaused",
+                    "safeSearchEnabled",
+                    "aiProtectionEnabled",
+                    "vpnFilterEnabled",
+                    "blockAdult",
+                    "blockGambling",
+                    "blockMalware",
+                    "blockSocial" -> (rawValue as? Boolean)?.let { sanitized[key] = it }
+                    "customBlockedDomains", "blockedAppPackages" -> {
+                        val cleanedList = (rawValue as? List<*>)
+                            ?.filterIsInstance<String>()
+                            ?.map { it.trim() }
+                            ?.filter { it.isNotEmpty() }
+                            ?.distinct()
+                            ?.take(50)
+                            ?.map { it.take(120) }
+                        if (cleanedList != null) {
+                            sanitized[key] = cleanedList
+                        }
+                    }
+                }
             }
+            if (sanitized.isEmpty()) return Result.success(Unit)
+            sanitized["updatedAt"] = FieldValue.serverTimestamp()
             db.collection("users").document(uid)
                 .collection("children").document(childId)
                 .update(sanitized)
@@ -502,5 +542,6 @@ class FamilyRepository(
     private companion object {
         val TIME_REGEX = Regex("^([01][0-9]|2[0-3]):[0-5][0-9]$")
         val DATE_REGEX = Regex("^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
+        val VALID_AVATAR_COLORS = setOf("TEAL", "AMBER", "CORAL", "INDIGO", "SAGE")
     }
 }

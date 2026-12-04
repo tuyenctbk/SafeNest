@@ -356,12 +356,25 @@ class DeviceProtectionChecker(private val context: Context) {
 
         while (events.hasNextEvent()) {
             events.getNextEvent(event)
+            val ts = event.timeStamp.coerceIn(windowStart, windowEnd)
+            val evType = event.eventType
+            val isScreenOffOrShutdown =
+                (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && evType == UsageEvents.Event.SCREEN_NON_INTERACTIVE) ||
+                    (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && evType == UsageEvents.Event.DEVICE_SHUTDOWN)
+            if (isScreenOffOrShutdown) {
+                activeStartByPkg.forEach { (activePkg, startedAt) ->
+                    if (ts > startedAt) {
+                        durationByPkg[activePkg] = (durationByPkg[activePkg] ?: 0L) + (ts - startedAt)
+                    }
+                }
+                activeStartByPkg.clear()
+                continue
+            }
             val pkg = event.packageName ?: continue
             if (pkg in excludedPkgs) continue
             if (launcherPkgs.isNotEmpty() && pkg !in launcherPkgs) continue
-            val ts = event.timeStamp.coerceIn(windowStart, windowEnd)
             @Suppress("DEPRECATION")
-            when (event.eventType) {
+            when (evType) {
                 UsageEvents.Event.ACTIVITY_RESUMED,
                 UsageEvents.Event.MOVE_TO_FOREGROUND -> {
                     activeStartByPkg.putIfAbsent(pkg, ts)

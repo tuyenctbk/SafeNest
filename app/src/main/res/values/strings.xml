@@ -23,12 +23,12 @@
     <string name="auth_continue_google">Continue with Google</string>
     <string name="auth_signing_in">Signing in with Google…</string>
     <string name="auth_continue_local_device">Continue Privately on Device</string>
-    <string name="auth_local_device_hint">No account required • 100% on-device DNS, rules &amp; AI safety</string>
+    <string name="auth_local_device_hint" formatted="false">No account required • 100% on-device DNS, rules &amp; AI safety</string>
     <string name="auth_local_mode_badge">On-Device Private Mode</string>
     <string name="auth_switch_account_mode">Switch Account / Mode</string>
     <string name="shield_privacy_policy_button">View Privacy Policy</string>
-    <string name="banner_privacy_policy_note">100% on-device DNS &amp; AI safety • Zero ads • Zero data selling.</string>
-    <string name="auth_privacy_badge_1">100% On-Device AI — chats never leave the phone</string>
+    <string name="banner_privacy_policy_note" formatted="false">100% on-device DNS &amp; AI safety • Zero ads • Zero data selling.</string>
+    <string name="auth_privacy_badge_1" formatted="false">100% On-Device AI — chats never leave the phone</string>
     <string name="auth_privacy_badge_2">Zero-cost Local DNS VPN with SafeSearch</string>
     <string name="auth_privacy_badge_3">Cloud-synced parent rules &amp; redacted alerts</string>
     <string name="auth_error_cd">Sign-In Error</string>
@@ -265,7 +265,7 @@
     <string name="dialog_confirm_remove">Remove Profile</string>
     <string name="dialog_keep_profile">Keep Profile</string>
     <string name="privacy_disclosure_cd">Privacy Disclosure</string>
-    <string name="privacy_guarantee_note">Privacy Guarantee: All AI text analysis and DNS domain inspection run 100% locally on this device.</string>
+    <string name="privacy_guarantee_note" formatted="false">Privacy Guarantee: All AI text analysis and DNS domain inspection run 100% locally on this device.</string>
     <string name="action_not_now">Not Now</string>
     <string name="vpn_disclosure_title">Local DNS VPN Disclosure</string>
     <string name="vpn_disclosure_body">SafeNest uses Android VpnService locally on this device to inspect DNS domain requests (port 53) and block adult, gambling, malware, or parent-blocked websites.
@@ -707,7 +707,7 @@
     <string name="ai_coach_action_open_limits">Open Category Limits</string>
     <string name="ai_coach_action_open_blocked_sites">Open Blocked Websites</string>
     <string name="ai_coach_settings_title">AI Engine &amp; BYOK Plan</string>
-    <string name="ai_coach_settings_intro">SafeNest\'s on-device AI Coach works 100% free and offline. Optionally add your own personal Gemini API key for deep cloud coaching and screenshot vision, with a daily budget cap and automatic fallback.</string>
+    <string name="ai_coach_settings_intro" formatted="false">SafeNest\'s on-device AI Coach works 100% free and offline. Optionally add your own personal Gemini API key for deep cloud coaching and screenshot vision, with a daily budget cap and automatic fallback.</string>
     <string name="ai_coach_mode_section_label">AI Engine Mode</string>
     <string name="ai_coach_mode_free_option">On-Device Free ($0)</string>
     <string name="ai_coach_mode_byok_option">BYOK Cloud + Fallback</string>
@@ -864,7 +864,7 @@
     <string name="onboard_page2_pill_3">Weekly Insights</string>
     <string name="onboard_page2_image_cd">Illustration of balanced study, bedtime, and healthy screen-time habits</string>
     <string name="onboard_page3_title">Private On-Device Safety Coach</string>
-    <string name="onboard_page3_body">Catch risky alerts locally, ask parenting safety questions privately, and choose Cloud Sync or 100% Local Private Mode anytime.</string>
+    <string name="onboard_page3_body" formatted="false">Catch risky alerts locally, ask parenting safety questions privately, and choose Cloud Sync or 100% Local Private Mode anytime.</string>
     <string name="onboard_page3_pill_1">Private On-Device AI</string>
     <string name="onboard_page3_pill_2">Parent PIN Guard</string>
     <string name="onboard_page3_pill_3">Cloud or Local Mode</string>

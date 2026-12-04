@@ -296,9 +296,13 @@ class FirestoreQuotaRemoteLedger(
 ) : QuotaRemoteLedger {
 
     constructor(context: Context, period: QuotaPeriod = QuotaPeriod.DAILY) : this(
-        db = FirebaseFirestore.getInstance(
-            context.applicationContext.getString(R.string.firestore_database_id).trim()
-        ),
+        db = context.applicationContext.getString(R.string.firestore_database_id).trim().let { dbId ->
+            if (dbId.isBlank() || dbId == "(default)") {
+                FirebaseFirestore.getInstance()
+            } else {
+                FirebaseFirestore.getInstance(dbId)
+            }
+        },
         period = period
     )
 

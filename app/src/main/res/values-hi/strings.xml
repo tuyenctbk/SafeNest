@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Google से साइन इन करें</string>
     <string name="auth_continue_google">Google के साथ जारी रखें</string>
     <string name="auth_signing_in">Google से साइन इन हो रहा है…</string>
-    <string name="auth_privacy_badge_1">100% ऑन-डिवाइस AI — चैट कभी फ़ोन से बाहर नहीं जाती</string>
+    <string name="auth_privacy_badge_1" formatted="false">100% ऑन-डिवाइस AI — चैट कभी फ़ोन से बाहर नहीं जाती</string>
     <string name="auth_privacy_badge_2">SafeSearch के साथ निःशुल्क लोकल DNS VPN</string>
     <string name="auth_privacy_badge_3">क्लाउड-सिंक अभिभावक नियम और गोपनीयता-सुरक्षित अलर्ट</string>
     <string name="auth_error_cd">साइन-इन त्रुटि</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">प्रोफ़ाइल हटाएं</string>
     <string name="dialog_keep_profile">प्रोफ़ाइल रखें</string>
     <string name="privacy_disclosure_cd">गोपनीयता प्रकटीकरण</string>
-    <string name="privacy_guarantee_note">गोपनीयता गारंटी: सभी AI टेक्स्ट विश्लेषण और DNS डोमेन निरीक्षण इस डिवाइस पर 100% स्थानीय रूप से चलते हैं।</string>
+    <string name="privacy_guarantee_note" formatted="false">गोपनीयता गारंटी: सभी AI टेक्स्ट विश्लेषण और DNS डोमेन निरीक्षण इस डिवाइस पर 100% स्थानीय रूप से चलते हैं।</string>
     <string name="action_not_now">अभी नहीं</string>
     <string name="vpn_disclosure_title">लोकल DNS VPN प्रकटीकरण</string>
     <string name="vpn_disclosure_body">SafeNest केवल DNS डोमेन अनुरोधों (पोर्ट 53) का निरीक्षण करने और वयस्क, जुआ, मैलवेयर या अभिभावक द्वारा अवरुद्ध वेबसाइटों को रोकने के लिए इस डिवाइस पर स्थानीय रूप से Android VpnService का उपयोग करता है।
@@ -699,7 +699,7 @@
     <string name="ai_coach_action_open_limits">श्रेणी सीमाएँ खोलें</string>
     <string name="ai_coach_action_open_blocked_sites">ब्लॉक वेबसाइटें खोलें</string>
     <string name="ai_coach_settings_title">AI इंजन और BYOK प्लान</string>
-    <string name="ai_coach_settings_intro">SafeNest का ऑन-डिवाइस AI कोच 100% निःशुल्क और ऑफ़लाइन काम करता है। दैनिक सीमा और ऑटो-फ़ॉलबैक के साथ वैकल्पिक रूप से अपनी व्यक्तिगत Gemini API कुंजी जोड़ें।</string>
+    <string name="ai_coach_settings_intro" formatted="false">SafeNest का ऑन-डिवाइस AI कोच 100% निःशुल्क और ऑफ़लाइन काम करता है। दैनिक सीमा और ऑटो-फ़ॉलबैक के साथ वैकल्पिक रूप से अपनी व्यक्तिगत Gemini API कुंजी जोड़ें।</string>
     <string name="ai_coach_mode_section_label">AI इंजन मोड</string>
     <string name="ai_coach_mode_free_option">ऑन-डिवाइस फ्री ($0)</string>
     <string name="ai_coach_mode_byok_option">BYOK क्लाउड + फ़ॉलबैक</string>
@@ -855,7 +855,7 @@
     <string name="onboard_page2_pill_3">साप्ताहिक रिपोर्ट</string>
     <string name="onboard_page2_image_cd">संतुलित पढ़ाई, सोने के समय और स्वस्थ स्क्रीन आदतों का चित्रण</string>
     <string name="onboard_page3_title">निजी ऑन-डिवाइस सुरक्षा कोच</string>
-    <string name="onboard_page3_body">जोखिम भरे अलर्ट स्थानीय रूप से पकड़ें, पेरेंटिंग सुरक्षा प्रश्न निजी तौर पर पूछें, और कभी भी क्लाउड सिंक या 100% लोकल प्राइवेट मोड चुनें।</string>
+    <string name="onboard_page3_body" formatted="false">जोखिम भरे अलर्ट स्थानीय रूप से पकड़ें, पेरेंटिंग सुरक्षा प्रश्न निजी तौर पर पूछें, और कभी भी क्लाउड सिंक या 100% लोकल प्राइवेट मोड चुनें।</string>
     <string name="onboard_page3_pill_1">निजी ऑन-डिवाइस AI</string>
     <string name="onboard_page3_pill_2">पेरेंट PIN सुरक्षा</string>
     <string name="onboard_page3_pill_3">क्लाउड या लोकल मोड</string>
@@ -865,9 +865,9 @@
     <string name="insights_duration_h">%1$dघं</string>
     <string name="vpn_session_name">SafeNest लोकल DNS प्रॉक्सी</string>
     <string name="auth_continue_local_device">डिवाइस पर निजी रूप से जारी रखें</string>
-    <string name="auth_local_device_hint">खाते की आवश्यकता नहीं • 100% ऑन-डिवाइस DNS, नियम और AI सुरक्षा</string>
+    <string name="auth_local_device_hint" formatted="false">खाते की आवश्यकता नहीं • 100% ऑन-डिवाइस DNS, नियम और AI सुरक्षा</string>
     <string name="auth_local_mode_badge">ऑन-डिवाइस प्राइवेट मोड</string>
     <string name="auth_switch_account_mode">खाता / मोड बदलें</string>
     <string name="shield_privacy_policy_button">गोपनीयता नीति देखें</string>
-    <string name="banner_privacy_policy_note">100% ऑन-डिवाइस DNS और AI सुरक्षा • कोई विज्ञापन नहीं • कोई डेटा बिक्री नहीं।</string>
+    <string name="banner_privacy_policy_note" formatted="false">100% ऑन-डिवाइस DNS और AI सुरक्षा • कोई विज्ञापन नहीं • कोई डेटा बिक्री नहीं।</string>
 </resources>

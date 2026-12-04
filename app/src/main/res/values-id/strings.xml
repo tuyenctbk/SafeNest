@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Masuk dengan Google</string>
     <string name="auth_continue_google">Lanjutkan dengan Google</string>
     <string name="auth_signing_in">Masuk dengan Google…</string>
-    <string name="auth_privacy_badge_1">AI 100% di Perangkat — obrolan tidak pernah keluar dari ponsel</string>
+    <string name="auth_privacy_badge_1" formatted="false">AI 100% di Perangkat — obrolan tidak pernah keluar dari ponsel</string>
     <string name="auth_privacy_badge_2">VPN DNS Lokal gratis dengan SafeSearch</string>
     <string name="auth_privacy_badge_3">Aturan orang tua tersinkronisasi cloud &amp; peringatan teredaksi</string>
     <string name="auth_error_cd">Kesalahan Masuk</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Hapus Profil</string>
     <string name="dialog_keep_profile">Simpan Profil</string>
     <string name="privacy_disclosure_cd">Pengungkapan Privasi</string>
-    <string name="privacy_guarantee_note">Jaminan Privasi: Semua analisis teks AI dan pemeriksaan domain DNS berjalan 100% secara lokal di perangkat ini.</string>
+    <string name="privacy_guarantee_note" formatted="false">Jaminan Privasi: Semua analisis teks AI dan pemeriksaan domain DNS berjalan 100% secara lokal di perangkat ini.</string>
     <string name="action_not_now">Nanti Saja</string>
     <string name="vpn_disclosure_title">Pengungkapan VPN DNS Lokal</string>
     <string name="vpn_disclosure_body">SafeNest menggunakan Android VpnService secara lokal di perangkat ini untuk memeriksa permintaan domain DNS (port 53) dan memblokir situs dewasa, judi, malware, atau yang diblokir orang tua.
@@ -699,7 +699,7 @@
     <string name="ai_coach_action_open_limits">Buka Batas Kategori</string>
     <string name="ai_coach_action_open_blocked_sites">Buka Situs Diblokir</string>
     <string name="ai_coach_settings_title">Mesin AI &amp; Paket BYOK</string>
-    <string name="ai_coach_settings_intro">Pelatih AI lokal SafeNest berjalan 100% gratis dan offline. Opsional tambahkan kunci API Gemini pribadi Anda dengan batas harian dan fallback otomatis.</string>
+    <string name="ai_coach_settings_intro" formatted="false">Pelatih AI lokal SafeNest berjalan 100% gratis dan offline. Opsional tambahkan kunci API Gemini pribadi Anda dengan batas harian dan fallback otomatis.</string>
     <string name="ai_coach_mode_section_label">Mode Mesin AI</string>
     <string name="ai_coach_mode_free_option">Lokal Gratis ($0)</string>
     <string name="ai_coach_mode_byok_option">Cloud BYOK + Fallback</string>
@@ -855,7 +855,7 @@
     <string name="onboard_page2_pill_3">Wawasan Mingguan</string>
     <string name="onboard_page2_image_cd">Ilustrasi belajar seimbang, jam tidur, dan kebiasaan layar sehat</string>
     <string name="onboard_page3_title">Pelatih Keamanan Privat di Perangkat</string>
-    <string name="onboard_page3_body">Deteksi peringatan berisiko secara lokal, ajukan pertanyaan keamanan keluarga secara privat, dan pilih Sinkronisasi Cloud atau Mode Privat Lokal 100% kapan saja.</string>
+    <string name="onboard_page3_body" formatted="false">Deteksi peringatan berisiko secara lokal, ajukan pertanyaan keamanan keluarga secara privat, dan pilih Sinkronisasi Cloud atau Mode Privat Lokal 100% kapan saja.</string>
     <string name="onboard_page3_pill_1">AI Privat di Perangkat</string>
     <string name="onboard_page3_pill_2">Kunci PIN Orang Tua</string>
     <string name="onboard_page3_pill_3">Mode Cloud atau Lokal</string>
@@ -865,9 +865,9 @@
     <string name="insights_duration_h">%1$dj</string>
     <string name="vpn_session_name">Proxy DNS Lokal SafeNest</string>
     <string name="auth_continue_local_device">Lanjutkan Secara Privat di Perangkat</string>
-    <string name="auth_local_device_hint">Tanpa akun • DNS, aturan &amp; keamanan AI 100% di perangkat</string>
+    <string name="auth_local_device_hint" formatted="false">Tanpa akun • DNS, aturan &amp; keamanan AI 100% di perangkat</string>
     <string name="auth_local_mode_badge">Mode Privat di Perangkat</string>
     <string name="auth_switch_account_mode">Ganti Akun / Mode</string>
     <string name="shield_privacy_policy_button">Lihat Kebijakan Privasi</string>
-    <string name="banner_privacy_policy_note">DNS &amp; keamanan AI 100% di perangkat • Tanpa iklan • Tanpa jual data.</string>
+    <string name="banner_privacy_policy_note" formatted="false">DNS &amp; keamanan AI 100% di perangkat • Tanpa iklan • Tanpa jual data.</string>
 </resources>

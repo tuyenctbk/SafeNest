@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Đăng nhập bằng Google</string>
     <string name="auth_continue_google">Tiếp tục với Google</string>
     <string name="auth_signing_in">Đang đăng nhập bằng Google…</string>
-    <string name="auth_privacy_badge_1">AI 100% trên thiết bị — tin nhắn không bao giờ rời khỏi điện thoại</string>
+    <string name="auth_privacy_badge_1" formatted="false">AI 100% trên thiết bị — tin nhắn không bao giờ rời khỏi điện thoại</string>
     <string name="auth_privacy_badge_2">VPN DNS cục bộ miễn phí tích hợp SafeSearch</string>
     <string name="auth_privacy_badge_3">Đồng bộ quy tắc phụ huynh &amp; cảnh báo đã ẩn danh thông tin nhạy cảm</string>
     <string name="auth_error_cd">Lỗi đăng nhập</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Xóa hồ sơ</string>
     <string name="dialog_keep_profile">Giữ lại hồ sơ</string>
     <string name="privacy_disclosure_cd">Công bố Quyền riêng tư</string>
-    <string name="privacy_guarantee_note">Cam kết Quyền riêng tư: Toàn bộ phân tích văn bản AI và kiểm tra tên miền DNS đều chạy 100% cục bộ trên thiết bị này.</string>
+    <string name="privacy_guarantee_note" formatted="false">Cam kết Quyền riêng tư: Toàn bộ phân tích văn bản AI và kiểm tra tên miền DNS đều chạy 100% cục bộ trên thiết bị này.</string>
     <string name="action_not_now">Để sau</string>
     <string name="vpn_disclosure_title">Công bố VPN DNS Cục bộ</string>
     <string name="vpn_disclosure_body">SafeNest sử dụng Android VpnService cục bộ trên thiết bị này để kiểm tra các yêu cầu tên miền DNS (cổng 53) và chặn trang web người lớn, cờ bạc, mã độc hoặc do cha mẹ chặn.
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">Mở Giới hạn Danh mục</string>
     <string name="ai_coach_action_open_blocked_sites">Mở Trang web Bị chặn</string>
     <string name="ai_coach_settings_title">Động cơ AI &amp; Gói BYOK</string>
-    <string name="ai_coach_settings_intro">Cố vấn AI trên thiết bị của SafeNest hoạt động miễn phí 100% và ngoại tuyến. Bạn có thể tùy chọn thêm khóa Gemini API cá nhân để tư vấn đám mây chuyên sâu và đọc ảnh chụp màn hình, kèm hạn mức mỗi ngày và tự động dự phòng.</string>
+    <string name="ai_coach_settings_intro" formatted="false">Cố vấn AI trên thiết bị của SafeNest hoạt động miễn phí 100% và ngoại tuyến. Bạn có thể tùy chọn thêm khóa Gemini API cá nhân để tư vấn đám mây chuyên sâu và đọc ảnh chụp màn hình, kèm hạn mức mỗi ngày và tự động dự phòng.</string>
     <string name="ai_coach_mode_section_label">Chế độ Động cơ AI</string>
     <string name="ai_coach_mode_free_option">Trên thiết bị Miễn phí ($0)</string>
     <string name="ai_coach_mode_byok_option">Đám mây BYOK + Dự phòng</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">Báo cáo hàng tuần</string>
     <string name="onboard_page2_image_cd">Minh họa học tập cân bằng, giờ ngủ và thói quen dùng màn hình lành mạnh</string>
     <string name="onboard_page3_title">Cố vấn an toàn riêng tư trên thiết bị</string>
-    <string name="onboard_page3_body">Phát hiện cảnh báo rủi ro cục bộ, hỏi đáp an toàn cho trẻ một cách riêng tư và chọn Đồng bộ đám mây hoặc Chế độ riêng tư 100% cục bộ bất cứ lúc nào.</string>
+    <string name="onboard_page3_body" formatted="false">Phát hiện cảnh báo rủi ro cục bộ, hỏi đáp an toàn cho trẻ một cách riêng tư và chọn Đồng bộ đám mây hoặc Chế độ riêng tư 100% cục bộ bất cứ lúc nào.</string>
     <string name="onboard_page3_pill_1">AI riêng tư trên máy</string>
     <string name="onboard_page3_pill_2">Khóa PIN phụ huynh</string>
     <string name="onboard_page3_pill_3">Chế độ Cloud hoặc cục bộ</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$dg</string>
     <string name="vpn_session_name">Proxy DNS cục bộ SafeNest</string>
     <string name="auth_continue_local_device">Tiếp tục riêng tư trên thiết bị</string>
-    <string name="auth_local_device_hint">Không cần tài khoản • DNS, quy tắc &amp; an toàn AI 100% trên thiết bị</string>
+    <string name="auth_local_device_hint" formatted="false">Không cần tài khoản • DNS, quy tắc &amp; an toàn AI 100% trên thiết bị</string>
     <string name="auth_local_mode_badge">Chế độ riêng tư trên thiết bị</string>
     <string name="auth_switch_account_mode">Chuyển tài khoản / chế độ</string>
     <string name="shield_privacy_policy_button">Xem chính sách quyền riêng tư</string>
-    <string name="banner_privacy_policy_note">DNS &amp; an toàn AI 100% trên thiết bị • Không quảng cáo • Không bán dữ liệu.</string>
+    <string name="banner_privacy_policy_note" formatted="false">DNS &amp; an toàn AI 100% trên thiết bị • Không quảng cáo • Không bán dữ liệu.</string>
 </resources>

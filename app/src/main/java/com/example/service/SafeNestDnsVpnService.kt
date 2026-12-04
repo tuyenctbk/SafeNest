@@ -186,68 +186,76 @@ class SafeNestDnsVpnService : VpnService() {
         val packetBuffer = ByteArray(32767)
         val upstreamServers = UPSTREAM_DNS_SERVERS.map { InetAddress.getByName(it) }
 
-        while (serviceScope.isActive && vpnInterface != null) {
-            val length = try {
-                input.read(packetBuffer)
-            } catch (_: Exception) {
-                break
-            }
-            if (length <= 0) continue
+        try {
+            while (serviceScope.isActive && vpnInterface === pfd) {
+                val length = try {
+                    input.read(packetBuffer)
+                } catch (_: Exception) {
+                    break
+                }
+                if (length <= 0) continue
 
-            // Filter strictly for IPv4 UDP packets destined for port 53
-            val udpPacket = Ipv4UdpPacketCodec.parseUdpPacket(
-                buffer = packetBuffer,
-                length = length,
-                expectedDestPort = Ipv4UdpPacketCodec.DNS_PORT
-            ) ?: continue
+                // Filter strictly for IPv4 UDP packets destined for port 53
+                val udpPacket = Ipv4UdpPacketCodec.parseUdpPacket(
+                    buffer = packetBuffer,
+                    length = length,
+                    expectedDestPort = Ipv4UdpPacketCodec.DNS_PORT
+                ) ?: continue
 
-            val question = LocalDnsFilterEngine.parseDnsQuestion(udpPacket.payload) ?: continue
-            val evaluation = LocalDnsFilterEngine.evaluateDomain(
-                rawDomain = question.domain,
-                rules = activeRules,
-                customBlocklist = runtimeBlocklist,
-                categoryLimitBlocklist = categoryLimitBlocklist
-            )
-
-            val logEntry = DnsLogEntry(
-                domain = question.domain,
-                verdict = evaluation.verdict,
-                matchedPattern = evaluation.matchedPattern
-            )
-            _runtimeState.update { state ->
-                val updatedLogs = (listOf(logEntry) + state.recentLogs).take(25)
-                state.copy(
-                    queriesInspected = state.queriesInspected + 1,
-                    queriesBlocked = state.queriesBlocked + if (evaluation.blocked) 1 else 0,
-                    recentLogs = updatedLogs
+                val question = LocalDnsFilterEngine.parseDnsQuestion(udpPacket.payload) ?: continue
+                val evaluation = LocalDnsFilterEngine.evaluateDomain(
+                    rawDomain = question.domain,
+                    rules = activeRules,
+                    customBlocklist = runtimeBlocklist,
+                    categoryLimitBlocklist = categoryLimitBlocklist
                 )
-            }
 
-            if (evaluation.blocked) {
-                _blockedEvents.tryEmit(logEntry)
-                val sinkholePayload = LocalDnsFilterEngine.buildSinkholeResponse(udpPacket.payload, question)
-                writeReplyToTun(output, udpPacket, sinkholePayload)
-            } else {
-                // Non-blocking concurrent upstream forwarding with failover
-                serviceScope.launch {
-                    upstreamConcurrency.withPermit {
-                        val upstreamResponse = forwardDnsWithFailover(udpPacket.payload, upstreamServers)
-                        if (upstreamResponse != null && vpnInterface != null) {
-                            writeReplyToTun(output, udpPacket, upstreamResponse)
+                val logEntry = DnsLogEntry(
+                    domain = question.domain,
+                    verdict = evaluation.verdict,
+                    matchedPattern = evaluation.matchedPattern
+                )
+                _runtimeState.update { state ->
+                    val updatedLogs = (listOf(logEntry) + state.recentLogs).take(25)
+                    state.copy(
+                        queriesInspected = state.queriesInspected + 1,
+                        queriesBlocked = state.queriesBlocked + if (evaluation.blocked) 1 else 0,
+                        recentLogs = updatedLogs
+                    )
+                }
+
+                if (evaluation.blocked) {
+                    _blockedEvents.tryEmit(logEntry)
+                    val sinkholePayload = LocalDnsFilterEngine.buildSinkholeResponse(udpPacket.payload, question)
+                    writeReplyToTun(pfd, output, udpPacket, sinkholePayload)
+                } else {
+                    // Non-blocking concurrent upstream forwarding with failover
+                    serviceScope.launch {
+                        upstreamConcurrency.withPermit {
+                            val upstreamResponse = forwardDnsWithFailover(udpPacket.payload, upstreamServers)
+                            if (upstreamResponse != null && vpnInterface === pfd) {
+                                writeReplyToTun(pfd, output, udpPacket, upstreamResponse)
+                            }
                         }
                     }
                 }
+            }
+        } finally {
+            if (vpnInterface === pfd) {
+                stopVpn()
             }
         }
     }
 
     private fun writeReplyToTun(
+        pfd: ParcelFileDescriptor,
         output: FileOutputStream,
         request: Ipv4UdpPacket,
         dnsPayload: ByteArray
     ) {
         val replyPacket = Ipv4UdpPacketCodec.buildUdpReply(request, dnsPayload)
         synchronized(tunWriteLock) {
+            if (vpnInterface !== pfd) return
             try {
                 output.write(replyPacket)
             } catch (e: Exception) {
@@ -323,11 +331,13 @@ class SafeNestDnsVpnService : VpnService() {
         packetLoopJob = null
         categoryMonitorJob?.cancel()
         categoryMonitorJob = null
-        val pfd = vpnInterface
-        vpnInterface = null
-        try {
-            pfd?.close()
-        } catch (_: Exception) {
+        synchronized(tunWriteLock) {
+            val pfd = vpnInterface
+            vpnInterface = null
+            try {
+                pfd?.close()
+            } catch (_: Exception) {
+            }
         }
         _runtimeState.update { it.copy(running = false) }
         stopForeground(STOP_FOREGROUND_REMOVE)

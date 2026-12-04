@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Zaloguj się przez Google</string>
     <string name="auth_continue_google">Kontynuuj z Google</string>
     <string name="auth_signing_in">Logowanie przez Google…</string>
-    <string name="auth_privacy_badge_1">100% lokalne AI — czaty nigdy nie opuszczają telefonu</string>
+    <string name="auth_privacy_badge_1" formatted="false">100% lokalne AI — czaty nigdy nie opuszczają telefonu</string>
     <string name="auth_privacy_badge_2">Darmowy lokalny VPN DNS z SafeSearch</string>
     <string name="auth_privacy_badge_3">Reguły rodzica w chmurze i zanonimizowane alerty</string>
     <string name="auth_error_cd">Błąd logowania</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Usuń profil</string>
     <string name="dialog_keep_profile">Zachowaj profil</string>
     <string name="privacy_disclosure_cd">Informacja o prywatności</string>
-    <string name="privacy_guarantee_note">Gwarancja prywatności: cała analiza tekstu AI i kontrola domen DNS działają w 100% lokalnie na tym urządzeniu.</string>
+    <string name="privacy_guarantee_note" formatted="false">Gwarancja prywatności: cała analiza tekstu AI i kontrola domen DNS działają w 100% lokalnie na tym urządzeniu.</string>
     <string name="action_not_now">Nie teraz</string>
     <string name="vpn_disclosure_title">Informacja o lokalnym VPN DNS</string>
     <string name="vpn_disclosure_body">SafeNest używa Android VpnService lokalnie na tym urządzeniu do sprawdzania zapytań DNS (port 53) oraz blokowania stron dla dorosłych, hazardowych, złośliwych lub zablokowanych przez rodzica.
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">Otwórz limity kategorii</string>
     <string name="ai_coach_action_open_blocked_sites">Otwórz zablokowane strony</string>
     <string name="ai_coach_settings_title">Silnik AI i Plan BYOK</string>
-    <string name="ai_coach_settings_intro">Lokalny trener AI SafeNest działa w 100% za darmo i offline. Opcjonalnie dodaj własny klucz API Gemini z dziennym limitem i automatycznym powrotem.</string>
+    <string name="ai_coach_settings_intro" formatted="false">Lokalny trener AI SafeNest działa w 100% za darmo i offline. Opcjonalnie dodaj własny klucz API Gemini z dziennym limitem i automatycznym powrotem.</string>
     <string name="ai_coach_mode_section_label">Tryb silnika AI</string>
     <string name="ai_coach_mode_free_option">Lokalnie Gratis (0 $)</string>
     <string name="ai_coach_mode_byok_option">Chmura BYOK + Powrót</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">Raporty tygodniowe</string>
     <string name="onboard_page2_image_cd">Ilustracja równowagi między nauką, snem a zdrowym korzystaniem z ekranu</string>
     <string name="onboard_page3_title">Prywatny trener bezpieczeństwa na urządzeniu</string>
-    <string name="onboard_page3_body">Wykrywaj ryzykowne alerty lokalnie, zadawaj prywatne pytania o bezpieczeństwo i wybieraj chmurę lub w 100% lokalny tryb prywatny.</string>
+    <string name="onboard_page3_body" formatted="false">Wykrywaj ryzykowne alerty lokalnie, zadawaj prywatne pytania o bezpieczeństwo i wybieraj chmurę lub w 100% lokalny tryb prywatny.</string>
     <string name="onboard_page3_pill_1">Prywatna lokalna AI</string>
     <string name="onboard_page3_pill_2">Blokada PIN rodzica</string>
     <string name="onboard_page3_pill_3">Tryb chmury lub lokalny</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$dg</string>
     <string name="vpn_session_name">Lokalne proxy DNS SafeNest</string>
     <string name="auth_continue_local_device">Kontynuuj prywatnie na urządzeniu</string>
-    <string name="auth_local_device_hint">Bez konta • 100% lokalny DNS, reguły i ochrona AI na urządzeniu</string>
+    <string name="auth_local_device_hint" formatted="false">Bez konta • 100% lokalny DNS, reguły i ochrona AI na urządzeniu</string>
     <string name="auth_local_mode_badge">Lokalny tryb prywatny</string>
     <string name="auth_switch_account_mode">Zmień konto / tryb</string>
     <string name="shield_privacy_policy_button">Zobacz politykę prywatności</string>
-    <string name="banner_privacy_policy_note">100% lokalny DNS i ochrona AI • Zero reklam • Zero sprzedaży danych.</string>
+    <string name="banner_privacy_policy_note" formatted="false">100% lokalny DNS i ochrona AI • Zero reklam • Zero sprzedaży danych.</string>
 </resources>

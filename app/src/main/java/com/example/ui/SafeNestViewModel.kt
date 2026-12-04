@@ -1654,6 +1654,11 @@ class SafeNestViewModel(
         return UiState.Error(rootError.message ?: appContext.getString(R.string.error_load_failed, label))
     }
 
+    override fun onCleared() {
+        eventTracker.close()
+        super.onCleared()
+    }
+
     private companion object {
         const val TAG = "SafeNestVM"
         const val STOP_TIMEOUT_MS = 5000L

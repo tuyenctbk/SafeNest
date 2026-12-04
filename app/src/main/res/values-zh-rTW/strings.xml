@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">使用 Google 登入</string>
     <string name="auth_continue_google">使用 Google 繼續</string>
     <string name="auth_signing_in">正在使用 Google 登入…</string>
-    <string name="auth_privacy_badge_1">100% 裝置端 AI — 聊天內容絕不離開手機</string>
+    <string name="auth_privacy_badge_1" formatted="false">100% 裝置端 AI — 聊天內容絕不離開手機</string>
     <string name="auth_privacy_badge_2">零成本本機 DNS VPN，支援安全搜尋</string>
     <string name="auth_privacy_badge_3">雲端同步家長規則 &amp; 去識別化風險警示</string>
     <string name="auth_error_cd">登入錯誤</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">移除設定檔</string>
     <string name="dialog_keep_profile">保留設定檔</string>
     <string name="privacy_disclosure_cd">隱私聲明</string>
-    <string name="privacy_guarantee_note">隱私保證：所有 AI 文字分析與 DNS 網域檢查皆 100% 於本裝置本機執行。</string>
+    <string name="privacy_guarantee_note" formatted="false">隱私保證：所有 AI 文字分析與 DNS 網域檢查皆 100% 於本裝置本機執行。</string>
     <string name="action_not_now">稍後再說</string>
     <string name="vpn_disclosure_title">本機 DNS VPN 說明</string>
     <string name="vpn_disclosure_body">SafeNest 在此裝置上本機使用 Android VpnService 檢查 DNS 網域請求（連接埠 53），以封鎖成人、賭博、惡意軟體或家長封鎖的網站。
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">開啟分類時間限制</string>
     <string name="ai_coach_action_open_blocked_sites">開啟已封鎖網站</string>
     <string name="ai_coach_settings_title">AI 引擎與 BYOK 方案</string>
-    <string name="ai_coach_settings_intro">SafeNest 本機端 AI 教練 100% 免費且可離線運作。您亦可選擇填入個人 Gemini API 金鑰以啟用深度雲端指導與截圖辨識，並搭配每日預算上限與自動備援保護。</string>
+    <string name="ai_coach_settings_intro" formatted="false">SafeNest 本機端 AI 教練 100% 免費且可離線運作。您亦可選擇填入個人 Gemini API 金鑰以啟用深度雲端指導與截圖辨識，並搭配每日預算上限與自動備援保護。</string>
     <string name="ai_coach_mode_section_label">AI 引擎模式</string>
     <string name="ai_coach_mode_free_option">本機免費 ($0)</string>
     <string name="ai_coach_mode_byok_option">BYOK 雲端 + 自動備援</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">每週趨勢報告</string>
     <string name="onboard_page2_image_cd">展現均衡學習、就寢時間與健康螢幕習慣的插圖</string>
     <string name="onboard_page3_title">本機隱私安全教練</string>
-    <string name="onboard_page3_body">於本機即時偵測風險警示、私密諮詢親子安全問題，並可隨時選擇雲端同步或 100% 本機隱私模式。</string>
+    <string name="onboard_page3_body" formatted="false">於本機即時偵測風險警示、私密諮詢親子安全問題，並可隨時選擇雲端同步或 100% 本機隱私模式。</string>
     <string name="onboard_page3_pill_1">裝置端隱私 AI</string>
     <string name="onboard_page3_pill_2">家長 PIN 保護</string>
     <string name="onboard_page3_pill_3">雲端或本機模式</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$d小時</string>
     <string name="vpn_session_name">SafeNest 本機 DNS 代理</string>
     <string name="auth_continue_local_device">在裝置上私密繼續</string>
-    <string name="auth_local_device_hint">無需帳號 • 100% 本機 DNS、規則與 AI 安全防護</string>
+    <string name="auth_local_device_hint" formatted="false">無需帳號 • 100% 本機 DNS、規則與 AI 安全防護</string>
     <string name="auth_local_mode_badge">裝置本機隱私模式</string>
     <string name="auth_switch_account_mode">切換帳號 / 模式</string>
     <string name="shield_privacy_policy_button">檢視隱私權政策</string>
-    <string name="banner_privacy_policy_note">100% 裝置本機 DNS 與 AI 安全 • 零廣告 • 零資料販售。</string>
+    <string name="banner_privacy_policy_note" formatted="false">100% 裝置本機 DNS 與 AI 安全 • 零廣告 • 零資料販售。</string>
 </resources>

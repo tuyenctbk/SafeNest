@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Войти через Google</string>
     <string name="auth_continue_google">Продолжить с Google</string>
     <string name="auth_signing_in">Вход через Google…</string>
-    <string name="auth_privacy_badge_1">100% локальный ИИ — переписки не покидают телефон</string>
+    <string name="auth_privacy_badge_1" formatted="false">100% локальный ИИ — переписки не покидают телефон</string>
     <string name="auth_privacy_badge_2">Бесплатный локальный DNS VPN с SafeSearch</string>
     <string name="auth_privacy_badge_3">Облачная синхронизация правил и обезличенные оповещения</string>
     <string name="auth_error_cd">Ошибка входа</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Удалить профиль</string>
     <string name="dialog_keep_profile">Оставить профиль</string>
     <string name="privacy_disclosure_cd">Раскрытие приватности</string>
-    <string name="privacy_guarantee_note">Гарантия приватности: весь ИИ-анализ текста и проверка DNS-доменов выполняются на 100% локально на этом устройстве.</string>
+    <string name="privacy_guarantee_note" formatted="false">Гарантия приватности: весь ИИ-анализ текста и проверка DNS-доменов выполняются на 100% локально на этом устройстве.</string>
     <string name="action_not_now">Не сейчас</string>
     <string name="vpn_disclosure_title">Раскрытие локального DNS VPN</string>
     <string name="vpn_disclosure_body">SafeNest использует Android VpnService локально на этом устройстве для проверки DNS-запросов (порт 53) и блокировки сайтов 18+, азартных игр, вредоносных или заблокированных родителями ресурсов.
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">Открыть лимиты категорий</string>
     <string name="ai_coach_action_open_blocked_sites">Открыть заблокированные сайты</string>
     <string name="ai_coach_settings_title">ИИ-движок и план BYOK</string>
-    <string name="ai_coach_settings_intro">Локальный ИИ-коуч SafeNest работает полностью бесплатно и офлайн. При желании добавьте личный API-ключ Gemini с дневным лимитом и авто-резервом.</string>
+    <string name="ai_coach_settings_intro" formatted="false">Локальный ИИ-коуч SafeNest работает полностью бесплатно и офлайн. При желании добавьте личный API-ключ Gemini с дневным лимитом и авто-резервом.</string>
     <string name="ai_coach_mode_section_label">Режим ИИ-движка</string>
     <string name="ai_coach_mode_free_option">Локально Бесплатно ($0)</string>
     <string name="ai_coach_mode_byok_option">Облако BYOK + Резерв</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">Недельные отчёты</string>
     <string name="onboard_page2_image_cd">Иллюстрация гармоничной учёбы, сна и здоровых цифровых привычек</string>
     <string name="onboard_page3_title">Приватный ИИ-наставник на устройстве</string>
-    <string name="onboard_page3_body">Обнаруживайте рискованные уведомления локально, задавайте вопросы о безопасности приватно и выбирайте облако или 100% локальный режим в любой момент.</string>
+    <string name="onboard_page3_body" formatted="false">Обнаруживайте рискованные уведомления локально, задавайте вопросы о безопасности приватно и выбирайте облако или 100% локальный режим в любой момент.</string>
     <string name="onboard_page3_pill_1">Приватный локальный ИИ</string>
     <string name="onboard_page3_pill_2">Защита PIN-кодом</string>
     <string name="onboard_page3_pill_3">Облачный или локальный</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$dч</string>
     <string name="vpn_session_name">Локальный DNS-прокси SafeNest</string>
     <string name="auth_continue_local_device">Продолжить приватно на устройстве</string>
-    <string name="auth_local_device_hint">Без аккаунта • 100% локальный DNS, правила и ИИ-защита</string>
+    <string name="auth_local_device_hint" formatted="false">Без аккаунта • 100% локальный DNS, правила и ИИ-защита</string>
     <string name="auth_local_mode_badge">Локальный приватный режим</string>
     <string name="auth_switch_account_mode">Сменить аккаунт / режим</string>
     <string name="shield_privacy_policy_button">Политика конфиденциальности</string>
-    <string name="banner_privacy_policy_note">100% локальный DNS и ИИ-защита • Без рекламы • Без продажи данных.</string>
+    <string name="banner_privacy_policy_note" formatted="false">100% локальный DNS и ИИ-защита • Без рекламы • Без продажи данных.</string>
 </resources>

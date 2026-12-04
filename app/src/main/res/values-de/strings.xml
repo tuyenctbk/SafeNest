@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">Mit Google anmelden</string>
     <string name="auth_continue_google">Mit Google fortfahren</string>
     <string name="auth_signing_in">Anmeldung mit Google…</string>
-    <string name="auth_privacy_badge_1">100 % lokale KI — Chats verlassen niemals das Smartphone</string>
+    <string name="auth_privacy_badge_1" formatted="false">100 % lokale KI — Chats verlassen niemals das Smartphone</string>
     <string name="auth_privacy_badge_2">Kostenloses lokales DNS-VPN mit SafeSearch</string>
     <string name="auth_privacy_badge_3">Cloud-synchronisierte Elternregeln &amp; geschwärzte Warnungen</string>
     <string name="auth_error_cd">Anmeldefehler</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">Profil entfernen</string>
     <string name="dialog_keep_profile">Profil behalten</string>
     <string name="privacy_disclosure_cd">Datenschutzhinweis</string>
-    <string name="privacy_guarantee_note">Datenschutzgarantie: Alle KI-Textanalysen und DNS-Domainprüfungen laufen zu 100 % lokal auf diesem Gerät.</string>
+    <string name="privacy_guarantee_note" formatted="false">Datenschutzgarantie: Alle KI-Textanalysen und DNS-Domainprüfungen laufen zu 100 % lokal auf diesem Gerät.</string>
     <string name="action_not_now">Nicht jetzt</string>
     <string name="vpn_disclosure_title">Hinweis zum lokalen DNS-VPN</string>
     <string name="vpn_disclosure_body">SafeNest nutzt Android VpnService lokal auf diesem Gerät, um DNS-Anfragen (Port 53) zu prüfen und Websites für Erwachsene, Glücksspiel, Malware oder durch Eltern gesperrte Seiten zu blockieren.
@@ -699,7 +699,7 @@
     <string name="ai_coach_action_open_limits">Kategorielimits öffnen</string>
     <string name="ai_coach_action_open_blocked_sites">Blockierte Websites öffnen</string>
     <string name="ai_coach_settings_title">KI-Engine &amp; BYOK-Plan</string>
-    <string name="ai_coach_settings_intro">Der On-Device-KI-Coach von SafeNest läuft 100 % kostenlos und offline. Optional können Sie Ihren eigenen Gemini-API-Schlüssel mit Tageslimit und Auto-Fallback hinzufügen.</string>
+    <string name="ai_coach_settings_intro" formatted="false">Der On-Device-KI-Coach von SafeNest läuft 100 % kostenlos und offline. Optional können Sie Ihren eigenen Gemini-API-Schlüssel mit Tageslimit und Auto-Fallback hinzufügen.</string>
     <string name="ai_coach_mode_section_label">KI-Engine-Modus</string>
     <string name="ai_coach_mode_free_option">On-Device Gratis ($0)</string>
     <string name="ai_coach_mode_byok_option">BYOK-Cloud + Fallback</string>
@@ -855,7 +855,7 @@
     <string name="onboard_page2_pill_3">Wochenberichte</string>
     <string name="onboard_page2_image_cd">Illustration zu ausgewogenem Lernen, Schlafenszeit und gesunder Mediennutzung</string>
     <string name="onboard_page3_title">Privater Sicherheits-Coach auf dem Gerät</string>
-    <string name="onboard_page3_body">Erkenne riskante Warnungen lokal, stelle Erziehungsfragen privat und wähle jederzeit zwischen Cloud-Sync oder 100 % lokalem Privatmodus.</string>
+    <string name="onboard_page3_body" formatted="false">Erkenne riskante Warnungen lokal, stelle Erziehungsfragen privat und wähle jederzeit zwischen Cloud-Sync oder 100 % lokalem Privatmodus.</string>
     <string name="onboard_page3_pill_1">Private Geräte-KI</string>
     <string name="onboard_page3_pill_2">Eltern-PIN-Schutz</string>
     <string name="onboard_page3_pill_3">Cloud- oder Lokalmodus</string>
@@ -865,9 +865,9 @@
     <string name="insights_duration_h">%1$d Std.</string>
     <string name="vpn_session_name">SafeNest Lokaler DNS-Proxy</string>
     <string name="auth_continue_local_device">Privat auf dem Gerät fortfahren</string>
-    <string name="auth_local_device_hint">Kein Konto erforderlich • 100% lokale DNS-, Regel- &amp; KI-Sicherheit</string>
+    <string name="auth_local_device_hint" formatted="false">Kein Konto erforderlich • 100% lokale DNS-, Regel- &amp; KI-Sicherheit</string>
     <string name="auth_local_mode_badge">Lokaler Privatmodus</string>
     <string name="auth_switch_account_mode">Konto / Modus wechseln</string>
     <string name="shield_privacy_policy_button">Datenschutzerklärung ansehen</string>
-    <string name="banner_privacy_policy_note">100% lokale DNS- &amp; KI-Sicherheit • Keine Werbung • Kein Datenverkauf.</string>
+    <string name="banner_privacy_policy_note" formatted="false">100% lokale DNS- &amp; KI-Sicherheit • Keine Werbung • Kein Datenverkauf.</string>
 </resources>

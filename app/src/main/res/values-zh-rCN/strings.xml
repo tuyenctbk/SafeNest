@@ -21,7 +21,7 @@
     <string name="auth_sign_in_google">使用 Google 登录</string>
     <string name="auth_continue_google">使用 Google 继续</string>
     <string name="auth_signing_in">正在使用 Google 登录…</string>
-    <string name="auth_privacy_badge_1">100% 端侧 AI — 聊天内容绝不离开手机</string>
+    <string name="auth_privacy_badge_1" formatted="false">100% 端侧 AI — 聊天内容绝不离开手机</string>
     <string name="auth_privacy_badge_2">零成本本地 DNS VPN，支持安全搜索</string>
     <string name="auth_privacy_badge_3">云端同步家长规则 &amp; 脱敏风险提醒</string>
     <string name="auth_error_cd">登录错误</string>
@@ -258,7 +258,7 @@
     <string name="dialog_confirm_remove">移除档案</string>
     <string name="dialog_keep_profile">保留档案</string>
     <string name="privacy_disclosure_cd">隐私声明</string>
-    <string name="privacy_guarantee_note">隐私承诺：所有 AI 文本分析与 DNS 域名检查均 100% 在本设备本地运行。</string>
+    <string name="privacy_guarantee_note" formatted="false">隐私承诺：所有 AI 文本分析与 DNS 域名检查均 100% 在本设备本地运行。</string>
     <string name="action_not_now">暂不</string>
     <string name="vpn_disclosure_title">本地 DNS VPN 说明</string>
     <string name="vpn_disclosure_body">SafeNest 在此设备上本地使用 Android VpnService 检查 DNS 域名请求（端口 53），以拦截成人、赌博、恶意软件或家长指定的网站。
@@ -698,7 +698,7 @@
     <string name="ai_coach_action_open_limits">打开分类时长限制</string>
     <string name="ai_coach_action_open_blocked_sites">打开已拦截网站</string>
     <string name="ai_coach_settings_title">AI 引擎与 BYOK 方案</string>
-    <string name="ai_coach_settings_intro">SafeNest 本地端 AI 教练 100% 免费且支持离线使用。您也可选择填入个人 Gemini API 密钥，开启深度云端指导与截图识图，并享有每日额度上限与自动回退保护。</string>
+    <string name="ai_coach_settings_intro" formatted="false">SafeNest 本地端 AI 教练 100% 免费且支持离线使用。您也可选择填入个人 Gemini API 密钥，开启深度云端指导与截图识图，并享有每日额度上限与自动回退保护。</string>
     <string name="ai_coach_mode_section_label">AI 引擎模式</string>
     <string name="ai_coach_mode_free_option">本地免费 ($0)</string>
     <string name="ai_coach_mode_byok_option">BYOK 云端 + 自动回退</string>
@@ -854,7 +854,7 @@
     <string name="onboard_page2_pill_3">每周趋势报告</string>
     <string name="onboard_page2_image_cd">展示均衡学习、就寝作息与健康屏幕习惯的插图</string>
     <string name="onboard_page3_title">本地隐私安全教练</string>
-    <string name="onboard_page3_body">在本地即时识别风险提醒、私密咨询亲子网络安全问题，并可随时选择云同步或 100% 本地隐私模式。</string>
+    <string name="onboard_page3_body" formatted="false">在本地即时识别风险提醒、私密咨询亲子网络安全问题，并可随时选择云同步或 100% 本地隐私模式。</string>
     <string name="onboard_page3_pill_1">端侧隐私 AI</string>
     <string name="onboard_page3_pill_2">家长 PIN 锁</string>
     <string name="onboard_page3_pill_3">云端或本地模式</string>
@@ -864,9 +864,9 @@
     <string name="insights_duration_h">%1$d小时</string>
     <string name="vpn_session_name">SafeNest 本地 DNS 代理</string>
     <string name="auth_continue_local_device">在设备上私密继续</string>
-    <string name="auth_local_device_hint">无需账号 • 100% 本地 DNS、规则与 AI 安全防护</string>
+    <string name="auth_local_device_hint" formatted="false">无需账号 • 100% 本地 DNS、规则与 AI 安全防护</string>
     <string name="auth_local_mode_badge">设备本地隐私模式</string>
     <string name="auth_switch_account_mode">切换账号 / 模式</string>
     <string name="shield_privacy_policy_button">查看隐私政策</string>
-    <string name="banner_privacy_policy_note">100% 设备本地 DNS 与 AI 安全 • 零广告 • 零数据出售。</string>
+    <string name="banner_privacy_policy_note" formatted="false">100% 设备本地 DNS 与 AI 安全 • 零广告 • 零数据出售。</string>
 </resources>
