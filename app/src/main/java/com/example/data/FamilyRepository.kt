@@ -27,13 +27,9 @@ class FamilyRepository(
     private val auth: FirebaseAuth = Firebase.auth
 ) : SafeNestRepository {
     constructor(context: Context) : this(
-        context.applicationContext.getString(R.string.firestore_database_id).trim().let { dbId ->
-            if (dbId.isBlank() || dbId == "(default)") {
-                FirebaseFirestore.getInstance()
-            } else {
-                FirebaseFirestore.getInstance(dbId)
-            }
-        }
+        FirebaseFirestore.getInstance(
+            context.applicationContext.getString(R.string.firestore_database_id).trim()
+        )
     )
 
     private fun requireUserId(expectedUid: String? = null): String {

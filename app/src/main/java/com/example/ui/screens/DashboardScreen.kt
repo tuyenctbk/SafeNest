@@ -7,6 +7,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
@@ -62,7 +63,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -161,12 +165,29 @@ fun DashboardScreen(
                 return
             }
 
-            val activeChild = children.firstOrNull { it.id == selectedChildId } ?: children.first()
-            val allAlerts = (alertsState as? UiState.Success)?.data.orEmpty()
-            val childAlerts = allAlerts.filter { it.childId == activeChild.id }
-            val unreviewedCount = childAlerts.count { !it.acknowledged }
-            val latestSummary = (summariesState as? UiState.Success)?.data
-                ?.firstOrNull { it.childId == activeChild.id }
+            val activeChild = remember(children, selectedChildId) {
+                children.firstOrNull { it.id == selectedChildId } ?: children.first()
+            }
+            val childAlerts = remember(alertsState, activeChild.id) {
+                (alertsState as? UiState.Success)?.data.orEmpty().filter { it.childId == activeChild.id }
+            }
+            val unreviewedCount = remember(childAlerts) {
+                childAlerts.count { !it.acknowledged }
+            }
+            val latestSummary = remember(summariesState, activeChild.id) {
+                (summariesState as? UiState.Success)?.data?.firstOrNull { it.childId == activeChild.id }
+            }
+            val animatedReadinessScore by animateIntAsState(
+                targetValue = deviceHealth.readinessScore,
+                animationSpec = tween(durationMillis = 450),
+                label = "dashboardReadinessInt"
+            )
+            val animatedUnreviewedCount by animateIntAsState(
+                targetValue = unreviewedCount,
+                animationSpec = tween(durationMillis = 350),
+                label = "dashboardUnreviewedInt"
+            )
+            val haptic = LocalHapticFeedback.current
 
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -174,7 +195,7 @@ fun DashboardScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 // Child Switcher Row + Add Child Button
-                item {
+                item(key = "child_switcher", contentType = "switcher") {
                     LazyRow(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                         verticalAlignment = Alignment.CenterVertically
@@ -244,7 +265,7 @@ fun DashboardScreen(
                 }
 
                 // Hero Protection Status Card with Animated Crossfade & Radial Screen Time Gauge
-                item {
+                item(key = "hero_status", contentType = "hero") {
                     AnimatedContent(
                         targetState = activeChild,
                         transitionSpec = {
@@ -255,15 +276,21 @@ fun DashboardScreen(
                         HeroChildStatusCard(
                             child = targetChild,
                             vpnRunning = deviceHealth.vpnRunning,
-                            onTogglePause = { onTogglePause(targetChild) },
+                            onTogglePause = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onTogglePause(targetChild)
+                            },
                             onOpenUsageInsights = onOpenUsageInsights,
-                            onRequestChildMode = onRequestChildMode
+                            onRequestChildMode = {
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onRequestChildMode()
+                            }
                         )
                     }
                 }
 
                 // Quick Metrics Row (Shield Readiness + Unreviewed Alerts + Bedtime)
-                item {
+                item(key = "quick_metrics", contentType = "metrics") {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -276,7 +303,7 @@ fun DashboardScreen(
                             icon = Icons.Filled.Shield,
                             iconTint = if (deviceHealth.readinessScore >= 50) StatusSafeGreen else StatusWarnAmber,
                             label = stringResource(R.string.metric_device_shield),
-                            value = "${deviceHealth.readinessScore}%",
+                            value = "$animatedReadinessScore%",
                             sublabel = stringResource(
                                 if (deviceHealth.vpnRunning) R.string.metric_dns_active else R.string.metric_tap_to_setup
                             )
@@ -289,7 +316,7 @@ fun DashboardScreen(
                             icon = Icons.Outlined.NotificationsActive,
                             iconTint = if (unreviewedCount > 0) StatusDangerRed else StatusSafeGreen,
                             label = stringResource(R.string.metric_open_alerts),
-                            value = "$unreviewedCount",
+                            value = "$animatedUnreviewedCount",
                             sublabel = stringResource(
                                 if (unreviewedCount == 0) R.string.metric_all_clear else R.string.metric_needs_review
                             )
@@ -307,7 +334,7 @@ fun DashboardScreen(
 
                 // Weekly Screen Time Trends Card (This Week vs Last Week + Push Digest)
                 if (weeklySummaryReport != null) {
-                    item {
+                    item(key = "weekly_summary", contentType = "weekly_summary") {
                         WeeklySummaryCard(
                             report = weeklySummaryReport,
                             weeklyPushEnabled = weeklyPushEnabled,
@@ -319,7 +346,7 @@ fun DashboardScreen(
                 }
 
                 // Blocked Websites Manager Entry Card (Local DNS Filter)
-                item {
+                item(key = "blocked_websites_entry", contentType = "entry_card") {
                     BlockedWebsitesEntryCard(
                         totalBlockedCount = totalBlockedWebsitesCount,
                         customCount = customBlockedWebsitesCount,
@@ -329,7 +356,7 @@ fun DashboardScreen(
                 }
 
                 // Hybrid On-Device + BYOK Parent AI Safety Coach Entry Card
-                item {
+                item(key = "ai_coach_entry", contentType = "entry_card") {
                     AiCoachEntryCard(
                         prefs = aiCoachPrefs,
                         onClick = onOpenAiCoach
@@ -337,7 +364,7 @@ fun DashboardScreen(
                 }
 
                 // Today's Usage & On-Device Z-Score Habit Insight Card
-                item {
+                item(key = "today_usage_card", contentType = "usage_card") {
                     Card(
                         shape = RoundedCornerShape(22.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -400,7 +427,9 @@ fun DashboardScreen(
                                 )
                             }
 
-                            val topApps = latestSummary?.parsedTopApps().orEmpty()
+                            val topApps = remember(latestSummary) {
+                                latestSummary?.parsedTopApps().orEmpty()
+                            }
                             if (topApps.isNotEmpty()) {
                                 val maxMin = topApps.maxOf { it.second }.coerceAtLeast(1)
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

@@ -465,7 +465,7 @@ fun CategoryLimitRuleCard(
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "${snappedPreview}m",
+                            text = stringResource(R.string.minutes_short, snappedPreview),
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -494,7 +494,7 @@ fun CategoryLimitRuleCard(
                                     sliderValue = mins.toFloat()
                                     onUpdateLimit(true, mins)
                                 },
-                                label = { Text("${mins}m", style = MaterialTheme.typography.labelMedium) },
+                                label = { Text(stringResource(R.string.minutes_short, mins), style = MaterialTheme.typography.labelMedium) },
                                 modifier = Modifier.testTag("category_limit_chip_${status.category.name.lowercase()}_$mins")
                             )
                         }

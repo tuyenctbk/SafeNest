@@ -124,11 +124,13 @@ fun ControlsScreen(
     var showAllApps by remember { mutableStateOf(false) }
     var confirmDeleteOpen by remember { mutableStateOf(false) }
 
-    val bedtimePresets = listOf(
-        Triple(R.string.bedtime_preset_early, "20:30", "06:30"),
-        Triple(R.string.bedtime_preset_school, "21:30", "06:30"),
-        Triple(R.string.bedtime_preset_teen, "22:30", "07:00")
-    )
+    val bedtimePresets = remember {
+        listOf(
+            Triple(R.string.bedtime_preset_early, "20:30", "06:30"),
+            Triple(R.string.bedtime_preset_school, "21:30", "06:30"),
+            Triple(R.string.bedtime_preset_teen, "22:30", "07:00")
+        )
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -136,7 +138,7 @@ fun ControlsScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // Screen Time Limit Card
-        item {
+        item(key = "daily_limit_card", contentType = "slider_card") {
             RuleSectionCard(
                 icon = Icons.Filled.Timer,
                 title = stringResource(R.string.daily_limit_title),
@@ -373,10 +375,12 @@ fun ControlsScreen(
                         }
                         .sortedByDescending { activeChild.blockedAppPackages.contains(it.packageName) }
                 }
-                val visibleApps = if (showAllApps || appSearchQuery.isNotBlank()) {
-                    allMatchingApps
-                } else {
-                    allMatchingApps.take(10)
+                val visibleApps = remember(allMatchingApps, showAllApps, appSearchQuery) {
+                    if (showAllApps || appSearchQuery.isNotBlank()) {
+                        allMatchingApps
+                    } else {
+                        allMatchingApps.take(10)
+                    }
                 }
                 if (visibleApps.isEmpty()) {
                     Text(

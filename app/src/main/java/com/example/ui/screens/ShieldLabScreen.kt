@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.QueryStats
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material3.Button
@@ -98,6 +99,7 @@ fun ShieldLabScreen(
     aiCoachPrefs: AiCoachPreferences = AiCoachPreferences(),
     onOpenAiCoach: () -> Unit = {},
     onShowPrivacyPolicy: () -> Unit = {},
+    onReplayOnboarding: () -> Unit = {},
     onToggleVpnRequest: (Boolean) -> Unit,
     onRequestUsageAccess: () -> Unit,
     onRequestNotificationAccess: () -> Unit,
@@ -654,6 +656,22 @@ fun ShieldLabScreen(
                         ) {
                             Text(stringResource(R.string.child_mode_short))
                         }
+                    }
+
+                    OutlinedButton(
+                        onClick = onReplayOnboarding,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .testTag("replay_onboarding_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.AutoAwesome,
+                            contentDescription = stringResource(R.string.shield_replay_onboarding_button),
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(stringResource(R.string.shield_replay_onboarding_button))
                     }
 
                     OutlinedButton(

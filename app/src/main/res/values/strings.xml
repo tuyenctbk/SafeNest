@@ -842,4 +842,35 @@
     <string name="ai_brief_starter_video">What\'s one cool video you learned something from this week?</string>
     <string name="ai_brief_starter_social">How are things feeling with friends in your group chats this week?</string>
     <string name="ai_brief_starter_other">What was the best thing you did online this week, and did anything feel stressful?</string>
+
+    <!-- Onboarding & Localized Refactors -->
+    <string name="onboard_skip">Skip</string>
+    <string name="onboard_next">Next</string>
+    <string name="onboard_back">Back</string>
+    <string name="onboard_get_started">Get Started</string>
+    <string name="onboard_done">Done</string>
+    <string name="onboard_page_indicator_cd">Onboarding page %1$d of %2$d</string>
+    <string name="onboard_step_badge">Step %1$d of %2$d</string>
+    <string name="onboard_page1_title">On-Device DNS &amp; Web Shield</string>
+    <string name="onboard_page1_body">Filter adult, gambling, malware, and custom domains right on the device with a lightweight local DNS tunnel—zero remote VPN servers or browsing logs.</string>
+    <string name="onboard_page1_pill_1">Local DNS Only</string>
+    <string name="onboard_page1_pill_2">Instant Custom Blocks</string>
+    <string name="onboard_page1_pill_3">Zero Remote Servers</string>
+    <string name="onboard_page1_image_cd">Illustration of SafeNest protective DNS shield guarding family devices</string>
+    <string name="onboard_page2_title">Balanced Screen Time &amp; Bedtime</string>
+    <string name="onboard_page2_body">Guide healthy digital routines with daily category limits, calm bedtime schedules, and weekly screen-time trend reports.</string>
+    <string name="onboard_page2_pill_1">Category Limits</string>
+    <string name="onboard_page2_pill_2">Bedtime Downtime</string>
+    <string name="onboard_page2_pill_3">Weekly Insights</string>
+    <string name="onboard_page2_image_cd">Illustration of balanced study, bedtime, and healthy screen-time habits</string>
+    <string name="onboard_page3_title">Private On-Device Safety Coach</string>
+    <string name="onboard_page3_body">Catch risky alerts locally, ask parenting safety questions privately, and choose Cloud Sync or 100% Local Private Mode anytime.</string>
+    <string name="onboard_page3_pill_1">Private On-Device AI</string>
+    <string name="onboard_page3_pill_2">Parent PIN Guard</string>
+    <string name="onboard_page3_pill_3">Cloud or Local Mode</string>
+    <string name="onboard_page3_image_cd">Illustration of private on-device AI compass guiding parent and child</string>
+    <string name="shield_replay_onboarding_button">View App Tour</string>
+    <string name="ai_risk_generic_label">Risk</string>
+    <string name="insights_duration_h">%1$dh</string>
+    <string name="vpn_session_name">SafeNest Local DNS Proxy</string>
 </resources>

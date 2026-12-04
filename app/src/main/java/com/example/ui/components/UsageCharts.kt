@@ -65,10 +65,10 @@ fun formatDurationLabel(minutes: Int): String {
     val safe = minutes.coerceAtLeast(0)
     val hrs = safe / 60
     val rem = safe % 60
-    return if (hrs > 0) {
-        stringResource(R.string.insights_duration_hm, hrs, rem)
-    } else {
-        stringResource(R.string.minutes_short, rem)
+    return when {
+        hrs > 0 && rem == 0 -> stringResource(R.string.insights_duration_h, hrs)
+        hrs > 0 -> stringResource(R.string.insights_duration_hm, hrs, rem)
+        else -> stringResource(R.string.minutes_short, rem)
     }
 }
 

@@ -51,14 +51,25 @@ class LocalPinStore(private val context: Context) {
     private val weeklySummaryNotifyEnabledKey = booleanPreferencesKey("weekly_summary_notify_enabled")
     private val weeklySummaryLastSentWeekKey = stringPreferencesKey("weekly_summary_last_sent_week")
     private val localPrivateModeKey = booleanPreferencesKey("local_private_mode_enabled")
+    private val onboardingCompletedKey = booleanPreferencesKey("onboarding_completed_v1")
 
     val localPrivateModeFlow: Flow<Boolean> = context.safeNestDataStore.data.map { prefs ->
         prefs[localPrivateModeKey] ?: false
     }
 
+    val onboardingCompletedFlow: Flow<Boolean> = context.safeNestDataStore.data.map { prefs ->
+        prefs[onboardingCompletedKey] ?: false
+    }
+
     suspend fun setLocalPrivateMode(enabled: Boolean) {
         context.safeNestDataStore.edit { prefs ->
             prefs[localPrivateModeKey] = enabled
+        }
+    }
+
+    suspend fun setOnboardingCompleted(completed: Boolean) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[onboardingCompletedKey] = completed
         }
     }
 

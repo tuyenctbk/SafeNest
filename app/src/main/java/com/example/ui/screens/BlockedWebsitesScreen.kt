@@ -129,6 +129,19 @@ fun BlockedWebsitesScreen(
     val timeLimitCount = remember(activeBlockedWebsites) {
         activeBlockedWebsites.count { it.source == BlockedWebsiteSource.CATEGORY_LIMIT }
     }
+    androidx.compose.runtime.LaunchedEffect(filterSnapshot, timeLimitCount) {
+        val selectedUnavailable = when (sourceFilter) {
+            WebsiteSourceFilter.ADULT -> !filterSnapshot.blockAdult
+            WebsiteSourceFilter.GAMBLING -> !filterSnapshot.blockGambling
+            WebsiteSourceFilter.MALWARE -> !filterSnapshot.blockMalware
+            WebsiteSourceFilter.SOCIAL -> !filterSnapshot.blockSocial
+            WebsiteSourceFilter.TIME_LIMIT -> timeLimitCount == 0
+            WebsiteSourceFilter.ALL, WebsiteSourceFilter.CUSTOM -> false
+        }
+        if (selectedUnavailable) {
+            sourceFilter = WebsiteSourceFilter.ALL
+        }
+    }
     val activeShieldCount = listOf(
         filterSnapshot.blockAdult,
         filterSnapshot.blockGambling,

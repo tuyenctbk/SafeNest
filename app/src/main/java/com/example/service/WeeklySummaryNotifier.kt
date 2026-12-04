@@ -13,7 +13,6 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.MainActivity
 import com.example.R
-import com.example.analytics.WeeklySummaryEngine
 import com.example.analytics.WeeklySummaryReport
 import com.example.analytics.WeeklyTrendDirection
 import kotlin.math.abs
@@ -61,7 +60,7 @@ object WeeklySummaryNotifier {
         ensureChannel(context)
 
         val title = context.getString(R.string.weekly_notif_title, report.childName)
-        val thisWeekText = WeeklySummaryEngine.formatCompactDuration(report.thisWeekTotalMin)
+        val thisWeekText = formatLocalizedDuration(context, report.thisWeekTotalMin)
         val summaryLine = when (report.trendDirection) {
             WeeklyTrendDirection.DOWN_IMPROVED -> context.getString(
                 R.string.weekly_notif_summary_down,
@@ -89,9 +88,9 @@ object WeeklySummaryNotifier {
         val details = buildList {
             add(summaryLine)
             if (report.hasAnyData) {
-                val avgText = WeeklySummaryEngine.formatCompactDuration(report.thisWeekDailyAvgMin)
+                val avgText = formatLocalizedDuration(context, report.thisWeekDailyAvgMin)
                 if (report.hasPreviousWeekBaseline) {
-                    val prevText = WeeklySummaryEngine.formatCompactDuration(report.previousWeekTotalMin)
+                    val prevText = formatLocalizedDuration(context, report.previousWeekTotalMin)
                     add(context.getString(R.string.weekly_notif_detail_compare, avgText, prevText))
                 } else {
                     add(context.getString(R.string.weekly_notif_detail_avg_only, avgText))
@@ -111,7 +110,7 @@ object WeeklySummaryNotifier {
             if (biggestShift != null) {
                 val catLabel = context.getString(biggestShift.category.labelRes)
                 val sign = if (biggestShift.deltaMinutes >= 0) "+" else "-"
-                val shiftValue = "$sign${WeeklySummaryEngine.formatCompactDuration(biggestShift.deltaMinutes)}"
+                val shiftValue = "$sign${formatLocalizedDuration(context, biggestShift.deltaMinutes)}"
                 add(context.getString(R.string.weekly_notif_detail_category_shift, catLabel, shiftValue))
             }
         }.joinToString(separator = "\n")
@@ -145,6 +144,17 @@ object WeeklySummaryNotifier {
             true
         } catch (_: SecurityException) {
             false
+        }
+    }
+
+    private fun formatLocalizedDuration(context: Context, minutes: Int): String {
+        val safe = abs(minutes)
+        val hrs = safe / 60
+        val rem = safe % 60
+        return when {
+            hrs > 0 && rem == 0 -> context.getString(R.string.insights_duration_h, hrs)
+            hrs > 0 -> context.getString(R.string.insights_duration_hm, hrs, rem)
+            else -> context.getString(R.string.minutes_short, rem)
         }
     }
 }

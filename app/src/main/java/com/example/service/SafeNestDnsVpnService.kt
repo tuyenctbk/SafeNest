@@ -95,21 +95,17 @@ class SafeNestDnsVpnService : VpnService() {
     @Volatile
     private var activeRules: LocalFilterSnapshot = LocalFilterSnapshot()
 
+    private lateinit var usageChecker: DeviceProtectionChecker
+
     override fun onCreate() {
         super.onCreate()
         val store = LocalPinStore(applicationContext)
-        val usageChecker = DeviceProtectionChecker(applicationContext)
+        usageChecker = DeviceProtectionChecker(applicationContext)
         serviceScope.launch {
             store.filterSnapshotFlow.collect { snapshot ->
                 activeRules = snapshot
                 updateInMemoryBlocklist(snapshot.customBlockedDomains)
                 evaluateAndApplyCategoryLimits(usageChecker, snapshot)
-            }
-        }
-        categoryMonitorJob = serviceScope.launch {
-            while (isActive) {
-                delay(CATEGORY_LIMIT_POLL_MS)
-                evaluateAndApplyCategoryLimits(usageChecker, activeRules)
             }
         }
     }
@@ -148,7 +144,7 @@ class SafeNestDnsVpnService : VpnService() {
         try {
             startForegroundCompat()
             val builder = Builder()
-                .setSession("SafeNest Local DNS Proxy")
+                .setSession(getString(R.string.vpn_session_name))
                 .addAddress(VPN_CLIENT_IP, 32)
                 .addDnsServer(VIRTUAL_DNS_IP)
                 // Route ONLY virtual DNS 10.0.0.1/32 so non-DNS traffic bypasses TUN at full speed
@@ -169,6 +165,14 @@ class SafeNestDnsVpnService : VpnService() {
             _runtimeState.update { it.copy(running = true) }
             packetLoopJob = serviceScope.launch {
                 runLocalDnsProxyLoop(established)
+            }
+            categoryMonitorJob?.cancel()
+            categoryMonitorJob = serviceScope.launch {
+                evaluateAndApplyCategoryLimits(usageChecker, activeRules)
+                while (isActive) {
+                    delay(CATEGORY_LIMIT_POLL_MS)
+                    evaluateAndApplyCategoryLimits(usageChecker, activeRules)
+                }
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to start Local DNS Proxy VPN", e)
@@ -317,6 +321,8 @@ class SafeNestDnsVpnService : VpnService() {
     private fun stopVpn() {
         packetLoopJob?.cancel()
         packetLoopJob = null
+        categoryMonitorJob?.cancel()
+        categoryMonitorJob = null
         val pfd = vpnInterface
         vpnInterface = null
         try {

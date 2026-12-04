@@ -58,7 +58,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.analytics.DailyCategoryUsage
-import com.example.analytics.WeeklySummaryEngine
 import com.example.analytics.WeeklySummaryReport
 import com.example.analytics.WeeklyTrendDirection
 import com.example.ui.theme.StatusDangerRed
@@ -248,10 +247,10 @@ fun WeeklySummaryCard(
                         WeeklyCompareBox(
                             modifier = Modifier.weight(1f),
                             label = stringResource(R.string.weekly_metric_this_week),
-                            totalText = WeeklySummaryEngine.formatCompactDuration(report.thisWeekTotalMin),
+                            totalText = formatDurationLabel(report.thisWeekTotalMin),
                             avgText = stringResource(
                                 R.string.weekly_metric_daily_avg,
-                                WeeklySummaryEngine.formatCompactDuration(report.thisWeekDailyAvgMin)
+                                formatDurationLabel(report.thisWeekDailyAvgMin)
                             ),
                             accentColor = MaterialTheme.colorScheme.primary,
                             highlighted = true
@@ -260,14 +259,14 @@ fun WeeklySummaryCard(
                             modifier = Modifier.weight(1f),
                             label = stringResource(R.string.weekly_metric_last_week),
                             totalText = if (report.hasPreviousWeekBaseline) {
-                                WeeklySummaryEngine.formatCompactDuration(report.previousWeekTotalMin)
+                                formatDurationLabel(report.previousWeekTotalMin)
                             } else {
                                 "—"
                             },
                             avgText = if (report.hasPreviousWeekBaseline) {
                                 stringResource(
                                     R.string.weekly_metric_daily_avg,
-                                    WeeklySummaryEngine.formatCompactDuration(report.previousWeekDailyAvgMin)
+                                    formatDurationLabel(report.previousWeekDailyAvgMin)
                                 )
                             } else {
                                 stringResource(R.string.weekly_metric_building_baseline)
@@ -278,7 +277,7 @@ fun WeeklySummaryCard(
                     }
 
                     // Human-readable trend takeaway line
-                    val deltaDuration = WeeklySummaryEngine.formatCompactDuration(report.deltaMinutes)
+                    val deltaDuration = formatDurationLabel(abs(report.deltaMinutes))
                     val headlineMessage = when (report.trendDirection) {
                         WeeklyTrendDirection.DOWN_IMPROVED -> stringResource(
                             R.string.weekly_summary_msg_down,
@@ -293,7 +292,7 @@ fun WeeklySummaryCard(
                         WeeklyTrendDirection.STEADY -> stringResource(R.string.weekly_summary_msg_steady)
                         WeeklyTrendDirection.FIRST_WEEK -> stringResource(
                             R.string.weekly_summary_msg_first_week,
-                            WeeklySummaryEngine.formatCompactDuration(report.thisWeekDailyAvgMin)
+                            formatDurationLabel(report.thisWeekDailyAvgMin)
                         )
                         WeeklyTrendDirection.NO_DATA -> stringResource(R.string.weekly_summary_empty_hint)
                     }
@@ -385,7 +384,7 @@ fun WeeklySummaryCard(
 
                         report.topRisingCategory?.let { rising ->
                             val catName = stringResource(rising.category.labelRes)
-                            val diff = WeeklySummaryEngine.formatCompactDuration(rising.deltaMinutes)
+                            val diff = formatDurationLabel(abs(rising.deltaMinutes))
                             Surface(
                                 shape = RoundedCornerShape(50),
                                 color = StatusWarnAmber.copy(alpha = 0.14f)
@@ -402,7 +401,7 @@ fun WeeklySummaryCard(
 
                         report.topImprovedCategory?.let { improved ->
                             val catName = stringResource(improved.category.labelRes)
-                            val diff = WeeklySummaryEngine.formatCompactDuration(improved.deltaMinutes)
+                            val diff = formatDurationLabel(abs(improved.deltaMinutes))
                             Surface(
                                 shape = RoundedCornerShape(50),
                                 color = StatusSafeGreen.copy(alpha = 0.12f)

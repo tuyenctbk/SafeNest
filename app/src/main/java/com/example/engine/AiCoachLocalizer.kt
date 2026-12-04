@@ -414,7 +414,7 @@ class AndroidAiCoachLocalizer(
     override fun riskInputNone(): String = context.getString(R.string.ai_risk_input_none)
 
     override fun alertTypeLabel(type: AlertType?): String =
-        if (type != null) context.getString(type.labelRes) else "RISK"
+        if (type != null) context.getString(type.labelRes) else context.getString(R.string.ai_risk_generic_label)
 
     override fun dnsVerdictReasonLabel(verdict: DnsVerdict, fallbackReason: String): String = when (verdict) {
         DnsVerdict.BLOCKED_CUSTOM -> context.getString(R.string.dns_reason_custom)

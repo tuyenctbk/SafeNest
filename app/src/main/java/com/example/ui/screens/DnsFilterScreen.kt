@@ -177,13 +177,16 @@ fun DnsFilterScreen(
         )
     }
 
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val logTimeFormatter = remember { SimpleDateFormat("HH:mm:ss", Locale.getDefault()) }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         // 1. Live Local DNS Filtering Service Toggle Hero Card + VpnService Sync Indicator
-        item {
+        item(key = "dns_hero_card", contentType = "hero") {
             Card(
                 shape = RoundedCornerShape(26.dp),
                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
@@ -253,7 +256,10 @@ fun DnsFilterScreen(
 
                             Switch(
                                 checked = vpnState.running,
-                                onCheckedChange = onToggleDnsVpn,
+                                onCheckedChange = { enabled ->
+                                    haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                                    onToggleDnsVpn(enabled)
+                                },
                                 colors = SwitchDefaults.colors(
                                     checkedThumbColor = Color(0xFF063431),
                                     checkedTrackColor = Color(0xFF7BE8D7),
@@ -461,10 +467,16 @@ fun DnsFilterScreen(
                             }
                         }
                     } else if (filteredPatterns.isEmpty()) {
+                        val activeFilterLabel = when (activeFilter) {
+                            PatternListFilter.ALL -> stringResource(R.string.dns_filter_all)
+                            PatternListFilter.DOMAINS -> stringResource(R.string.dns_filter_domains)
+                            PatternListFilter.WILDCARDS -> stringResource(R.string.dns_filter_wildcards)
+                            PatternListFilter.KEYWORDS -> stringResource(R.string.dns_filter_keywords)
+                        }
                         Text(
                             text = stringResource(
                                 R.string.dns_no_matching_domains,
-                                searchFilter.ifBlank { activeFilter.name.lowercase() }
+                                searchFilter.ifBlank { activeFilterLabel }
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -544,15 +556,17 @@ fun DnsFilterScreen(
                         }
                     } else {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            vpnState.recentLogs.take(15).forEachIndexed { index, entry ->
+                            val recentLogsSlice = remember(vpnState.recentLogs) { vpnState.recentLogs.take(15) }
+                            recentLogsSlice.forEachIndexed { index, entry ->
                                 val alreadyBlocked = effectivePatterns.contains(entry.domain) ||
                                     effectivePatterns.contains("*.${entry.domain}")
                                 LiveDnsLogRow(
                                     entry = entry,
+                                    timeFormatter = logTimeFormatter,
                                     alreadyCustomBlocked = alreadyBlocked,
                                     onQuickBlockWildcard = { onAddDomain("*.${entry.domain}") }
                                 )
-                                if (index < vpnState.recentLogs.take(15).lastIndex) {
+                                if (index < recentLogsSlice.lastIndex) {
                                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                                 }
                             }
@@ -607,12 +621,13 @@ private fun HeroMetricPill(
 @Composable
 private fun LiveDnsLogRow(
     entry: DnsLogEntry,
+    timeFormatter: SimpleDateFormat,
     alreadyCustomBlocked: Boolean,
     onQuickBlockWildcard: () -> Unit
 ) {
     val isBlocked = entry.verdict != DnsVerdict.ALLOWED && entry.verdict != DnsVerdict.SAFESEARCH_ENFORCED
     val timeText = remember(entry.timestampMs) {
-        SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date(entry.timestampMs))
+        timeFormatter.format(Date(entry.timestampMs))
     }
 
     Row(

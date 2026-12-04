@@ -74,18 +74,8 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     else -> null
 }
 
-private fun resolveDefaultWebClientId(context: Context): String {
-    return try {
-        val resId = context.resources.getIdentifier(
-            "default_web_client_id",
-            "string",
-            context.packageName
-        )
-        if (resId != 0) context.getString(resId).trim() else ""
-    } catch (_: Exception) {
-        ""
-    }
-}
+private fun resolveDefaultWebClientId(context: Context): String =
+    runCatching { context.getString(R.string.default_web_client_id).trim() }.getOrDefault("")
 
 /**
  * Silent Auto-Sign-In on startup using GetGoogleIdOption (strictly one credential option per request).

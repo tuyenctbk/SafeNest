@@ -135,6 +135,7 @@ import com.example.ui.screens.CategoryLimitsScreen
 import com.example.ui.screens.ControlsScreen
 import com.example.ui.screens.DashboardScreen
 import com.example.ui.screens.DnsFilterScreen
+import com.example.ui.screens.OnboardingScreen
 import com.example.ui.screens.SafeNestSplashScreen
 import com.example.ui.screens.ShieldLabScreen
 import com.example.ui.screens.UsageInsightsScreen
@@ -203,6 +204,7 @@ private enum class PinModalMode {
 
 private sealed interface RootRoute {
     data object Splash : RootRoute
+    data object Onboarding : RootRoute
     data object Auth : RootRoute
     data class Authenticated(
         val uid: String,
@@ -221,12 +223,13 @@ fun AppContent(
     val authFlow = remember(context) { safeAuthStateFlow(context) }
     val currentUser by authFlow.collectAsStateWithLifecycle(initialValue = safeCurrentFirebaseUser(context))
     val localPrivateMode by localPinStore.localPrivateModeFlow.collectAsStateWithLifecycle(initialValue = false)
+    val onboardingCompleted by localPinStore.onboardingCompletedFlow.collectAsStateWithLifecycle(initialValue = null)
     var splashCompleted by rememberSaveable { mutableStateOf(false) }
 
     val defaultParentName = stringResource(R.string.parent_default_name)
 
     val route: RootRoute = when {
-        !splashCompleted -> RootRoute.Splash
+        !splashCompleted || onboardingCompleted == null -> RootRoute.Splash
         currentUser != null -> {
             val user = currentUser!!
             RootRoute.Authenticated(
@@ -240,6 +243,7 @@ fun AppContent(
             displayName = defaultParentName,
             isLocalMode = true
         )
+        onboardingCompleted == false -> RootRoute.Onboarding
         else -> RootRoute.Auth
     }
 
@@ -254,6 +258,15 @@ fun AppContent(
         when (target) {
             is RootRoute.Splash -> SafeNestSplashScreen(
                 onFinished = { splashCompleted = true }
+            )
+
+            is RootRoute.Onboarding -> OnboardingScreen(
+                isReplay = false,
+                onFinish = {
+                    scope.launch {
+                        localPinStore.setOnboardingCompleted(true)
+                    }
+                }
             )
 
             is RootRoute.Auth -> AuthScreen(
@@ -300,11 +313,7 @@ private fun SafeNestMainShell(
                 val db = if (useCloud) {
                     val databaseId = app.getString(R.string.firestore_database_id).trim()
                     runCatching {
-                        if (databaseId.isBlank() || databaseId == "(default)") {
-                            FirebaseFirestore.getInstance()
-                        } else {
-                            FirebaseFirestore.getInstance(databaseId)
-                        }
+                        FirebaseFirestore.getInstance(databaseId)
                     }.getOrNull()
                 } else {
                     null
@@ -364,6 +373,7 @@ private fun SafeNestMainShell(
 
     var currentTab by rememberSaveable { mutableStateOf(SafeNestTab.HOME) }
     var secondaryScreen by rememberSaveable { mutableStateOf(SecondaryScreen.NONE) }
+    var showOnboardingReplay by rememberSaveable { mutableStateOf(false) }
     var lastHandledWeeklyTick by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(weeklyDeepLinkTick) {
         if (weeklyDeepLinkTick > lastHandledWeeklyTick) {
@@ -827,6 +837,7 @@ private fun SafeNestMainShell(
                                         aiCoachPrefs = aiCoachPrefs,
                                         onOpenAiCoach = { secondaryScreen = SecondaryScreen.AI_COACH },
                                         onShowPrivacyPolicy = viewModel::showPrivacyPolicySummary,
+                                        onReplayOnboarding = { showOnboardingReplay = true },
                                         onToggleVpnRequest = { enable ->
                                             if (enable) {
                                                 pendingDisclosure = DisclosureType.VPN
@@ -889,6 +900,13 @@ private fun SafeNestMainShell(
                 }
             }
         }
+    }
+
+    if (showOnboardingReplay) {
+        OnboardingScreen(
+            isReplay = true,
+            onFinish = { showOnboardingReplay = false }
+        )
     }
 
     // Add Child Profile Modal

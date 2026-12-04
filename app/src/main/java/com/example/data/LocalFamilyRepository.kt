@@ -122,7 +122,7 @@ class LocalFamilyRepository(private val context: Context) : SafeNestRepository {
             blockGambling = initialDnsSnapshot?.blockGambling ?: true,
             blockMalware = initialDnsSnapshot?.blockMalware ?: true,
             blockSocial = initialDnsSnapshot?.blockSocial ?: false,
-            customBlockedDomains = initialDnsSnapshot?.customBlockedDomains?.sorted().orEmpty(),
+            customBlockedDomains = initialDnsSnapshot?.customBlockedDomains?.sorted()?.take(50).orEmpty(),
             blockedAppPackages = emptyList(),
             todayScreenTimeMin = 0L,
             blockedAttemptsToday = 0L,
@@ -151,6 +151,10 @@ class LocalFamilyRepository(private val context: Context) : SafeNestRepository {
                     child
                 } else {
                     child.copy(
+                        name = (updates["name"] as? String)?.trim()?.takeIf { it.isNotEmpty() }?.take(40) ?: child.name,
+                        age = (updates["age"] as? Number)?.toLong()?.coerceIn(3L, 18L) ?: child.age,
+                        deviceModel = (updates["deviceModel"] as? String)?.trim()?.takeIf { it.isNotEmpty() }?.take(60) ?: child.deviceModel,
+                        avatarColor = (updates["avatarColor"] as? String)?.takeIf { it.isNotBlank() }?.take(32) ?: child.avatarColor,
                         dailyLimitMin = (updates["dailyLimitMin"] as? Number)?.toLong()?.coerceIn(15L, 720L) ?: child.dailyLimitMin,
                         bedtimeStart = (updates["bedtimeStart"] as? String)?.takeIf { TIME_REGEX.matches(it) } ?: child.bedtimeStart,
                         bedtimeEnd = (updates["bedtimeEnd"] as? String)?.takeIf { TIME_REGEX.matches(it) } ?: child.bedtimeEnd,
@@ -163,9 +167,9 @@ class LocalFamilyRepository(private val context: Context) : SafeNestRepository {
                         blockMalware = (updates["blockMalware"] as? Boolean) ?: child.blockMalware,
                         blockSocial = (updates["blockSocial"] as? Boolean) ?: child.blockSocial,
                         customBlockedDomains = (updates["customBlockedDomains"] as? List<*>)
-                            ?.mapNotNull { it as? String } ?: child.customBlockedDomains,
+                            ?.mapNotNull { it as? String }?.take(50) ?: child.customBlockedDomains,
                         blockedAppPackages = (updates["blockedAppPackages"] as? List<*>)
-                            ?.mapNotNull { it as? String } ?: child.blockedAppPackages,
+                            ?.mapNotNull { it as? String }?.take(50) ?: child.blockedAppPackages,
                         updatedAt = Timestamp.now()
                     )
                 }
@@ -314,21 +318,23 @@ class LocalFamilyRepository(private val context: Context) : SafeNestRepository {
         }
         val summaryId = "${childId}_${safeDate}".replace(Regex("[^a-zA-Z0-9_\\-]"), "_").take(128)
         val now = Timestamp.now()
-        val entry = DailySummary(
-            id = summaryId,
-            userId = userId,
-            childId = childId.take(128),
-            dateKey = safeDate,
-            totalScreenTimeMin = totalScreenTimeMin.coerceIn(0L, 1440L),
-            lateNightMin = lateNightMin.coerceIn(0L, 600L),
-            blockedAttempts = blockedAttempts.coerceIn(0L, 10000L),
-            anomalyNote = anomalyNote.take(200),
-            topApps = topApps.take(10).map { it.take(120) },
-            createdAt = now,
-            updatedAt = now
-        )
         context.localFamilyDataStore.edit { prefs ->
-            val list = decodeSummaries(prefs[summariesKey]).filterNot { it.id == summaryId }.toMutableList()
+            val existingList = decodeSummaries(prefs[summariesKey])
+            val existingCreatedAt = existingList.firstOrNull { it.id == summaryId }?.createdAt ?: now
+            val entry = DailySummary(
+                id = summaryId,
+                userId = userId,
+                childId = childId.take(128),
+                dateKey = safeDate,
+                totalScreenTimeMin = totalScreenTimeMin.coerceIn(0L, 1440L),
+                lateNightMin = lateNightMin.coerceIn(0L, 600L),
+                blockedAttempts = blockedAttempts.coerceIn(0L, 10000L),
+                anomalyNote = anomalyNote.take(200),
+                topApps = topApps.take(10).map { it.take(120) },
+                createdAt = existingCreatedAt,
+                updatedAt = now
+            )
+            val list = existingList.filterNot { it.id == summaryId }.toMutableList()
             list.add(entry)
             prefs[summariesKey] = encodeSummaries(list.sortedByDescending { it.dateKey }.take(90))
         }

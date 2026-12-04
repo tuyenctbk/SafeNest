@@ -366,11 +366,13 @@ class SafeNestViewModel(
             }
         }
         viewModelScope.launch {
-            childrenState.collect { state ->
+            combine(childrenState, parentProfileState) { state, parentUi ->
+                state to (parentUi as? UiState.Success)?.data?.activeChildId
+            }.collect { (state, savedActiveId) ->
                 if (state is UiState.Success) {
                     val children = state.data
-                    val savedActiveId = (parentProfileState.value as? UiState.Success)?.data?.activeChildId
-                    val preferredId = _selectedChildId.value ?: savedActiveId?.takeIf { it.isNotBlank() }
+                    val preferredId = _selectedChildId.value?.takeIf { id -> children.any { it.id == id } }
+                        ?: savedActiveId?.takeIf { it.isNotBlank() }
                     val active = children.firstOrNull { it.id == preferredId } ?: children.firstOrNull()
                     if (active != null) {
                         if (_selectedChildId.value != active.id) {
@@ -407,6 +409,16 @@ class SafeNestViewModel(
         viewModelScope.launch {
             SafeNestDnsVpnService.blockedEvents.collect { blocked ->
                 val child = currentSelectedChild() ?: return@collect
+                val reasonRes = when (blocked.verdict) {
+                    com.example.engine.DnsVerdict.BLOCKED_CUSTOM -> R.string.dns_reason_custom
+                    com.example.engine.DnsVerdict.BLOCKED_CATEGORY_LIMIT -> R.string.dns_reason_category_limit
+                    com.example.engine.DnsVerdict.BLOCKED_ADULT -> R.string.dns_reason_adult
+                    com.example.engine.DnsVerdict.BLOCKED_GAMBLING -> R.string.dns_reason_gambling
+                    com.example.engine.DnsVerdict.BLOCKED_MALWARE -> R.string.dns_reason_malware
+                    com.example.engine.DnsVerdict.BLOCKED_SOCIAL -> R.string.dns_reason_social
+                    com.example.engine.DnsVerdict.SAFESEARCH_ENFORCED -> R.string.dns_reason_safesearch
+                    com.example.engine.DnsVerdict.ALLOWED -> R.string.dns_reason_allowed
+                }
                 repository.createAlert(
                     userId = currentUserId,
                     childId = child.id,
@@ -417,7 +429,7 @@ class SafeNestViewModel(
                     redactedSnippet = appContext.getString(
                         R.string.alert_dns_blocked_snippet,
                         blocked.domain,
-                        blocked.verdict.name.replace('_', ' ').lowercase()
+                        appContext.getString(reasonRes)
                     ),
                     confidence = 1.0
                 )
@@ -616,7 +628,14 @@ class SafeNestViewModel(
     }
 
     private fun logNewlyExceededCategories(exceeded: Set<AppUsageCategory>) {
-        val todayKey = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US).format(java.util.Date())
+        val cal = java.util.Calendar.getInstance()
+        val todayKey = String.format(
+            java.util.Locale.US,
+            "%04d-%02d-%02d",
+            cal.get(java.util.Calendar.YEAR),
+            cal.get(java.util.Calendar.MONTH) + 1,
+            cal.get(java.util.Calendar.DAY_OF_MONTH)
+        )
         if (_alertedDateKey != todayKey) {
             _alertedDateKey = todayKey
             _alertedExceededCategories.clear()
@@ -1324,6 +1343,7 @@ class SafeNestViewModel(
             evaluateAutoPrompt = false
         )
         SafeNestDnsVpnService.updateInMemoryBlocklist(emptySet())
+        SafeNestDnsVpnService.updateCategoryLimitEnforcement(emptySet(), emptySet())
         localPinStore.clearSessionState()
     }
 
