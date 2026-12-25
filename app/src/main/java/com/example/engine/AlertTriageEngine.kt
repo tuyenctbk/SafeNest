@@ -121,7 +121,7 @@ object AlertTriageEngine {
         val clean = domain.lowercase(Locale.ROOT).removePrefix("www.").trim('.')
         return domainSet.any { raw ->
             val rule = raw.lowercase(Locale.ROOT).removePrefix("*.").removePrefix("www.").trim('.')
-            clean == rule || (raw.startsWith("*.") && clean.endsWith(".$rule"))
+            rule.isNotEmpty() && (clean == rule || clean.endsWith(".$rule"))
         }
     }
 }

@@ -248,18 +248,16 @@ class DeviceProtectionChecker(private val context: Context) {
 
         val perAppMap = linkedMapOf<String, CategorizedAppUsage>()
         val categoryMinutes = linkedMapOf<AppUsageCategory, Int>()
-        var totalMs = 0L
 
         for ((pkg, fgMs) in perAppMs) {
             if (fgMs < 60_000L) continue
-            totalMs += fgMs
             val (label, androidCat) = resolveAppInfo(pm, pkg)
             val category = AppCategoryAnalytics.classifyApp(
                 packageName = pkg,
                 appName = label,
                 androidCategory = androidCat
             )
-            val mins = (fgMs / 60_000L).toInt()
+            val mins = ((fgMs + 30_000L) / 60_000L).toInt().coerceAtLeast(1)
             val cleanLabel = label.take(40)
             val existing = perAppMap[cleanLabel]
             perAppMap[cleanLabel] = CategorizedAppUsage(
@@ -271,7 +269,7 @@ class DeviceProtectionChecker(private val context: Context) {
             categoryMinutes[category] = (categoryMinutes[category] ?: 0) + mins
         }
 
-        val totalMinutes = (totalMs / 60_000L).toInt().coerceIn(0, 1440)
+        val totalMinutes = categoryMinutes.values.sum().coerceIn(0, 1440)
         var lateNightMinutes = 0
         if (includeLateNight && endOfDay > startOfDay) {
             val cal = Calendar.getInstance().apply { timeInMillis = startOfDay }

@@ -405,18 +405,20 @@ class FamilyRepository(
             val uid = requireUserId(userId)
             val validIds = alertIds.filter { it.isNotBlank() }.distinct()
             if (validIds.isEmpty()) return Result.success(Unit)
-            val batch = db.batch()
             val alertsCol = db.collection("users").document(uid).collection("alerts")
-            validIds.take(400).forEach { id ->
-                batch.update(
-                    alertsCol.document(id),
-                    mapOf(
-                        "acknowledged" to true,
-                        "updatedAt" to FieldValue.serverTimestamp()
+            validIds.chunked(400).forEach { chunk ->
+                val batch = db.batch()
+                chunk.forEach { id ->
+                    batch.update(
+                        alertsCol.document(id),
+                        mapOf(
+                            "acknowledged" to true,
+                            "updatedAt" to FieldValue.serverTimestamp()
+                        )
                     )
-                )
+                }
+                batch.commit().await()
             }
-            batch.commit().await()
             Result.success(Unit)
         } catch (e: CancellationException) {
             throw e
@@ -436,6 +438,29 @@ class FamilyRepository(
                 .delete()
                 .await()
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            handleFirestoreError(e, OperationType.DELETE, path)
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun deleteAlerts(userId: String, alertIds: List<String>): Result<Int> {
+        val path = "users/$userId/alerts"
+        return try {
+            val uid = requireUserId(userId)
+            val validIds = alertIds.filter { it.isNotBlank() }.distinct()
+            if (validIds.isEmpty()) return Result.success(0)
+            val alertsCol = db.collection("users").document(uid).collection("alerts")
+            validIds.chunked(400).forEach { chunk ->
+                val batch = db.batch()
+                chunk.forEach { id ->
+                    batch.delete(alertsCol.document(id))
+                }
+                batch.commit().await()
+            }
+            Result.success(validIds.size)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {

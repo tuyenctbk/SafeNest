@@ -33,13 +33,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DinnerDining
 import androidx.compose.material.icons.filled.Dns
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.MoreTime
 import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.PlayCircle
@@ -124,7 +124,7 @@ private fun focusPresetDescRes(preset: FocusPreset): Int = when (preset) {
 }
 
 private fun focusPresetIcon(preset: FocusPreset): ImageVector = when (preset) {
-    FocusPreset.HOMEWORK -> Icons.Filled.MenuBook
+    FocusPreset.HOMEWORK -> Icons.AutoMirrored.Filled.MenuBook
     FocusPreset.DEEP_STUDY -> Icons.Filled.AutoStories
     FocusPreset.FAMILY_TIME -> Icons.Filled.DinnerDining
 }
@@ -151,7 +151,7 @@ fun ActiveFocusModeBanner(
     ) {
         val remainingMs = focusSession.remainingMs(nowMs)
         val countdownText = FocusScheduleEngine.formatCountdown(remainingMs)
-        val blockedCount = remember(focusSession.preset) {
+        val blockedCount = remember(focusSession.preset, focusSession.active, focusSession.endsAtMs) {
             FocusScheduleEngine.focusBlockedPatterns(focusSession, nowMs).size
         }
         val progress by animateFloatAsState(

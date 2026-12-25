@@ -37,6 +37,7 @@ data class LocalFilterSnapshot(
     val categoryLimitRules: Map<AppUsageCategory, CategoryLimitRule> = CategoryTimeLimitEngine.defaultRuleMap(),
     val focusSession: FocusSessionState = FocusSessionState(),
     val dailySchedulePlan: DailySchedulePlan = DailySchedulePlan(),
+    val lastAutoAppliedScheduleKey: String = "",
     val activeChildId: String = "",
     val activeChildName: String = "Child",
     val weeklySummaryNotifyEnabled: Boolean = true,
@@ -58,6 +59,7 @@ class LocalPinStore(private val context: Context) {
     private val categoryLimitsKey = stringPreferencesKey("category_hard_limits_v1")
     private val focusSessionKey = stringPreferencesKey("focus_session_v1")
     private val dailyScheduleKey = stringPreferencesKey("daily_schedule_plan_v1")
+    private val lastAutoAppliedScheduleKey = stringPreferencesKey("daily_schedule_last_applied_v1")
     private val activeChildIdKey = stringPreferencesKey("active_child_id")
     private val activeChildNameKey = stringPreferencesKey("active_child_name")
     private val weeklySummaryNotifyEnabledKey = booleanPreferencesKey("weekly_summary_notify_enabled")
@@ -103,6 +105,7 @@ class LocalPinStore(private val context: Context) {
             categoryLimitRules = CategoryTimeLimitEngine.decodeRules(prefs[categoryLimitsKey]),
             focusSession = FocusScheduleEngine.decodeFocusSession(prefs[focusSessionKey]),
             dailySchedulePlan = FocusScheduleEngine.decodeDailySchedule(prefs[dailyScheduleKey]),
+            lastAutoAppliedScheduleKey = prefs[lastAutoAppliedScheduleKey] ?: "",
             activeChildId = prefs[activeChildIdKey] ?: "",
             activeChildName = prefs[activeChildNameKey] ?: "Child",
             weeklySummaryNotifyEnabled = prefs[weeklySummaryNotifyEnabledKey] ?: true,
@@ -166,6 +169,13 @@ class LocalPinStore(private val context: Context) {
         }
     }
 
+    suspend fun recordAutoAppliedScheduleKey(key: String) {
+        if (key.isBlank()) return
+        context.safeNestDataStore.edit { prefs ->
+            prefs[lastAutoAppliedScheduleKey] = key
+        }
+    }
+
     suspend fun setWeeklySummaryNotifyEnabled(enabled: Boolean) {
         context.safeNestDataStore.edit { prefs ->
             prefs[weeklySummaryNotifyEnabledKey] = enabled
@@ -219,6 +229,7 @@ class LocalPinStore(private val context: Context) {
             prefs.remove(categoryLimitsKey)
             prefs.remove(focusSessionKey)
             prefs.remove(dailyScheduleKey)
+            prefs.remove(lastAutoAppliedScheduleKey)
             prefs.remove(activeChildIdKey)
             prefs.remove(activeChildNameKey)
             prefs.remove(weeklySummaryLastSentWeekKey)

@@ -73,6 +73,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.LocalFilterSnapshot
+import com.example.engine.AlertTriageEngine
 import com.example.engine.BlockedWebsiteEntry
 import com.example.engine.BlockedWebsiteSource
 import com.example.engine.DnsEvaluation
@@ -184,7 +185,9 @@ fun BlockedWebsitesScreen(
         filterSnapshot,
         allowedDomains,
         vpnState.lastBlocklistSyncMs,
-        vpnState.lastCategoryCheckMs
+        vpnState.lastCategoryCheckMs,
+        vpnState.focusModeEnforced,
+        vpnState.focusBlockedPatterns
     ) {
         if (checkQuery.trim().isEmpty()) null else onEvaluateWebsite(checkQuery)
     }
@@ -755,7 +758,9 @@ fun BlockedWebsitesScreen(
                 items = filteredWebsites,
                 key = { "${it.source.name}_${it.domain}" }
             ) { entry ->
-                val isOverridden = allowedDomainSet.contains(entry.domain)
+                val cleanDomain = entry.domain.removePrefix("*.")
+                val isOverridden = AlertTriageEngine.isDomainInSet(cleanDomain, allowedDomainSet) ||
+                    allowedDomainSet.contains(entry.domain)
                 BlockedWebsiteRow(
                     entry = entry,
                     onRemove = if (entry.removable) {
@@ -764,8 +769,8 @@ fun BlockedWebsitesScreen(
                         null
                     },
                     isAllowlisted = isOverridden,
-                    onQuickAllow = if (!entry.removable && !isOverridden && !entry.domain.contains('*')) {
-                        { onAddAllowedDomain(entry.domain) }
+                    onQuickAllow = if (!entry.removable && !isOverridden && !cleanDomain.contains('*')) {
+                        { onAddAllowedDomain(cleanDomain) }
                     } else {
                         null
                     }

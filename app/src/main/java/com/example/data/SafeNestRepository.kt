@@ -75,6 +75,8 @@ interface SafeNestRepository {
 
     suspend fun deleteAlert(userId: String, alertId: String): Result<Unit>
 
+    suspend fun deleteAlerts(userId: String, alertIds: List<String>): Result<Int>
+
     fun observeDailySummaries(userId: String): Flow<List<DailySummary>>
 
     suspend fun upsertDailySummary(

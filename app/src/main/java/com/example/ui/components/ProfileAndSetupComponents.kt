@@ -112,7 +112,7 @@ fun EditChildProfileDialog(
 ) {
     var name by remember(child.id) { mutableStateOf(child.name) }
     var ageFloat by remember(child.id) {
-        mutableFloatStateOf(child.age.coerceIn(4L, 17L).toFloat())
+        mutableFloatStateOf(child.age.coerceIn(3L, 18L).toFloat())
     }
     var deviceModel by remember(child.id) { mutableStateOf(child.deviceModel) }
     var selectedTone by remember(child.id) { mutableStateOf(child.tone()) }
@@ -234,8 +234,8 @@ fun EditChildProfileDialog(
                     Slider(
                         value = ageFloat,
                         onValueChange = { ageFloat = it },
-                        valueRange = 4f..17f,
-                        steps = 12,
+                        valueRange = 3f..18f,
+                        steps = 14,
                         modifier = Modifier.testTag("edit_child_age_slider")
                     )
                 }

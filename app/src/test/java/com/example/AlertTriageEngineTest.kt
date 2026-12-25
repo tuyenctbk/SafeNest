@@ -110,9 +110,11 @@ class AlertTriageEngineTest {
 
     @Test
     fun isDomainInSetMatchesExactAndWildcardRules() {
-        val set = setOf("khanacademy.org", "*.edu.org")
+        val set = setOf("khanacademy.org", "*.edu.org", "youtube.com")
         assertTrue(AlertTriageEngine.isDomainInSet("www.khanacademy.org", set))
         assertTrue(AlertTriageEngine.isDomainInSet("math.edu.org", set))
+        assertTrue(AlertTriageEngine.isDomainInSet("m.youtube.com", set))
+        assertFalse(AlertTriageEngine.isDomainInSet("notyoutube.com", set))
         assertFalse(AlertTriageEngine.isDomainInSet("example.com", set))
     }
 }

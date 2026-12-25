@@ -8,6 +8,7 @@ import com.example.engine.FocusPreset
 import com.example.engine.FocusScheduleEngine
 import com.example.engine.InMemoryDomainBlocklist
 import com.example.engine.LocalDnsFilterEngine
+import com.example.service.SafeNestDnsVpnService
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -149,5 +150,28 @@ class FocusScheduleEngineTest {
         assertEquals("00:00", FocusScheduleEngine.formatCountdown(0L))
         assertEquals("05:00", FocusScheduleEngine.formatCountdown(5 * 60_000L))
         assertEquals("1:05:00", FocusScheduleEngine.formatCountdown(65 * 60_000L))
+    }
+
+    @Test
+    fun liveVpnServiceAppliesAndClearsFocusModeEnforcement() {
+        val now = 1_700_000_000_000L
+        val session = FocusScheduleEngine.startSession(
+            preset = FocusPreset.HOMEWORK,
+            durationMinutes = 30,
+            childId = "c1",
+            nowMs = now
+        )
+        val patterns = FocusScheduleEngine.focusBlockedPatterns(session, now)
+        try {
+            SafeNestDnsVpnService.updateFocusModeEnforcement(active = true, patterns = patterns)
+            assertTrue(SafeNestDnsVpnService.runtimeState.value.focusModeEnforced)
+            assertTrue(SafeNestDnsVpnService.testDomainAgainstInMemoryBlocklist("www.roblox.com").blocked)
+
+            SafeNestDnsVpnService.updateFocusModeEnforcement(active = false, patterns = emptySet())
+            assertFalse(SafeNestDnsVpnService.runtimeState.value.focusModeEnforced)
+            assertFalse(SafeNestDnsVpnService.testDomainAgainstInMemoryBlocklist("www.roblox.com").blocked)
+        } finally {
+            SafeNestDnsVpnService.updateFocusModeEnforcement(active = false, patterns = emptySet())
+        }
     }
 }

@@ -98,6 +98,10 @@ class SafeNestDnsVpnService : VpnService() {
 
     private var categoryMonitorJob: Job? = null
 
+    private lateinit var pinStore: LocalPinStore
+
+    private val recentBlockedAlertTimes = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
     @Volatile
     private var activeRules: LocalFilterSnapshot = LocalFilterSnapshot()
 
@@ -105,10 +109,10 @@ class SafeNestDnsVpnService : VpnService() {
 
     override fun onCreate() {
         super.onCreate()
-        val store = LocalPinStore(applicationContext)
+        pinStore = LocalPinStore(applicationContext)
         usageChecker = DeviceProtectionChecker(applicationContext)
         serviceScope.launch {
-            store.filterSnapshotFlow.collect { snapshot ->
+            pinStore.filterSnapshotFlow.collect { snapshot ->
                 activeRules = snapshot
                 updateInMemoryBlocklist(snapshot.customBlockedDomains)
                 updateAllowlist(snapshot.allowedDomains)
@@ -184,12 +188,21 @@ class SafeNestDnsVpnService : VpnService() {
             vpnInterface = established
             _runtimeState.update { it.copy(running = true) }
             packetLoopJob = serviceScope.launch {
+                val initial = runCatching { pinStore.getFilterSnapshot() }.getOrNull()
+                if (initial != null) {
+                    applyFilterSnapshot(initial)
+                }
                 runLocalDnsProxyLoop(established)
             }
             categoryMonitorJob?.cancel()
             categoryMonitorJob = serviceScope.launch {
-                evaluateAndApplyCategoryLimits(usageChecker, activeRules)
-                applyFocusModeFromSnapshot(activeRules)
+                val initial = runCatching { pinStore.getFilterSnapshot() }.getOrNull()
+                if (initial != null) {
+                    applyFilterSnapshot(initial)
+                } else {
+                    evaluateAndApplyCategoryLimits(usageChecker, activeRules)
+                    applyFocusModeFromSnapshot(activeRules)
+                }
                 while (isActive) {
                     delay(CATEGORY_LIMIT_POLL_MS)
                     evaluateAndApplyCategoryLimits(usageChecker, activeRules)
@@ -200,6 +213,29 @@ class SafeNestDnsVpnService : VpnService() {
             Log.e(TAG, "Failed to start Local DNS Proxy VPN", e)
             stopVpn()
         }
+    }
+
+    private fun applyFilterSnapshot(snapshot: LocalFilterSnapshot) {
+        activeRules = snapshot
+        updateInMemoryBlocklist(snapshot.customBlockedDomains)
+        updateAllowlist(snapshot.allowedDomains)
+        updateUpstreamProvider(snapshot.upstreamDnsProvider)
+        evaluateAndApplyCategoryLimits(usageChecker, snapshot)
+        applyFocusModeFromSnapshot(snapshot)
+    }
+
+    private fun shouldEmitBlockedAlert(domain: String, verdict: DnsVerdict, nowMs: Long): Boolean {
+        if (recentBlockedAlertTimes.size > 256) {
+            val cutoff = nowMs - BLOCKED_ALERT_COOLDOWN_MS
+            recentBlockedAlertTimes.entries.removeIf { it.value < cutoff }
+        }
+        val key = "$domain|${verdict.name}"
+        val lastEmit = recentBlockedAlertTimes[key]
+        if (lastEmit != null && (nowMs - lastEmit) < BLOCKED_ALERT_COOLDOWN_MS) {
+            return false
+        }
+        recentBlockedAlertTimes[key] = nowMs
+        return true
     }
 
     private fun runLocalDnsProxyLoop(pfd: ParcelFileDescriptor) {
@@ -232,6 +268,10 @@ class SafeNestDnsVpnService : VpnService() {
                 ) ?: continue
 
                 val question = LocalDnsFilterEngine.parseDnsQuestion(udpPacket.payload) ?: continue
+                val nowMs = System.currentTimeMillis()
+                if (focusBlocklist.size() > 0 && !activeRules.focusSession.isActiveAt(nowMs)) {
+                    updateFocusModeEnforcement(active = false, patterns = emptySet())
+                }
                 val evaluation = LocalDnsFilterEngine.evaluateDomain(
                     rawDomain = question.domain,
                     rules = activeRules,
@@ -256,7 +296,9 @@ class SafeNestDnsVpnService : VpnService() {
                 }
 
                 if (evaluation.blocked) {
-                    _blockedEvents.tryEmit(logEntry)
+                    if (shouldEmitBlockedAlert(question.domain, evaluation.verdict, nowMs)) {
+                        _blockedEvents.tryEmit(logEntry)
+                    }
                     val sinkholePayload = LocalDnsFilterEngine.buildSinkholeResponse(udpPacket.payload, question)
                     writeReplyToTun(pfd, output, udpPacket, sinkholePayload)
                 } else {
@@ -395,6 +437,7 @@ class SafeNestDnsVpnService : VpnService() {
         private const val VIRTUAL_DNS_IP = "10.0.0.1"
         private const val UPSTREAM_TIMEOUT_MS = 2000
         private const val CATEGORY_LIMIT_POLL_MS = 30_000L
+        private const val BLOCKED_ALERT_COOLDOWN_MS = 60_000L
 
         const val ACTION_START = "com.example.action.START_DNS_VPN"
         const val ACTION_STOP = "com.example.action.STOP_DNS_VPN"

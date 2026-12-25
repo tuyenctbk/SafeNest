@@ -207,7 +207,7 @@ fun ControlsScreen(
                     )
                 }
                 Slider(
-                    value = sliderMinutes,
+                    value = sliderMinutes.coerceIn(15f, 720f),
                     onValueChange = {
                         sliderMinutes = it
                         val snappedNow = ((it / 15f).roundToInt() * 15).coerceIn(15, 720)
@@ -220,7 +220,7 @@ fun ControlsScreen(
                         val snapped = ((sliderMinutes / 15f).roundToInt() * 15).toLong().coerceIn(15L, 720L)
                         onUpdateRule(activeChild, "dailyLimitMin", snapped)
                     },
-                    valueRange = 30f..480f,
+                    valueRange = 15f..720f,
                     modifier = Modifier.testTag("daily_limit_slider")
                 )
             }

@@ -1151,6 +1151,7 @@ private fun SafeNestMainShell(
         !showOnboardingReplay &&
         !showAddChildDialog &&
         editingChild == null &&
+        !showFocusModeSheet &&
         pendingDisclosure == null &&
         pinModalMode == null
     if (canDisplayEngagementPrompt) {

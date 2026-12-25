@@ -143,7 +143,14 @@ fun DnsFilterScreen(
         }
     }
 
-    val liveTestMatch = remember(testQuery, effectivePatterns, effectiveAllowedDomains, vpnState.lastBlocklistSyncMs) {
+    val liveTestMatch = remember(
+        testQuery,
+        effectivePatterns,
+        effectiveAllowedDomains,
+        vpnState.lastBlocklistSyncMs,
+        vpnState.categoryBlockedPatterns,
+        vpnState.focusBlockedPatterns
+    ) {
         val cleaned = testQuery.trim()
         if (cleaned.isEmpty()) null else onTestDomainPattern(cleaned)
     }
@@ -746,7 +753,7 @@ private fun LiveDnsLogRow(
             }
         }
 
-        if (!isBlocked && !alreadyCustomBlocked && entry.verdict != DnsVerdict.ALLOWED_WHITELIST) {
+        if (!isBlocked && !alreadyCustomBlocked && entry.verdict != DnsVerdict.ALLOWED_WHITELIST && entry.domain.contains('.')) {
             TextButton(
                 onClick = onQuickBlockWildcard,
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),

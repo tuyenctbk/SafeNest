@@ -294,6 +294,19 @@ class LocalFamilyRepository(private val context: Context) : SafeNestRepository {
         }
     }
 
+    override suspend fun deleteAlerts(userId: String, alertIds: List<String>): Result<Int> = runCatching {
+        val idSet = alertIds.filter { it.isNotBlank() }.toSet()
+        if (idSet.isEmpty()) return@runCatching 0
+        var removedCount = 0
+        context.localFamilyDataStore.edit { prefs ->
+            val existing = decodeAlerts(prefs[alertsKey])
+            val updated = existing.filterNot { it.userId == userId && it.id in idSet }
+            removedCount = existing.size - updated.size
+            prefs[alertsKey] = encodeAlerts(updated)
+        }
+        removedCount
+    }
+
     override fun observeDailySummaries(userId: String): Flow<List<DailySummary>> =
         context.localFamilyDataStore.data.map { prefs ->
             decodeSummaries(prefs[summariesKey])

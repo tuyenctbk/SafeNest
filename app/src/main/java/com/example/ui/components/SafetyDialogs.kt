@@ -185,8 +185,8 @@ fun AddChildDialog(
                     Slider(
                         value = ageFloat,
                         onValueChange = { ageFloat = it },
-                        valueRange = 4f..17f,
-                        steps = 12
+                        valueRange = 3f..18f,
+                        steps = 14
                     )
                 }
 
