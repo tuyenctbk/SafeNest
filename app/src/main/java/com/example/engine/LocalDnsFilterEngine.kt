@@ -5,12 +5,14 @@ import java.io.ByteArrayOutputStream
 
 enum class DnsVerdict {
     ALLOWED,
+    ALLOWED_WHITELIST,
     BLOCKED_ADULT,
     BLOCKED_GAMBLING,
     BLOCKED_MALWARE,
     BLOCKED_SOCIAL,
     BLOCKED_CUSTOM,
     BLOCKED_CATEGORY_LIMIT,
+    BLOCKED_FOCUS_MODE,
     SAFESEARCH_ENFORCED
 }
 
@@ -22,7 +24,9 @@ data class DnsEvaluation(
     val matchedPattern: String? = null
 ) {
     val blocked: Boolean
-        get() = verdict != DnsVerdict.ALLOWED && verdict != DnsVerdict.SAFESEARCH_ENFORCED
+        get() = verdict != DnsVerdict.ALLOWED &&
+            verdict != DnsVerdict.ALLOWED_WHITELIST &&
+            verdict != DnsVerdict.SAFESEARCH_ENFORCED
 }
 
 enum class DomainPatternType {
@@ -35,7 +39,8 @@ enum class DomainPatternType {
 data class DomainPatternMatch(
     val blocked: Boolean,
     val matchedPattern: String? = null,
-    val patternType: DomainPatternType? = null
+    val patternType: DomainPatternType? = null,
+    val allowlisted: Boolean = false
 )
 
 enum class BlockedWebsiteSource {
@@ -468,13 +473,28 @@ object LocalDnsFilterEngine {
         rawDomain: String,
         rules: LocalFilterSnapshot,
         customBlocklist: InMemoryDomainBlocklist? = null,
-        categoryLimitBlocklist: InMemoryDomainBlocklist? = null
+        categoryLimitBlocklist: InMemoryDomainBlocklist? = null,
+        focusBlocklist: InMemoryDomainBlocklist? = null,
+        allowlist: InMemoryDomainBlocklist? = null
     ): DnsEvaluation {
         val startNs = System.nanoTime()
         val domain = InMemoryDomainBlocklist.normalizeQueryDomain(rawDomain)
 
         if (domain.isEmpty()) {
             return DnsEvaluation("", DnsVerdict.ALLOWED, "Empty query", 0.05)
+        }
+
+        // 0. Always-Allow parent exception list (highest priority over shields, blocklist, limits, and Focus Mode)
+        val allowMatch = allowlist?.match(domain)
+            ?: InMemoryDomainBlocklist(rules.allowedDomains).match(domain)
+        if (allowMatch.blocked) {
+            return DnsEvaluation(
+                domain = domain,
+                verdict = DnsVerdict.ALLOWED_WHITELIST,
+                reason = "Allowed by Always-Allow exception (${allowMatch.matchedPattern ?: domain})",
+                latencyMs = elapsedMs(startNs),
+                matchedPattern = allowMatch.matchedPattern
+            )
         }
 
         // 1. Custom parent-blocked domain patterns (exact/suffix, *.subdomains, wildcards, *keywords*)
@@ -499,6 +519,18 @@ object LocalDnsFilterEngine {
                 reason = "Sinkholed to 0.0.0.0 — daily category time limit reached (${categoryMatch.matchedPattern ?: domain})",
                 latencyMs = elapsedMs(startNs),
                 matchedPattern = categoryMatch.matchedPattern
+            )
+        }
+
+        // 1c. Timed Focus / Homework Mode Enforcement
+        val focusMatch = focusBlocklist?.match(domain)
+        if (focusMatch != null && focusMatch.blocked) {
+            return DnsEvaluation(
+                domain = domain,
+                verdict = DnsVerdict.BLOCKED_FOCUS_MODE,
+                reason = "Sinkholed to 0.0.0.0 — Focus Mode active (${focusMatch.matchedPattern ?: domain})",
+                latencyMs = elapsedMs(startNs),
+                matchedPattern = focusMatch.matchedPattern
             )
         }
 
@@ -552,7 +584,7 @@ object LocalDnsFilterEngine {
         return DnsEvaluation(
             domain = domain,
             verdict = DnsVerdict.ALLOWED,
-            reason = "Clean domain — forwarded to Cloudflare Family DNS (1.1.1.3)",
+            reason = "Clean domain — forwarded to ${rules.upstreamDnsProvider.primaryIp}",
             latencyMs = elapsedMs(startNs)
         )
     }

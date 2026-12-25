@@ -41,6 +41,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -189,6 +190,8 @@ fun LocalDnsShieldToggleChip(
 fun BlockedWebsiteRow(
     entry: BlockedWebsiteEntry,
     onRemove: (() -> Unit)?,
+    isAllowlisted: Boolean = false,
+    onQuickAllow: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val (sourceLabelRes, badgeTint) = when (entry.source) {
@@ -295,7 +298,21 @@ fun BlockedWebsiteRow(
                 }
             }
 
-            if (entry.removable && onRemove != null) {
+            if (isAllowlisted) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = StatusSafeGreen.copy(alpha = 0.14f),
+                    modifier = Modifier.padding(end = 6.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.dns_status_allowed),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = StatusSafeGreen,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            } else if (entry.removable && onRemove != null) {
                 IconButton(
                     onClick = onRemove,
                     modifier = Modifier.testTag("blocked_website_remove_${entry.domain}")
@@ -304,6 +321,19 @@ fun BlockedWebsiteRow(
                         imageVector = Icons.Filled.Close,
                         contentDescription = stringResource(R.string.dns_unblock_cd, entry.domain),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            } else if (onQuickAllow != null) {
+                TextButton(
+                    onClick = onQuickAllow,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    modifier = Modifier.testTag("blocked_website_allow_${entry.domain}")
+                ) {
+                    Text(
+                        text = stringResource(R.string.action_allow),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = StatusSafeGreen,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             } else {
@@ -329,6 +359,7 @@ fun LocalDnsFullCheckCard(
     onQueryChange: (String) -> Unit,
     evaluation: DnsEvaluation?,
     onQuickBlockDomain: (String) -> Unit,
+    onQuickAllowDomain: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -409,7 +440,12 @@ fun LocalDnsFullCheckCard(
                         DnsVerdict.BLOCKED_MALWARE -> stringResource(R.string.blocked_sites_verdict_malware)
                         DnsVerdict.BLOCKED_SOCIAL -> stringResource(R.string.blocked_sites_verdict_social)
                         DnsVerdict.BLOCKED_CATEGORY_LIMIT -> stringResource(R.string.blocked_sites_verdict_time_limit)
+                        DnsVerdict.BLOCKED_FOCUS_MODE -> stringResource(R.string.dns_reason_focus_mode)
                         DnsVerdict.SAFESEARCH_ENFORCED -> stringResource(R.string.blocked_sites_verdict_safesearch)
+                        DnsVerdict.ALLOWED_WHITELIST -> stringResource(
+                            R.string.blocked_sites_verdict_allowlisted,
+                            eval.matchedPattern ?: eval.domain
+                        )
                         DnsVerdict.ALLOWED -> stringResource(R.string.blocked_sites_verdict_allowed)
                     }
                     val latencyLabel = String.format(Locale.US, "%.2f", eval.latencyMs)
@@ -433,7 +469,8 @@ fun LocalDnsFullCheckCard(
                                 Icon(
                                     imageVector = when {
                                         eval.blocked -> Icons.Filled.Block
-                                        eval.verdict == DnsVerdict.SAFESEARCH_ENFORCED -> Icons.Filled.VerifiedUser
+                                        eval.verdict == DnsVerdict.SAFESEARCH_ENFORCED ||
+                                            eval.verdict == DnsVerdict.ALLOWED_WHITELIST -> Icons.Filled.VerifiedUser
                                         else -> Icons.Filled.CheckCircle
                                     },
                                     contentDescription = null,
@@ -462,7 +499,7 @@ fun LocalDnsFullCheckCard(
                                 }
                             }
 
-                            if (!eval.blocked && eval.domain.contains('.')) {
+                            if (!eval.blocked && eval.verdict != DnsVerdict.ALLOWED_WHITELIST && eval.domain.contains('.')) {
                                 FilledTonalButton(
                                     onClick = { onQuickBlockDomain(eval.domain) },
                                     shape = RoundedCornerShape(12.dp),
@@ -479,6 +516,28 @@ fun LocalDnsFullCheckCard(
                                     Spacer(Modifier.width(6.dp))
                                     Text(
                                         text = stringResource(R.string.blocked_sites_block_now_cta, eval.domain),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            } else if (eval.blocked && onQuickAllowDomain != null && eval.domain.contains('.')) {
+                                FilledTonalButton(
+                                    onClick = { onQuickAllowDomain(eval.domain) },
+                                    shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                                    modifier = Modifier
+                                        .height(48.dp)
+                                        .testTag("blocked_sites_checker_allow_now")
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Filled.VerifiedUser,
+                                        contentDescription = null,
+                                        tint = StatusSafeGreen,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(
+                                        text = stringResource(R.string.blocked_sites_allow_now_cta, eval.domain),
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )

@@ -237,6 +237,7 @@ fun ShieldLabScreen(
                                 )
                                 vpnState.recentLogs.take(4).forEach { entry ->
                                     val blocked = entry.verdict != DnsVerdict.ALLOWED &&
+                                        entry.verdict != DnsVerdict.ALLOWED_WHITELIST &&
                                         entry.verdict != DnsVerdict.SAFESEARCH_ENFORCED
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
@@ -248,7 +249,9 @@ fun ShieldLabScreen(
                                             modifier = Modifier.weight(1f)
                                         )
                                         Text(
-                                            text = if (blocked) "0.0.0.0" else stringResource(R.string.shield_status_ok),
+                                            text = stringResource(
+                                                if (blocked) R.string.dns_status_blocked else R.string.shield_status_ok
+                                            ),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = if (blocked) StatusDangerRed else StatusSafeGreen
                                         )
@@ -472,11 +475,13 @@ fun ShieldLabScreen(
                             dnsRes.domain.isEmpty() -> stringResource(R.string.dns_reason_empty)
                             dnsRes.verdict == DnsVerdict.BLOCKED_CUSTOM -> stringResource(R.string.dns_reason_custom)
                             dnsRes.verdict == DnsVerdict.BLOCKED_CATEGORY_LIMIT -> stringResource(R.string.dns_reason_category_limit)
+                            dnsRes.verdict == DnsVerdict.BLOCKED_FOCUS_MODE -> stringResource(R.string.dns_reason_focus_mode)
                             dnsRes.verdict == DnsVerdict.BLOCKED_ADULT -> stringResource(R.string.dns_reason_adult)
                             dnsRes.verdict == DnsVerdict.BLOCKED_GAMBLING -> stringResource(R.string.dns_reason_gambling)
                             dnsRes.verdict == DnsVerdict.BLOCKED_MALWARE -> stringResource(R.string.dns_reason_malware)
                             dnsRes.verdict == DnsVerdict.BLOCKED_SOCIAL -> stringResource(R.string.dns_reason_social)
                             dnsRes.verdict == DnsVerdict.SAFESEARCH_ENFORCED -> stringResource(R.string.dns_reason_safesearch)
+                            dnsRes.verdict == DnsVerdict.ALLOWED_WHITELIST -> stringResource(R.string.dns_reason_allowlist)
                             else -> stringResource(R.string.dns_reason_allowed)
                         }
                         Surface(

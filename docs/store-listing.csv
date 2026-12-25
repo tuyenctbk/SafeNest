@@ -8,6 +8,7 @@ Key Capabilities:
 • Parent AI Safety Coach & Risk Advisor: Get calm parenting scripts, check suspicious apps, links, or screenshots via Android Photo Picker, and review weekly coaching briefs—running locally on-device or with your optional personal Gemini API key (BYOK) featuring local PII redaction and daily budget controls.
 • On-Device AI Notification Scanning: A 3-stage local NLP engine screens notifications for signs of cyberbullying, self-harm risk, grooming, or phishing without sending raw message content to external servers.
 • Child Guard Mode & Parent PIN: Lock settings behind a locally hashed 4-digit PIN and sync child profiles and blocklists via Google Sign-In.
+• Focus Mode, Whitelist & Alert Triage: Start timed Homework & Focus sessions, keep trusted sites open via Always-Allow exceptions, edit child profiles with age presets, and review alerts with one-tap Allow, Block, or Ask Coach actions.
 
 Built for Family Privacy:
 No third-party ads, no data brokers, and clear disclosures before any optional permission is requested."
@@ -20,6 +21,7 @@ Tính năng nổi bật:
 • Cố vấn AI Phụ huynh & Kiểm tra Rủi ro: Nhận gợi ý trò chuyện nhẹ nhàng, kiểm tra ứng dụng, liên kết hoặc ảnh chụp qua Bộ chọn Ảnh Android (không cần quyền lưu trữ), chạy cục bộ hoặc dùng khóa Gemini API cá nhân tùy chọn (BYOK) có ẩn danh thông tin nhạy cảm và giới hạn ngân sách ngày.
 • Quét thông báo AI trên thiết bị: Bộ phân tích 3 tầng phát hiện dấu hiệu bắt nạt mạng, tự hại, dụ dỗ hoặc lừa đảo mà không gửi nội dung gốc ra ngoài.
 • Chế độ Bảo vệ Trẻ & Mã PIN: Khóa cài đặt bằng mã PIN 4 chữ số băm cục bộ và đồng bộ hồ sơ an toàn qua Google.
+• Chế độ Tập trung, Danh sách cho phép & Xử lý cảnh báo nhanh: Bật phiên Học tập & Tập trung có hẹn giờ, giữ các trang an toàn bằng danh sách Luôn cho phép, chỉnh sửa hồ sơ theo độ tuổi và xử lý cảnh báo bằng 1 chạm (Cho phép, Chặn, Hỏi cố vấn).
 
 Thiết kế vì quyền riêng tư gia đình:
 Không quảng cáo bên thứ ba, không bán dữ liệu và luôn minh bạch trước mọi quyền tùy chọn."
@@ -32,6 +34,7 @@ Funciones principales:
 • Guía Parental IA y Detector de Riesgos: Recibe consejos prácticos, analiza apps, enlaces o capturas con el Selector de Fotos de Android y consulta resúmenes semanales—funciona localmente o con tu clave personal de Gemini (BYOK) con redacción local de datos personales.
 • Análisis local de notificaciones: Motor NLP de 3 fases en el dispositivo que detecta señales de ciberacoso, autolesión, engaño o phishing sin enviar mensajes originales a servidores externos.
 • Modo Protección Infantil y PIN: Protege los ajustes con un PIN de 4 dígitos con hash local y sincroniza perfiles con Google.
+• Modo Enfoque, Lista Blanca y Alertas Rápidas: Inicia sesiones de deberes con temporizador, mantén sitios seguros en Permitir siempre, edita perfiles por edad y gestiona alertas en un toque.
 
 Privacidad familiar ante todo:
 Sin anuncios de terceros, sin intermediarios de datos y con avisos claros antes de cada permiso opcional."
@@ -44,6 +47,7 @@ Fonctionnalités clés :
 • Coach Parental IA et Analyse de Risques : Obtenez des conseils bienveillants, vérifiez applis, liens ou captures via le Sélecteur de photos Android et consultez le point hebdomadaire—en mode local hors ligne ou avec votre clé API Gemini personnelle (BYOK) incluant masquage local des données personnelles.
 • Analyse IA des notifications sur l'appareil : Moteur NLP local en 3 étapes détectant cyberharcèlement, automutilation, manipulation ou hameçonnage sans transférer les messages bruts.
 • Mode Garde Enfant et code PIN : Verrouillez les règles avec un PIN à 4 chiffres haché localement et synchronisez via Google.
+• Mode Concentration, Liste Blanche et Alertes : Lancez des sessions Devoirs minutées, gardez les sites sûrs autorisés, modifiez les profils par âge et traitez les alertes en un geste.
 
 Conçu pour la vie privée :
 Sans publicité tierce, sans revente de données et avec information claire avant chaque autorisation optionnelle."
@@ -56,6 +60,7 @@ Wichtige Funktionen:
 • KI-Elterncoach & Risiko-Check: Erhalten Sie ruhige Gesprächstipps, prüfen Sie Apps, Links oder Screenshots über die Android-Fotoauswahl und lesen Sie Wochenbriefings – lokal auf dem Gerät oder optional mit eigenem Gemini-API-Schlüssel (BYOK) samt lokaler PII-Schwärzung.
 • Lokale KI-Benachrichtigungsprüfung: Dreistufige On-Device-NLP erkennt Hinweise auf Cybermobbing, Selbstgefährdung, Grooming oder Phishing ohne Upload roher Texte.
 • Kinderschutzmodus & Eltern-PIN: Sichern Sie Regeln per lokal gehashter 4-stelliger PIN und Google-Synchronisierung.
+• Fokusmodus, Ausnahmen & Schnellaktionen: Starten Sie zeitgesteuerte Hausaufgaben-Sitzungen, erlauben Sie vertrauenswürdige Seiten dauerhaft, bearbeiten Sie Profile nach Alter und klären Sie Warnungen per Tipp.
 
 Datenschutz für Familien:
 Keine Drittanbieter-Werbung, kein Datenhandel und klare Hinweise vor jeder optionalen Berechtigung."
@@ -68,6 +73,7 @@ Recursos principais:
 • Guia Parental IA e Detector de Riscos: Receba roteiros de conversa, avalie apps, links ou capturas pelo Seletor de Fotos do Android e veja resumos semanais—rodando no aparelho ou com sua chave Gemini pessoal opcional (BYOK) com ocultação local de dados sensíveis.
 • Análise local de notificações: Motor NLP local em 3 etapas detecta sinais de cyberbullying, autoagressão, aliciamento ou phishing sem enviar mensagens originais.
 • Modo Proteção Infantil e PIN: Trave as configurações com PIN de 4 dígitos em hash local e sincronize perfis pelo Google.
+• Modo Foco, Lista de Permitidos e Alertas: Inicie sessões cronometradas de estudo, libere sites confiáveis, edite perfis por idade e resolva alertas com um toque.
 
 Privacidade familiar em primeiro lugar:
 Sem anúncios de terceiros, sem venda de dados e com explicação clara antes de qualquer permissão opcional."
@@ -80,6 +86,7 @@ Funzionalità principali:
 • Coach IA Genitori e Analisi Rischi: Ottieni consigli pratici, controlla app, link o schermate tramite il Selettore Foto Android e leggi i briefing settimanali—elaborazione locale sul dispositivo oppure con la tua chiave API Gemini personale (BYOK) con oscuramento locale dei dati sensibili.
 • Scansione notifiche IA sul dispositivo: Motore NLP locale a 3 fasi che individua segnali di cyberbullismo, autolesionismo, adescamento o phishing senza inviare i testi originali.
 • Modalità Protezione Bambino e PIN: Blocca le regole con un PIN a 4 cifre con hash locale e sincronizza con Google.
+• Modalità Focus, Eccezioni e Azioni Rapide: Avvia sessioni di studio a tempo, consenti sempre i siti affidabili, modifica i profili per età e gestisci gli avvisi con un tocco.
 
 Progettato per la privacy familiare:
 Nessuna pubblicità di terze parti, nessuna vendita di dati e informative chiare prima di ogni autorizzazione facoltativa."
@@ -92,6 +99,7 @@ ja-JP,Japanese,SafeNest：DNS・AIコーチ,端末内DNSフィルタ、カテゴ
 ・保護者向けAI安全コーチ＆リスク診断：声かけのヒントやアプリ・URL・Androidフォトピッカー経由のスクリーンショット診断、週間ブリーフを提供。完全オフラインの端末内モードに加え、任意の個人Gemini APIキー（BYOK・個人情報自動マスク付き）も利用できます。
 ・端末内AI通知スキャン：3段階のローカルNLP処理でいじめ・自傷・勧誘・詐欺の兆候を検知し、本文を外部へ送信しません。
 ・チャイルドガードと保護者PIN：端末内ハッシュ保存の4桁PINで設定を保護し、Googleサインインで家族ルールを同期します。
+・集中モード・許可リスト・即時対応：宿題タイマー、信頼サイトの常時許可、年齢別プリセット付きプロフィール編集、通知のワンタップ許可・ブロックに対応します。
 
 家族のプライバシー設計：
 第三者広告やデータ売買は一切なく、任意権限の前には明確な説明を表示します。"
@@ -104,6 +112,7 @@ ko-KR,Korean,SafeNest: DNS 및 AI 코치,"기기 내 DNS 필터, 카테고리 �
 • 보호자 AI 안전 코치 & 위험 점검: 대화 가이드, 의심 앱·링크·Android 사진 선택기 스크린샷 위험 점검, 주간 코칭 브리핑을 제공합니다. 기기 내 오프라인 모드는 물론 개인 Gemini API 키(BYOK, 로컬 개인정보 가림 포함)도 선택할 수 있습니다.
 • 기기 내 AI 알림 스캔: 3단계 로컬 NLP 엔진이 사이버 괴롭힘, 자해 위험, 유인, 피싱 징후를 원본 메시지 전송 없이 감지합니다.
 • 자녀 보호 모드 및 PIN: 로컬 해시 저장되는 4자리 PIN으로 규칙을 잠그고 Google 로그인으로 동기화합니다.
+• 집중 모드, 허용 목록 및 빠른 알림 조치: 타이머 숙제 모드, 신뢰 사이트 항상 허용, 연령별 프로필 편집, 알림 원탭 허용·차단을 지원합니다.
 
 가족 프라이버시 원칙:
 제3자 광고나 데이터 판매가 없으며 모든 선택 권한 요청 전 명확히 안내합니다."
@@ -116,6 +125,7 @@ zh-CN,Chinese (Simplified),SafeNest：DNS与AI安全助手,本机DNS过滤、分
 • 家长 AI 安全助手与风险评估：提供温和沟通建议、每周指导简报，并可通过 Android 照片选择器检查可疑应用、链接或截图风险；支持零联网本机模式，也可选配个人 Gemini API 密钥（BYOK，含本地隐私脱敏与每日预算保护）。
 • 端侧 AI 通知扫描：三阶段本地 NLP 引擎识别网络欺凌、自伤风险、诱导或诈骗信号，原始消息绝不外传。
 • 儿童守护模式与家长 PIN：采用本地哈希存储的 4 位 PIN 锁定规则，并通过 Google 安全同步配置。
+• 专注模式、白名单与一键处理：支持定时作业专注、可信网站始终允许、按年龄编辑档案，并在提醒卡片一键允许、拦截或咨询教练。
 
 专注家庭隐私：
 无第三方广告，不出售数据，申请任何可选权限前均提供清晰说明。"
@@ -128,6 +138,7 @@ zh-TW,Chinese (Traditional),SafeNest：DNS與AI守護助手,本機DNS過濾、�
 • 家長 AI 安全教練與風險檢測：取得溫和對話引導與每週簡報，並可透過 Android 相片選擇器檢查可疑應用程式、網址或截圖；支援本機離線模式，亦可選用個人 Gemini API 金鑰（BYOK，具備本機個資遮蔽與每日額度控管）。
 • 裝置端 AI 通知掃描：三階段本機 NLP 引擎偵測網路霸凌、自傷風險、誘騙或詐騙訊號，原始訊息絕不外流。
 • 兒童守護模式與家長 PIN：使用本機雜湊儲存的 4 位數 PIN 鎖定規則，並透過 Google 登入同步家庭設定。
+• 專注模式、白名單與一鍵處理：支援定時功課專注、信任網站永遠允許、依年齡編輯檔案，以及提醒卡片一鍵允許、封鎖或詢問教練。
 
 以家庭隱私為核心：
 無第三方廣告、不販售個人資料，每項選用權限申請前皆提供透明說明。"
@@ -140,6 +151,7 @@ ar,Arabic,SafeNest: DNS ومرشد ذكي,تصفية DNS محلية، حدود �
 • مرشد الأمان الذكي وفحص المخاطر: احصل على نصائح تربوية هادئة وافحص التطبيقات أو الروابط أو لقطات الشاشة عبر منتقي صور Android—يعمل محليًا على الجهاز أو اختياريًا بمفتاح Gemini API الخاص بك (BYOK) مع إخفاء البيانات الشخصية محليًا.
 • فحص الإشعارات بالذكاء المحلي: محرك لغوي من 3 مراحل يرصد التنمر الإلكتروني أو إيذاء النفس أو الاستدراج أو الاحتيال دون إرسال نصوص الرسائل للخارج.
 • وضع حماية الطفل ورمز PIN: اقفل القواعد برمز PIN من 4 أرقام محفوظ بتجزئة محلية وزامن الإعدادات بحساب Google.
+• وضع التركيز والقائمة البيضاء والتنبيهات السريعة: ابدأ جلسات مذاكرة مؤقتة، واسمح بالمواقع الموثوقة دائمًا، وعدّل الملفات حسب العمر، واتخذ إجراءات فورية بلمسة واحدة.
 
 مصمم لخصوصية العائلة:
 بدون إعلانات خارجية أو بيع بيانات، ومع توضيح صريح قبل كل إذن اختياري."
@@ -152,6 +164,7 @@ hi-IN,Hindi,SafeNest: DNS और AI कोच,"स्थानीय DNS फ़�
 • अभिभावक AI सुरक्षा कोच और जोखिम सलाहकार: शांत बातचीत के सुझाव पाएं, Android फ़ोटो पिकर से ऐप, लिंक या स्क्रीनशॉट जांचें—पूरी तरह ऑन-डिवाइस या अपनी वैकल्पिक निजी Gemini API कुंजी (BYOK) के साथ स्थानीय PII सुरक्षा सहित।
 • ऑन-डिवाइस AI नोटिफ़िकेशन स्कैनिंग: 3-स्तरीय स्थानीय NLP इंजन साइबरबुलिंग, आत्म-हानि, प्रलोभन या फ़िशिंग के संकेत बिना मूल संदेश बाहर भेजे पहचानता है।
 • चाइल्ड गार्ड मोड और अभिभावक PIN: स्थानीय हैश किए गए 4-अंकीय PIN से नियम लॉक करें और Google से सिंक करें।
+• फ़ोकस मोड, अलाउलिस्ट और त्वरित अलर्ट: टाइमर के साथ पढ़ाई मोड चालू करें, भरोसेमंद साइटों को हमेशा अनुमति दें, आयु के अनुसार प्रोफ़ाइल बदलें और एक टैप में अलर्ट पर कार्रवाई करें।
 
 पारिवारिक गोपनीयता के लिए निर्मित:
 कोई तृतीय-पक्ष विज्ञापन नहीं, कोई डेटा बिक्री नहीं, और हर वैकल्पिक अनुमति से पहले स्पष्ट जानकारी।"
@@ -164,6 +177,7 @@ Fitur Utama:
 • Pelatih Keamanan AI & Pemeriksa Risiko: Dapatkan panduan komunikasi tenang, periksa aplikasi, tautan, atau tangkapan layar via Pemilih Foto Android—berjalan lokal di perangkat atau dengan kunci API Gemini pribadi opsional (BYOK) beserta penyamaran data pribadi lokal.
 • Pemindaian Notifikasi AI di Perangkat: Mesin NLP 3 tahap mendeteksi tanda perundungan siber, menyakiti diri, bujukan berbahaya, atau phishing tanpa mengirim pesan asli ke luar.
 • Mode Penjaga Anak & PIN Orang Tua: Kunci aturan dengan PIN 4 digit ter-hash lokal dan sinkronkan lewat Google.
+• Mode Fokus, Daftar Izinkan & Tindak Cepat: Jalankan sesi belajar berjangka, izinkan situs tepercaya selalu, edit profil sesuai usia, dan tangani peringatan dalam satu ketukan.
 
 Dirancang untuk Privasi Keluarga:
 Tanpa iklan pihak ketiga, tanpa penjualan data, dan penjelasan jelas sebelum setiap izin opsional."
@@ -176,6 +190,7 @@ th,Thai,SafeNest: DNS และโค้ช AI,กรอง DNS บนเคร�
 • โค้ช AI ผู้ปกครองและตรวจความเสี่ยง: รับแนวทางพูดคุยอย่างใจเย็น ตรวจแอป ลิงก์ หรือภาพหน้าจอผ่านตัวเลือกรูปภาพ Android—ทำงานบนเครื่องโดยสมบูรณ์หรือใช้คีย์ Gemini API ส่วนตัว (BYOK) พร้อมซ่อนข้อมูลส่วนตัวอัตโนมัติบนเครื่อง
 • สแกนการแจ้งเตือน AI บนเครื่อง: ระบบ NLP 3 ขั้นตอนช่วยตรวจจับการกลั่นแกล้ง การทำร้ายตนเอง การหลอกลวง หรือฟิชชิงโดยไม่ส่งข้อความดิบออกนอกเครื่อง
 • โหมดป้องกันเด็กและ PIN ผู้ปกครอง: ล็อกการตั้งค่าด้วย PIN 4 หลักแบบแฮชบนเครื่องและซิงก์ผ่าน Google
+• โหมดโฟกัส รายการอนุญาต และจัดการแจ้งเตือนไว: ตั้งเวลาการบ้าน อนุญาตเว็บที่ไว้ใจเสมอ แก้ไขโปรไฟล์ตามวัย และกดอนุญาตหรือบล็อกแจ้งเตือนได้ในแตะเดียว
 
 สร้างเพื่อความเป็นส่วนตัวของครอบครัว:
 ไม่มีโฆษณาบุคคลที่สาม ไม่ขายข้อมูล และอธิบายชัดเจนก่อนขอสิทธิ์เพิ่มเติมทุกครั้ง"
@@ -188,6 +203,7 @@ ru-RU,Russian,SafeNest: DNS и ИИ-помощник,"Локальный DNS-ф�
 • ИИ-советник и проверка рисков: получайте спокойные рекомендации, проверяйте приложения, ссылки и скриншоты через системный выбор фото Android — локально на устройстве или с личным API-ключом Gemini (BYOK) и локальным скрытием личных данных.
 • Локальное ИИ-сканирование уведомлений: 3-этапный NLP-движок выявляет признаки кибербуллинга, самоповреждения, манипуляций и фишинга без отправки исходных текстов.
 • Детский режим и PIN родителя: защита настроек 4-значным PIN с локальным хешированием и облачной синхронизацией через Google.
+• Режим фокуса, белый список и быстрые действия: таймер для учёбы, список всегда разрешённых сайтов, настройка профилей по возрасту и обработка уведомлений в одно касание.
 
 Конфиденциальность семьи на первом месте:
 Никакой сторонней рекламы и продажи данных, прозрачные пояснения перед каждым запросом разрешения."
@@ -200,6 +216,7 @@ Temel Özellikler:
 • Ebeveyn YZ Güvenlik Koçu ve Risk Danışmanı: Sakin iletişim önerileri alın; Android Fotoğraf Seçici ile uygulamaları, bağlantıları veya ekran görüntülerini inceleyin—tamamen cihaz içinde ya da yerel gizlilik maskelemeli isteğe bağlı kişisel Gemini API anahtarıyla (BYOK) çalışır.
 • Cihaz İçi YZ Bildirim Taraması: 3 aşamalı yerel NLP motoru siber zorbalık, kendine zarar verme, istismar veya kimlik avı sinyallerini ham mesajları dışa göndermeden tarar.
 • Çocuk Koruma Modu ve Ebeveyn PIN: Yerel karma 4 haneli PIN ve Google ile güvenli kural senkronizasyonu.
+• Odak Modu, İzin Listesi ve Hızlı Uyarılar: Zamanlayıcılı ödev oturumları başlatın, güvenilir sitelere her zaman izin verin, profilleri yaşa göre düzenleyin ve uyarıları tek dokunuşla yönetin.
 
 Aile Gizliliği İçin Tasarlandı:
 Üçüncü taraf reklam veya veri satışı yoktur; her isteğe bağlı izin öncesi net bilgilendirme sunulur."
@@ -212,6 +229,7 @@ Belangrijkste functies:
 • AI-Veiligheidscoach & Risicocheck: Krijg rustige gesprekstips, controleer apps, links of screenshots via Android Fotokiezer en lees weekbriefings—lokaal op het apparaat of optioneel met een eigen Gemini API-sleutel (BYOK) met lokale PII-afscherming.
 • Lokale AI-meldingsscan: Een 3-traps lokale NLP-engine herkent signalen van cyberpesten, zelfbeschadiging, grooming of phishing zonder ruwe berichten te verzenden.
 • Kindbewakingsmodus & ouder-PIN: Vergrendel regels met een lokaal gehashte 4-cijferige PIN en Google-synchronisatie.
+• Focusmodus, whitelist & snelle acties: Start huiswerktimers, sta vertrouwde sites altijd toe, bewerk profielen op leeftijd en handel meldingen af met één tik.
 
 Ontworpen voor gezinsprivacy:
 Geen advertenties van derden, geen gegevensverkoop en duidelijke uitleg vóór elke optionele toestemming."
@@ -224,6 +242,7 @@ Główne możliwości:
 • Rodzicielski Asystent AI i Doradca Ryzyka: Otrzymuj spokojne wskazówki, sprawdzaj aplikacje, linki lub zrzuty ekranu przez systemowy Wybór Zdjęć Androida — lokalnie na urządzeniu lub opcjonalnie z własnym kluczem Gemini API (BYOK) z lokalnym maskowaniem danych osobowych.
 • Lokalne skanowanie powiadomień AI: 3-etapowy silnik NLP wykrywa oznaki cyberprzemocy, samookaleczenia, manipulacji i phishingu bez wysyłania surowych treści wiadomości.
 • Tryb ochrony dziecka i PIN rodzica: Zabezpiecz reguły lokalnie haszowanym 4-cyfrowym PIN-em i synchronizacją Google.
+• Tryb skupienia, biała lista i szybkie akcje: Włączaj sesje nauki z timerem, zezwalaj na zaufane strony, edytuj profile według wieku i reaguj na alerty jednym dotknięciem.
 
 Z myślą o prywatności rodziny:
 Bez reklam firm trzecich i handlu danymi, z jasną informacją przed każdym opcjonalnym uprawnieniem."
@@ -236,6 +255,7 @@ uk,Ukrainian,SafeNest: DNS та ШІ-порадник,"Локальний DNS-ф
 • Батьківський ШІ-порадник і перевірка ризиків: отримуйте виважені підказки, перевіряйте застосунки, посилання або знімки екрана через системний вибір фото Android — локально на пристрої або за бажанням із власним ключем Gemini API (BYOK) та локальним приховуванням персональних даних.
 • Локальне ШІ-сканування сповіщень: 3-етапний NLP-рушій виявляє ознаки кібербулінгу, самопошкодження, маніпуляцій або фішингу без надсилання вихідних текстів.
 • Режим захисту дитини та PIN: блокуйте правила 4-значним PIN-кодом із локальним хешуванням і синхронізацією через Google.
+• Режим фокусу, білий список і швидкі дії: таймер для навчання, завжди дозволені сайти, редагування профілів за віком і керування сповіщеннями в один дотик.
 
 Створено для приватності родини:
 Без сторонньої реклами й продажу даних, із чіткими поясненнями перед кожним необов'язковим дозволом."
@@ -248,6 +268,7 @@ Keupayaan Utama:
 • Jurulatih Keselamatan AI & Penasihat Risiko: Dapatkan panduan perbualan tenang, semak aplikasi, pautan atau tangkapan skrin melalui Pemilih Foto Android—berjalan setempat pada peranti atau dengan kunci API Gemini peribadi pilihan (BYOK) berserta penyembunyian data peribadi setempat.
 • Imbasan Pemberitahuan AI Setempat: Enjin NLP 3 peringkat mengesan tanda buli siber, mencederakan diri, pemangsaan atau penipuan tanpa menghantar mesej asal ke luar.
 • Mod Pengawal Anak & PIN Ibu Bapa: Kunci tetapan dengan PIN 4 digit bercincang setempat dan segerakkan peraturan melalui Google.
+• Mod Fokus, Senarai Dibenarkan & Tindakan Pantas: Mulakan sesi kerja rumah bermasa, benarkan laman dipercayai sentiasa, sunting profil mengikut umur dan urus amaran dengan satu ketikan.
 
 Dibina untuk Privasi Keluarga:
 Tiada iklan pihak ketiga, tiada penjualan data dan penjelasan jelas sebelum setiap kebenaran pilihan."

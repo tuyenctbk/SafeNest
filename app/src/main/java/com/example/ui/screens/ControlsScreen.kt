@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,6 +53,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -60,10 +65,16 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.ChildProfile
 import com.example.engine.CategoryEnforcementSnapshot
+import com.example.engine.DailySchedulePlan
+import com.example.engine.FocusSessionState
 import com.example.service.InstalledLauncherApp
 import com.example.ui.components.BlockedWebsitesEntryCard
 import com.example.ui.components.CategoryLimitsEntryCard
 import com.example.ui.components.ConfirmDeleteChildDialog
+import com.example.ui.components.ControlsChildProfileCard
+import com.example.ui.components.ControlsFocusEntryCard
+import com.example.ui.components.SmartDailyScheduleCard
+import com.example.ui.components.pressSpringScale
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -75,6 +86,12 @@ fun ControlsScreen(
     totalBlockedWebsitesCount: Int = 0,
     customBlockedWebsitesCount: Int = 0,
     vpnRunning: Boolean = false,
+    focusSession: FocusSessionState = FocusSessionState(),
+    dailySchedulePlan: DailySchedulePlan = DailySchedulePlan(),
+    onOpenFocusSheet: () -> Unit = {},
+    onStopFocus: () -> Unit = {},
+    onUpdateDailySchedule: (DailySchedulePlan) -> Unit = {},
+    onApplyTodaySchedule: (ChildProfile, DailySchedulePlan) -> Unit = { _, _ -> },
     onOpenCategoryLimits: () -> Unit,
     onOpenBlockedWebsites: () -> Unit = {},
     onUpdateRule: (ChildProfile, String, Any) -> Unit,
@@ -83,7 +100,9 @@ fun ControlsScreen(
     onRemoveCustomDomain: (ChildProfile, String) -> Unit,
     onToggleBlockedApp: (ChildProfile, String) -> Unit,
     onDeleteChild: (ChildProfile) -> Unit,
-    onOpenAddChild: () -> Unit
+    onOpenAddChild: () -> Unit,
+    onEditChild: (ChildProfile) -> Unit = {},
+    onApplyAgePreset: (ChildProfile) -> Unit = {}
 ) {
     if (activeChild == null) {
         Box(
@@ -137,6 +156,24 @@ fun ControlsScreen(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        // Active Child Profile Header Card (Edit Profile + Age-Recommended Preset)
+        item(key = "controls_child_profile", contentType = "child_profile") {
+            ControlsChildProfileCard(
+                child = activeChild,
+                onEditChild = { onEditChild(activeChild) },
+                onApplyAgePreset = { onApplyAgePreset(activeChild) }
+            )
+        }
+
+        // Timed Focus & Homework Mode Entry Card
+        item(key = "controls_focus_card", contentType = "focus_entry") {
+            ControlsFocusEntryCard(
+                focusSession = focusSession,
+                onOpenFocusSheet = onOpenFocusSheet,
+                onStopFocus = onStopFocus
+            )
+        }
+
         // Screen Time Limit Card
         item(key = "daily_limit_card", contentType = "slider_card") {
             RuleSectionCard(
@@ -145,13 +182,20 @@ fun ControlsScreen(
                 subtitle = stringResource(R.string.daily_limit_subtitle, activeChild.name)
             ) {
                 val displayMins = ((sliderMinutes / 15f).roundToInt() * 15).coerceIn(15, 720)
+                val animatedDisplayMins by animateIntAsState(
+                    targetValue = displayMins,
+                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                    label = "dailyLimitMinsAnim"
+                )
+                val haptic = LocalHapticFeedback.current
+                var lastTickedSnap by remember(activeChild.id) { mutableStateOf(displayMins) }
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = stringResource(R.string.hours_minutes_per_day, displayMins / 60, displayMins % 60),
+                        text = stringResource(R.string.hours_minutes_per_day, animatedDisplayMins / 60, animatedDisplayMins % 60),
                         style = MaterialTheme.typography.titleLarge,
                         color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold
@@ -164,7 +208,14 @@ fun ControlsScreen(
                 }
                 Slider(
                     value = sliderMinutes,
-                    onValueChange = { sliderMinutes = it },
+                    onValueChange = {
+                        sliderMinutes = it
+                        val snappedNow = ((it / 15f).roundToInt() * 15).coerceIn(15, 720)
+                        if (snappedNow != lastTickedSnap) {
+                            lastTickedSnap = snappedNow
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        }
+                    },
                     onValueChangeFinished = {
                         val snapped = ((sliderMinutes / 15f).roundToInt() * 15).toLong().coerceIn(15L, 720L)
                         onUpdateRule(activeChild, "dailyLimitMin", snapped)
@@ -193,8 +244,18 @@ fun ControlsScreen(
             )
         }
 
+        // Smarter Daily Schedules (Weekday vs. Weekend Presets)
+        item(key = "smart_daily_schedule", contentType = "schedule_card") {
+            SmartDailyScheduleCard(
+                activeChild = activeChild,
+                plan = dailySchedulePlan,
+                onUpdatePlan = onUpdateDailySchedule,
+                onApplyToday = { plan -> onApplyTodaySchedule(activeChild, plan) }
+            )
+        }
+
         // Bedtime Schedule Card
-        item {
+        item(key = "bedtime_card", contentType = "bedtime_card") {
             RuleSectionCard(
                 icon = Icons.Filled.Bedtime,
                 title = stringResource(R.string.bedtime_title),
@@ -210,7 +271,9 @@ fun ControlsScreen(
                             selected = isSelected,
                             onClick = { onUpdateBedtime(activeChild, start, end) },
                             label = { Text(stringResource(labelRes)) },
-                            modifier = Modifier.testTag("bedtime_preset_${start.replace(":", "")}")
+                            modifier = Modifier
+                                .pressSpringScale(pressedScale = 0.94f)
+                                .testTag("bedtime_preset_${start.replace(":", "")}")
                         )
                     }
                 }

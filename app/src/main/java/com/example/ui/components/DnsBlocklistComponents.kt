@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
@@ -530,7 +531,11 @@ fun LivePatternTesterCard(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Icon(
-                                imageVector = if (result.blocked) Icons.Filled.Block else Icons.Filled.CheckCircle,
+                                imageVector = when {
+                                    result.blocked -> Icons.Filled.Block
+                                    result.allowlisted -> Icons.Filled.VerifiedUser
+                                    else -> Icons.Filled.CheckCircle
+                                },
                                 contentDescription = null,
                                 tint = accentColor,
                                 modifier = Modifier.size(20.dp)
@@ -540,13 +545,16 @@ fun LivePatternTesterCard(
                                 verticalArrangement = Arrangement.spacedBy(2.dp)
                             ) {
                                 Text(
-                                    text = if (result.blocked) {
-                                        stringResource(
+                                    text = when {
+                                        result.blocked -> stringResource(
                                             R.string.dns_tester_result_blocked,
                                             result.matchedPattern.orEmpty()
                                         )
-                                    } else {
-                                        stringResource(R.string.dns_tester_result_allowed)
+                                        result.allowlisted -> stringResource(
+                                            R.string.dns_tester_result_allowlisted,
+                                            result.matchedPattern.orEmpty()
+                                        )
+                                        else -> stringResource(R.string.dns_tester_result_allowed)
                                     },
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,

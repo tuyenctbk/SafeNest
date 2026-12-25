@@ -18,9 +18,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -86,6 +88,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -111,6 +114,8 @@ import com.example.auth.isFirebaseConfigured
 import com.example.auth.safeAuthStateFlow
 import com.example.auth.safeCurrentFirebaseUser
 import com.example.auth.signOutUser
+import com.example.ui.components.pressSpringScale
+import com.example.data.ChildProfile
 import com.example.data.FamilyRepository
 import com.example.data.LocalFamilyRepository
 import com.example.data.LocalPinStore
@@ -122,7 +127,9 @@ import com.example.service.WeeklySummaryNotifier
 import com.example.ui.SafeNestViewModel
 import com.example.ui.components.AddChildDialog
 import com.example.ui.components.ChildGuardModeScreen
+import com.example.ui.components.EditChildProfileDialog
 import com.example.ui.components.EngagementPromptHost
+import com.example.ui.components.FocusModeBottomSheet
 import com.example.ui.components.ParentPinDialog
 import com.example.ui.components.ProminentDisclosureDialog
 import kotlinx.coroutines.delay
@@ -350,6 +357,8 @@ private fun SafeNestMainShell(
     val localFilterSnapshot by viewModel.localFilterSnapshot.collectAsStateWithLifecycle()
     val activeBlockedWebsites by viewModel.activeBlockedWebsites.collectAsStateWithLifecycle()
     val customBlockedDomains by viewModel.customBlockedDomains.collectAsStateWithLifecycle()
+    val allowedDomains by viewModel.allowedDomains.collectAsStateWithLifecycle()
+    val upstreamDnsProvider by viewModel.upstreamDnsProvider.collectAsStateWithLifecycle()
     val deviceHealth by viewModel.deviceHealth.collectAsStateWithLifecycle()
     val installedApps by viewModel.installedApps.collectAsStateWithLifecycle()
     val labAiResult by viewModel.labAiResult.collectAsStateWithLifecycle()
@@ -374,6 +383,8 @@ private fun SafeNestMainShell(
     val aiIsThinking by viewModel.aiIsThinking.collectAsStateWithLifecycle()
     val aiIsTestingKey by viewModel.aiIsTestingKey.collectAsStateWithLifecycle()
     val aiKeyTestResult by viewModel.aiKeyTestResult.collectAsStateWithLifecycle()
+    val focusSessionState by viewModel.focusSessionState.collectAsStateWithLifecycle()
+    val dailySchedulePlan by viewModel.dailySchedulePlan.collectAsStateWithLifecycle()
 
     var currentTab by rememberSaveable { mutableStateOf(SafeNestTab.HOME) }
     var secondaryScreen by rememberSaveable { mutableStateOf(SecondaryScreen.NONE) }
@@ -395,10 +406,27 @@ private fun SafeNestMainShell(
         }
     }
     var showAddChildDialog by remember { mutableStateOf(false) }
+    var editingChild by remember { mutableStateOf<ChildProfile?>(null) }
+    var showFocusModeSheet by remember { mutableStateOf(false) }
     var pendingDisclosure by remember { mutableStateOf<DisclosureType?>(null) }
     var pinModalMode by remember { mutableStateOf<PinModalMode?>(null) }
     var pinErrorText by remember { mutableStateOf<String?>(null) }
     var pinErrorCounter by remember { mutableIntStateOf(0) }
+
+    val openBatteryOptimizationSettings: () -> Unit = {
+        val intent = Intent(
+            Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+            Uri.parse("package:${context.packageName}")
+        )
+        runCatching { context.startActivity(intent) }
+            .onFailure {
+                runCatching {
+                    context.startActivity(
+                        Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                    )
+                }
+            }
+    }
 
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -423,8 +451,8 @@ private fun SafeNestMainShell(
     }
 
     // Keep live modal context synced so delayed auto-prompts never fire or count impressions behind another dialog
-    LaunchedEffect(showAddChildDialog, pendingDisclosure, pinModalMode, showOnboardingReplay) {
-        val hasOpenModal = showAddChildDialog || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
+    LaunchedEffect(showAddChildDialog, editingChild, showFocusModeSheet, pendingDisclosure, pinModalMode, showOnboardingReplay) {
+        val hasOpenModal = showAddChildDialog || editingChild != null || showFocusModeSheet || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
         viewModel.updateUiPromptContext(
             hasOpenModal = hasOpenModal,
             isOnBlockingFlow = pinModalMode != null || pendingDisclosure != null || showOnboardingReplay
@@ -434,7 +462,7 @@ private fun SafeNestMainShell(
     // Evaluate optional app update only after each session has settled (never at cold start)
     LaunchedEffect(currentUserId, sessionVersion) {
         delay(16_000L)
-        val hasOpenModal = showAddChildDialog || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
+        val hasOpenModal = showAddChildDialog || editingChild != null || showFocusModeSheet || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
         viewModel.onSessionSettled(hasOpenModal = hasOpenModal)
     }
 
@@ -704,6 +732,7 @@ private fun SafeNestMainShell(
                                         vpnState = vpnState,
                                         filterSnapshot = localFilterSnapshot,
                                         activeBlockedWebsites = activeBlockedWebsites,
+                                        allowedDomains = allowedDomains,
                                         activeChildName = activeChild?.name,
                                         onToggleDnsVpn = { enable ->
                                             if (enable) {
@@ -716,6 +745,7 @@ private fun SafeNestMainShell(
                                         onAddDomainsBatch = viewModel::addBlockedWebsiteBatch,
                                         onRemoveCustomDomain = viewModel::removeRealtimeBlockedDomain,
                                         onClearCustomDomains = viewModel::clearRealtimeBlockedDomains,
+                                        onAddAllowedDomain = viewModel::addAllowedDomain,
                                         onToggleDnsShield = viewModel::toggleLocalDnsShield,
                                         onEvaluateWebsite = viewModel::evaluateWebsiteWithLocalDns
                                     )
@@ -764,10 +794,13 @@ private fun SafeNestMainShell(
                                         totalBlockedWebsitesCount = activeBlockedWebsites.size,
                                         customBlockedWebsitesCount = customBlockedDomains.size,
                                         aiCoachPrefs = aiCoachPrefs,
+                                        focusSession = focusSessionState,
+                                        hasParentPin = hasParentPin,
                                         onToggleWeeklyPush = viewModel::setWeeklySummaryNotifyEnabled,
                                         onSendWeeklyPushNow = triggerWeeklySummaryPush,
                                         onSelectChild = viewModel::selectChild,
                                         onOpenAddChild = { showAddChildDialog = true },
+                                        onEditChild = { child -> editingChild = child },
                                         onTogglePause = { child ->
                                             viewModel.updateRuleField(
                                                 child,
@@ -775,6 +808,29 @@ private fun SafeNestMainShell(
                                                 !child.downtimePaused
                                             )
                                         },
+                                        onToggleVpnRequest = { enable ->
+                                            if (enable) {
+                                                pendingDisclosure = DisclosureType.VPN
+                                            } else {
+                                                SafeNestDnsVpnService.stopService(context)
+                                                viewModel.trackVpnToggled(started = false)
+                                            }
+                                        },
+                                        onRequestUsageAccess = {
+                                            pendingDisclosure = DisclosureType.USAGE_STATS
+                                        },
+                                        onRequestNotificationAccess = {
+                                            pendingDisclosure = DisclosureType.NOTIFICATION_LISTENER
+                                        },
+                                        onRequestBatteryWhitelist = openBatteryOptimizationSettings,
+                                        onOpenPinSetup = {
+                                            pinErrorText = null
+                                            pinModalMode = PinModalMode.SETUP
+                                        },
+                                        onOpenFocusSheet = { showFocusModeSheet = true },
+                                        onExtendFocus15Min = { viewModel.extendFocusSession(15) },
+                                        onStopFocus = viewModel::stopFocusSession,
+                                        onGrantBonusTime = { child -> viewModel.grantBonusScreenTime(child, 15) },
                                         onSyncDeviceUsage = viewModel::syncThisDeviceUsage,
                                         onNavigateToAlerts = { currentTab = SafeNestTab.ALERTS },
                                         onNavigateToShield = { currentTab = SafeNestTab.SHIELD },
@@ -790,6 +846,8 @@ private fun SafeNestMainShell(
                                     tab == SafeNestTab.DNS -> DnsFilterScreen(
                                         vpnState = vpnState,
                                         customBlockedDomains = customBlockedDomains,
+                                        allowedDomains = allowedDomains,
+                                        upstreamProvider = upstreamDnsProvider,
                                         totalBlockedWebsitesCount = activeBlockedWebsites.size,
                                         activeChildName = activeChild?.name,
                                         onOpenBlockedWebsites = { secondaryScreen = SecondaryScreen.BLOCKED_WEBSITES },
@@ -805,6 +863,10 @@ private fun SafeNestMainShell(
                                         onAddPatternPack = viewModel::addRealtimePatternPack,
                                         onRemoveDomain = viewModel::removeRealtimeBlockedDomain,
                                         onClearAllDomains = viewModel::clearRealtimeBlockedDomains,
+                                        onAddAllowedDomain = viewModel::addAllowedDomain,
+                                        onRemoveAllowedDomain = viewModel::removeAllowedDomain,
+                                        onClearAllowedDomains = viewModel::clearAllowedDomains,
+                                        onSelectUpstreamProvider = viewModel::selectUpstreamDnsProvider,
                                         onTestDomainPattern = viewModel::testDomainAgainstVpnBlocklist
                                     )
 
@@ -815,6 +877,12 @@ private fun SafeNestMainShell(
                                         totalBlockedWebsitesCount = activeBlockedWebsites.size,
                                         customBlockedWebsitesCount = customBlockedDomains.size,
                                         vpnRunning = vpnState.running,
+                                        focusSession = focusSessionState,
+                                        dailySchedulePlan = dailySchedulePlan,
+                                        onOpenFocusSheet = { showFocusModeSheet = true },
+                                        onStopFocus = viewModel::stopFocusSession,
+                                        onUpdateDailySchedule = { plan -> viewModel.updateDailySchedulePlan(plan) },
+                                        onApplyTodaySchedule = viewModel::applyTodayScheduleToChild,
                                         onOpenCategoryLimits = { secondaryScreen = SecondaryScreen.CATEGORY_LIMITS },
                                         onOpenBlockedWebsites = { secondaryScreen = SecondaryScreen.BLOCKED_WEBSITES },
                                         onUpdateRule = viewModel::updateRuleField,
@@ -823,14 +891,26 @@ private fun SafeNestMainShell(
                                         onRemoveCustomDomain = viewModel::removeCustomBlockedDomain,
                                         onToggleBlockedApp = viewModel::toggleBlockedApp,
                                         onDeleteChild = viewModel::deleteChild,
-                                        onOpenAddChild = { showAddChildDialog = true }
+                                        onOpenAddChild = { showAddChildDialog = true },
+                                        onEditChild = { child -> editingChild = child },
+                                        onApplyAgePreset = viewModel::applyAgePresetToChild
                                     )
 
                                     tab == SafeNestTab.ALERTS -> AlertsScreen(
                                         alertsState = alertsState,
+                                        children = children,
+                                        allowedDomains = remember(allowedDomains) { allowedDomains.toSet() },
+                                        customBlockedDomains = remember(customBlockedDomains) { customBlockedDomains.toSet() },
                                         onAcknowledge = viewModel::acknowledgeAlert,
                                         onAcknowledgeAll = viewModel::acknowledgeAllAlerts,
-                                        onDelete = viewModel::deleteAlert
+                                        onClearReviewed = viewModel::clearReviewedAlerts,
+                                        onDelete = viewModel::deleteAlert,
+                                        onAllowDomain = viewModel::allowDomainFromAlert,
+                                        onBlockDomain = viewModel::blockDomainFromAlert,
+                                        onAskCoach = { alert ->
+                                            viewModel.askCoachAboutAlert(alert)
+                                            secondaryScreen = SecondaryScreen.AI_COACH
+                                        }
                                     )
 
                                     else -> ShieldLabScreen(
@@ -863,20 +943,7 @@ private fun SafeNestMainShell(
                                         onRequestNotificationAccess = {
                                             pendingDisclosure = DisclosureType.NOTIFICATION_LISTENER
                                         },
-                                        onRequestBatteryWhitelist = {
-                                            val intent = Intent(
-                                                Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                                                Uri.parse("package:${context.packageName}")
-                                            )
-                                            runCatching { context.startActivity(intent) }
-                                                .onFailure {
-                                                    runCatching {
-                                                        context.startActivity(
-                                                            Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-                                                        )
-                                                    }
-                                                }
-                                        },
+                                        onRequestBatteryWhitelist = openBatteryOptimizationSettings,
                                         onRunAiCheck = viewModel::runEdgeAiLabCheck,
                                         onLogAiAlert = viewModel::logLabAiAlertToFeed,
                                         onRunDnsCheck = { domain -> viewModel.runDnsLabCheck(domain, activeChild) },
@@ -921,6 +988,41 @@ private fun SafeNestMainShell(
                 viewModel.addChild(name, age, device, tone, limit, bedStart, bedEnd)
                 showAddChildDialog = false
             }
+        )
+    }
+
+    // Edit Child Profile Modal (name, age, device, avatar tone, optional age-recommended safety preset)
+    val childToEdit = editingChild
+    if (childToEdit != null) {
+        EditChildProfileDialog(
+            child = childToEdit,
+            onDismiss = { editingChild = null },
+            onSave = { name, age, device, tone, applyPreset ->
+                viewModel.updateChildProfile(
+                    child = childToEdit,
+                    name = name,
+                    age = age,
+                    deviceModel = device,
+                    avatarTone = tone,
+                    applyAgePreset = applyPreset
+                )
+                editingChild = null
+            }
+        )
+    }
+
+    // Timed Focus & Homework Mode Modal Bottom Sheet
+    if (showFocusModeSheet) {
+        FocusModeBottomSheet(
+            focusSession = focusSessionState,
+            vpnRunning = vpnState.running,
+            onDismiss = { showFocusModeSheet = false },
+            onStartFocus = { preset, minutes ->
+                viewModel.startFocusSession(preset, minutes)
+            },
+            onExtend15Min = { viewModel.extendFocusSession(15) },
+            onStopFocus = viewModel::stopFocusSession,
+            onEnableVpn = { pendingDisclosure = DisclosureType.VPN }
         )
     }
 
@@ -1048,6 +1150,7 @@ private fun SafeNestMainShell(
     val canDisplayEngagementPrompt = !isChildMode &&
         !showOnboardingReplay &&
         !showAddChildDialog &&
+        editingChild == null &&
         pendingDisclosure == null &&
         pinModalMode == null
     if (canDisplayEngagementPrompt) {
@@ -1090,12 +1193,23 @@ private fun TopBarDnsStatusPill(
         ),
         label = "topBarDotAlpha"
     )
+    val pillBg by androidx.compose.animation.animateColorAsState(
+        targetValue = if (running) StatusSafeGreen.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "topBarPillBg"
+    )
+    val pillContentColor by androidx.compose.animation.animateColorAsState(
+        targetValue = if (running) StatusSafeGreen else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "topBarPillContent"
+    )
     Surface(
         shape = CircleShape,
-        color = if (running) StatusSafeGreen.copy(alpha = 0.14f) else MaterialTheme.colorScheme.surfaceVariant,
+        color = pillBg,
         modifier = Modifier
             .padding(end = 12.dp)
             .clip(CircleShape)
+            .pressSpringScale(pressedScale = 0.94f)
             .clickable(onClick = onClick)
             .testTag("topbar_dns_status_pill")
     ) {
@@ -1109,13 +1223,13 @@ private fun TopBarDnsStatusPill(
                     .size(8.dp)
                     .alpha(if (running) dotAlpha else 1f)
                     .clip(CircleShape)
-                    .background(if (running) StatusSafeGreen else MaterialTheme.colorScheme.onSurfaceVariant)
+                    .background(pillContentColor)
             )
             Text(
                 text = stringResource(if (running) R.string.topbar_dns_on else R.string.topbar_dns_off),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = if (running) StatusSafeGreen else MaterialTheme.colorScheme.onSurfaceVariant
+                color = pillContentColor
             )
         }
     }
@@ -1129,6 +1243,18 @@ private fun TabIconWithBadge(
 ) {
     val icon = if (selected) tab.selectedIcon else tab.unselectedIcon
     val desc = stringResource(tab.labelRes)
+    val iconScale by androidx.compose.animation.core.animateFloatAsState(
+        targetValue = if (selected) 1.12f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = "tabIconScale_${tab.route}"
+    )
+    val scaleModifier = Modifier.graphicsLayer {
+        scaleX = iconScale
+        scaleY = iconScale
+    }
     if (badgeCount > 0) {
         BadgedBox(
             badge = {
@@ -1137,9 +1263,9 @@ private fun TabIconWithBadge(
                 }
             }
         ) {
-            Icon(imageVector = icon, contentDescription = desc)
+            Icon(imageVector = icon, contentDescription = desc, modifier = scaleModifier)
         }
     } else {
-        Icon(imageVector = icon, contentDescription = desc)
+        Icon(imageVector = icon, contentDescription = desc, modifier = scaleModifier)
     }
 }

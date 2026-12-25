@@ -53,15 +53,22 @@ import com.example.engine.CategoryEnforcementSnapshot
 import com.example.engine.CategoryLimitPreset
 import com.example.engine.CategoryLimitRule
 import com.example.engine.CategoryTimeLimitEngine
+import com.example.engine.DailySchedulePlan
+import com.example.engine.DayScheduleKind
 import com.example.engine.DnsEvaluation
 import com.example.engine.DomainPatternMatch
+import com.example.engine.FocusPreset
+import com.example.engine.FocusScheduleEngine
+import com.example.engine.FocusSessionState
 import com.example.engine.HabitAnomalyReport
 import com.example.engine.InMemoryDomainBlocklist
 import com.example.engine.LocalDnsFilterEngine
 import com.example.engine.AndroidAiCoachLocalizer
 import com.example.engine.OnDeviceSafetyEngine
 import com.example.engine.ParentAiCoachEngine
+import com.example.engine.ProtectionReadinessEngine
 import com.example.engine.SafetyClassificationResult
+import com.example.engine.UpstreamDnsProvider
 import com.example.service.DeviceHealthStatus
 import com.example.service.DeviceProtectionChecker
 import com.example.service.InstalledLauncherApp
@@ -153,6 +160,24 @@ class SafeNestViewModel(
                 initialValue = emptyList()
             )
 
+    val allowedDomains: StateFlow<List<String>> =
+        localPinStore.filterSnapshotFlow
+            .map { snapshot -> snapshot.allowedDomains.sorted() }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = emptyList()
+            )
+
+    val upstreamDnsProvider: StateFlow<UpstreamDnsProvider> =
+        localPinStore.filterSnapshotFlow
+            .map { snapshot -> snapshot.upstreamDnsProvider }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = UpstreamDnsProvider.CLOUDFLARE_FAMILY
+            )
+
     val activeBlockedWebsites: StateFlow<List<BlockedWebsiteEntry>> =
         combine(localFilterSnapshot, vpnState) { snapshot, _ ->
             LocalDnsFilterEngine.getActiveBlockedWebsites(
@@ -182,6 +207,24 @@ class SafeNestViewModel(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
                 initialValue = true
+            )
+
+    val focusSessionState: StateFlow<FocusSessionState> =
+        localPinStore.filterSnapshotFlow
+            .map { snapshot -> snapshot.focusSession }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = FocusSessionState()
+            )
+
+    val dailySchedulePlan: StateFlow<DailySchedulePlan> =
+        localPinStore.filterSnapshotFlow
+            .map { snapshot -> snapshot.dailySchedulePlan }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = DailySchedulePlan()
             )
 
     private val _selectedChildId = MutableStateFlow<String?>(null)
@@ -346,6 +389,8 @@ class SafeNestViewModel(
         viewModelScope.launch {
             localPinStore.filterSnapshotFlow.collect { snapshot ->
                 SafeNestDnsVpnService.updateInMemoryBlocklist(snapshot.customBlockedDomains)
+                SafeNestDnsVpnService.updateAllowlist(snapshot.allowedDomains)
+                SafeNestDnsVpnService.updateUpstreamProvider(snapshot.upstreamDnsProvider)
                 val evaluated = CategoryTimeLimitEngine.evaluate(
                     rules = snapshot.categoryLimitRules,
                     todayUsage = _todayCategoryUsage.value
@@ -412,11 +457,13 @@ class SafeNestViewModel(
                 val reasonRes = when (blocked.verdict) {
                     com.example.engine.DnsVerdict.BLOCKED_CUSTOM -> R.string.dns_reason_custom
                     com.example.engine.DnsVerdict.BLOCKED_CATEGORY_LIMIT -> R.string.dns_reason_category_limit
+                    com.example.engine.DnsVerdict.BLOCKED_FOCUS_MODE -> R.string.dns_reason_focus_mode
                     com.example.engine.DnsVerdict.BLOCKED_ADULT -> R.string.dns_reason_adult
                     com.example.engine.DnsVerdict.BLOCKED_GAMBLING -> R.string.dns_reason_gambling
                     com.example.engine.DnsVerdict.BLOCKED_MALWARE -> R.string.dns_reason_malware
                     com.example.engine.DnsVerdict.BLOCKED_SOCIAL -> R.string.dns_reason_social
                     com.example.engine.DnsVerdict.SAFESEARCH_ENFORCED -> R.string.dns_reason_safesearch
+                    com.example.engine.DnsVerdict.ALLOWED_WHITELIST -> R.string.dns_reason_allowlist
                     com.example.engine.DnsVerdict.ALLOWED -> R.string.dns_reason_allowed
                 }
                 repository.createAlert(
@@ -805,6 +852,66 @@ class SafeNestViewModel(
         }
     }
 
+    fun updateChildProfile(
+        child: ChildProfile,
+        name: String,
+        age: Long,
+        deviceModel: String,
+        avatarTone: AvatarTone,
+        applyAgePreset: Boolean = false
+    ) {
+        val cleanName = name.trim().take(40)
+        if (cleanName.isEmpty()) return
+        val fallbackDevice = appContext.getString(R.string.default_phone_model)
+        val updates = ProtectionReadinessEngine.buildProfileUpdateMap(
+            name = cleanName,
+            age = age,
+            deviceModel = deviceModel,
+            avatarColor = avatarTone.name,
+            applyAgePreset = applyAgePreset,
+            fallbackDeviceModel = fallbackDevice
+        )
+        viewModelScope.launch {
+            repository.updateChildRules(currentUserId, child.id, updates)
+                .onSuccess {
+                    _bannerMessage.value = if (applyAgePreset) {
+                        appContext.getString(
+                            R.string.banner_child_profile_preset_updated,
+                            cleanName,
+                            age.coerceIn(
+                                ProtectionReadinessEngine.MIN_CHILD_AGE,
+                                ProtectionReadinessEngine.MAX_CHILD_AGE
+                            )
+                        )
+                    } else {
+                        appContext.getString(R.string.banner_child_profile_updated, cleanName)
+                    }
+                }
+                .onFailure { err ->
+                    _bannerMessage.value = err.message ?: appContext.getString(R.string.banner_child_profile_update_failed)
+                    trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "update_child_profile")
+                }
+        }
+    }
+
+    fun applyAgePresetToChild(child: ChildProfile) {
+        val updates = ProtectionReadinessEngine.presetUpdateMap(child.age)
+        viewModelScope.launch {
+            repository.updateChildRules(currentUserId, child.id, updates)
+                .onSuccess {
+                    _bannerMessage.value = appContext.getString(
+                        R.string.banner_age_preset_applied,
+                        child.name,
+                        child.age
+                    )
+                }
+                .onFailure { err ->
+                    _bannerMessage.value = err.message ?: appContext.getString(R.string.banner_rule_update_failed)
+                    trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "apply_age_preset")
+                }
+        }
+    }
+
     fun deleteChild(child: ChildProfile) {
         viewModelScope.launch {
             repository.deleteChild(currentUserId, child.id)
@@ -844,6 +951,127 @@ class SafeNestViewModel(
                 trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "update_bedtime")
             }
         }
+    }
+
+    fun startFocusSession(preset: FocusPreset, durationMinutes: Int) {
+        val childId = _selectedChildId.value.orEmpty()
+        val nowMs = System.currentTimeMillis()
+        val session = FocusScheduleEngine.startSession(
+            preset = preset,
+            durationMinutes = durationMinutes,
+            childId = childId,
+            nowMs = nowMs
+        )
+        val patterns = FocusScheduleEngine.focusBlockedPatterns(session, nowMs)
+        SafeNestDnsVpnService.updateFocusModeEnforcement(active = true, patterns = patterns)
+        viewModelScope.launch {
+            localPinStore.saveFocusSession(session)
+        }
+        val presetLabel = appContext.getString(focusPresetTitleRes(preset))
+        _bannerMessage.value = appContext.getString(
+            R.string.banner_focus_started,
+            presetLabel,
+            durationMinutes.coerceIn(FocusScheduleEngine.MIN_FOCUS_MINUTES, FocusScheduleEngine.MAX_FOCUS_MINUTES)
+        )
+    }
+
+    fun extendFocusSession(extraMinutes: Int = 15) {
+        val nowMs = System.currentTimeMillis()
+        val extended = FocusScheduleEngine.extendSession(
+            current = focusSessionState.value,
+            extraMinutes = extraMinutes,
+            nowMs = nowMs
+        )
+        val patterns = FocusScheduleEngine.focusBlockedPatterns(extended, nowMs)
+        SafeNestDnsVpnService.updateFocusModeEnforcement(active = true, patterns = patterns)
+        viewModelScope.launch {
+            localPinStore.saveFocusSession(extended)
+        }
+        _bannerMessage.value = appContext.getString(R.string.banner_focus_extended, extraMinutes)
+    }
+
+    fun stopFocusSession() {
+        SafeNestDnsVpnService.updateFocusModeEnforcement(active = false, patterns = emptySet())
+        viewModelScope.launch {
+            localPinStore.clearFocusSession()
+        }
+        _bannerMessage.value = appContext.getString(R.string.banner_focus_ended)
+    }
+
+    fun grantBonusScreenTime(child: ChildProfile, extraMinutes: Int = 15) {
+        val nextLimit = (child.dailyLimitMin + extraMinutes).coerceIn(15L, 720L)
+        viewModelScope.launch {
+            repository.updateChildRules(
+                currentUserId,
+                child.id,
+                mapOf("dailyLimitMin" to nextLimit)
+            ).onSuccess {
+                _bannerMessage.value = appContext.getString(
+                    R.string.banner_bonus_time_added,
+                    extraMinutes,
+                    child.name
+                )
+            }.onFailure {
+                _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_rule_update_failed)
+            }
+        }
+    }
+
+    fun updateDailySchedulePlan(plan: DailySchedulePlan, showBanner: Boolean = false) {
+        viewModelScope.launch {
+            localPinStore.saveDailySchedulePlan(plan)
+            if (showBanner) {
+                _bannerMessage.value = appContext.getString(R.string.banner_smart_schedule_saved)
+            }
+        }
+    }
+
+    fun applyTodayScheduleToChild(child: ChildProfile, plan: DailySchedulePlan = dailySchedulePlan.value) {
+        val resolution = FocusScheduleEngine.resolveTodaySchedule(
+            plan = plan,
+            currentLimitMin = child.dailyLimitMin,
+            currentBedtimeStart = child.bedtimeStart,
+            currentBedtimeEnd = child.bedtimeEnd
+        )
+        viewModelScope.launch {
+            localPinStore.saveDailySchedulePlan(plan.copy(enabled = true))
+            repository.updateChildRules(
+                currentUserId,
+                child.id,
+                mapOf(
+                    "dailyLimitMin" to resolution.targetLimitMin.toLong(),
+                    "bedtimeStart" to resolution.targetBedtimeStart,
+                    "bedtimeEnd" to resolution.targetBedtimeEnd
+                )
+            ).onSuccess {
+                val dayLabel = appContext.getString(
+                    if (resolution.dayKind == DayScheduleKind.WEEKEND) {
+                        R.string.smart_schedule_today_weekend
+                    } else {
+                        R.string.smart_schedule_today_weekday
+                    }
+                )
+                _bannerMessage.value = appContext.getString(
+                    R.string.banner_smart_schedule_applied,
+                    dayLabel,
+                    resolution.targetLimitMin,
+                    resolution.targetBedtimeStart,
+                    resolution.targetBedtimeEnd
+                )
+                eventTracker.trackEvent(
+                    event = AppEventName.BEDTIME_SCHEDULE_UPDATED,
+                    contextFlags = currentPromptContextFlags()
+                )
+            }.onFailure {
+                _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_bedtime_failed)
+            }
+        }
+    }
+
+    private fun focusPresetTitleRes(preset: FocusPreset): Int = when (preset) {
+        FocusPreset.HOMEWORK -> R.string.focus_preset_homework_title
+        FocusPreset.DEEP_STUDY -> R.string.focus_preset_study_title
+        FocusPreset.FAMILY_TIME -> R.string.focus_preset_family_title
     }
 
     fun addCustomBlockedDomain(child: ChildProfile, rawDomain: String): Boolean {
@@ -955,7 +1183,9 @@ class SafeNestViewModel(
             rawDomain = rawDomain,
             rules = localFilterSnapshot.value,
             customBlocklist = SafeNestDnsVpnService.getCustomBlocklist(),
-            categoryLimitBlocklist = SafeNestDnsVpnService.getCategoryLimitBlocklist()
+            categoryLimitBlocklist = SafeNestDnsVpnService.getCategoryLimitBlocklist(),
+            focusBlocklist = SafeNestDnsVpnService.getFocusBlocklist(),
+            allowlist = SafeNestDnsVpnService.getAllowlist()
         )
         if (rawDomain.trim().isNotEmpty()) {
             eventTracker.trackEvent(
@@ -965,6 +1195,67 @@ class SafeNestViewModel(
             )
         }
         return result
+    }
+
+    fun addAllowedDomain(rawDomain: String): Boolean {
+        val cleaned = normalizeDomainInput(rawDomain)
+        if (cleaned == null) {
+            _bannerMessage.value = appContext.getString(R.string.banner_domain_invalid)
+            return false
+        }
+        val current = allowedDomains.value.toSet()
+        if (current.contains(cleaned)) {
+            _bannerMessage.value = appContext.getString(R.string.banner_allowlist_already_added, cleaned)
+            return false
+        }
+        if (current.size >= UpstreamDnsProvider.MAX_ALLOWLIST_ENTRIES) {
+            _bannerMessage.value = appContext.getString(R.string.banner_allowlist_limit_reached)
+            return false
+        }
+        val updated = current + cleaned
+        SafeNestDnsVpnService.updateAllowlist(updated)
+        viewModelScope.launch {
+            localPinStore.saveAllowedDomains(updated)
+        }
+        _bannerMessage.value = appContext.getString(R.string.banner_allowlist_added, cleaned)
+        return true
+    }
+
+    fun removeAllowedDomain(domain: String) {
+        val updated = allowedDomains.value.toSet() - domain
+        SafeNestDnsVpnService.updateAllowlist(updated)
+        viewModelScope.launch {
+            localPinStore.saveAllowedDomains(updated)
+        }
+        _bannerMessage.value = appContext.getString(R.string.banner_allowlist_removed, domain)
+    }
+
+    fun clearAllowedDomains() {
+        SafeNestDnsVpnService.updateAllowlist(emptySet())
+        viewModelScope.launch {
+            localPinStore.saveAllowedDomains(emptySet())
+        }
+        _bannerMessage.value = appContext.getString(R.string.banner_allowlist_cleared)
+    }
+
+    fun selectUpstreamDnsProvider(provider: UpstreamDnsProvider) {
+        SafeNestDnsVpnService.updateUpstreamProvider(provider)
+        viewModelScope.launch {
+            localPinStore.saveUpstreamDnsProvider(provider)
+        }
+        val providerName = appContext.getString(upstreamProviderTitleRes(provider))
+        _bannerMessage.value = appContext.getString(
+            R.string.banner_upstream_dns_updated,
+            providerName,
+            provider.primaryIp
+        )
+    }
+
+    private fun upstreamProviderTitleRes(provider: UpstreamDnsProvider): Int = when (provider) {
+        UpstreamDnsProvider.CLOUDFLARE_FAMILY -> R.string.dns_upstream_cloudflare_title
+        UpstreamDnsProvider.CLEANBROWSING_FAMILY -> R.string.dns_upstream_cleanbrowsing_title
+        UpstreamDnsProvider.OPENDNS_FAMILY -> R.string.dns_upstream_opendns_title
+        UpstreamDnsProvider.QUAD9_SECURITY -> R.string.dns_upstream_quad9_title
     }
 
     fun addBlockedWebsiteBatch(rawInput: String): Int {
@@ -1117,6 +1408,55 @@ class SafeNestViewModel(
         }
     }
 
+    fun clearReviewedAlerts() {
+        val reviewedIds = (alertsState.value as? UiState.Success)?.data
+            ?.filter { it.acknowledged }
+            ?.map { it.id }
+            .orEmpty()
+        if (reviewedIds.isEmpty()) return
+        viewModelScope.launch {
+            var deleted = 0
+            reviewedIds.forEach { id ->
+                repository.deleteAlert(currentUserId, id).onSuccess { deleted++ }
+            }
+            _bannerMessage.value = appContext.getString(R.string.banner_alerts_cleared_reviewed, deleted)
+        }
+    }
+
+    fun allowDomainFromAlert(domain: String, alert: SafetyAlert) {
+        val added = addAllowedDomain(domain)
+        if (added && !alert.acknowledged) {
+            acknowledgeAlert(alert, true)
+        }
+    }
+
+    fun blockDomainFromAlert(domain: String, alert: SafetyAlert) {
+        val cleaned = normalizeDomainInput(domain)
+        if (cleaned == null) {
+            _bannerMessage.value = appContext.getString(R.string.banner_domain_invalid)
+            return
+        }
+        if (allowedDomains.value.contains(cleaned)) {
+            removeAllowedDomain(cleaned)
+        }
+        val blocked = addRealtimeBlockedDomain(cleaned)
+        if (blocked && !alert.acknowledged) {
+            acknowledgeAlert(alert, true)
+        }
+    }
+
+    fun askCoachAboutAlert(alert: SafetyAlert) {
+        val typeLabel = appContext.getString(alert.parsedType().labelRes)
+        val prompt = appContext.getString(
+            R.string.alert_ask_coach_prompt,
+            alert.childName,
+            typeLabel,
+            alert.appSource,
+            alert.redactedSnippet
+        )
+        askParentAiCoach(prompt)
+    }
+
     fun syncThisDeviceUsage(child: ChildProfile) {
         viewModelScope.launch {
             _isSyncingUsage.value = true
@@ -1247,8 +1587,9 @@ class SafeNestViewModel(
     }
 
     fun runDnsLabCheck(domainInput: String, child: ChildProfile?) {
+        val localSnap = localFilterSnapshot.value
         val rules = if (child != null) {
-            LocalFilterSnapshot(
+            localSnap.copy(
                 blockAdult = child.blockAdult,
                 blockGambling = child.blockGambling,
                 blockMalware = child.blockMalware,
@@ -1258,14 +1599,16 @@ class SafeNestViewModel(
                 customBlockedDomains = child.customBlockedDomains.toSet()
             )
         } else {
-            LocalFilterSnapshot(
+            localSnap.copy(
                 customBlockedDomains = customBlockedDomains.value.toSet()
             )
         }
         _labDnsResult.value = LocalDnsFilterEngine.evaluateDomain(
             rawDomain = domainInput,
             rules = rules,
-            categoryLimitBlocklist = SafeNestDnsVpnService.getCategoryLimitBlocklist()
+            categoryLimitBlocklist = SafeNestDnsVpnService.getCategoryLimitBlocklist(),
+            focusBlocklist = SafeNestDnsVpnService.getFocusBlocklist(),
+            allowlist = SafeNestDnsVpnService.getAllowlist()
         )
         eventTracker.trackEvent(
             event = AppEventName.DNS_LAB_TEST_RUN,
@@ -1343,7 +1686,10 @@ class SafeNestViewModel(
             evaluateAutoPrompt = false
         )
         SafeNestDnsVpnService.updateInMemoryBlocklist(emptySet())
+        SafeNestDnsVpnService.updateAllowlist(emptySet())
+        SafeNestDnsVpnService.updateUpstreamProvider(UpstreamDnsProvider.CLOUDFLARE_FAMILY)
         SafeNestDnsVpnService.updateCategoryLimitEnforcement(emptySet(), emptySet())
+        SafeNestDnsVpnService.updateFocusModeEnforcement(false, emptySet())
         localPinStore.clearSessionState()
     }
 

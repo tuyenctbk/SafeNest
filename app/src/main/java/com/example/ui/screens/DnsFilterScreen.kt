@@ -5,6 +5,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
@@ -73,8 +74,10 @@ import com.example.engine.DnsVerdict
 import com.example.engine.DomainPatternMatch
 import com.example.engine.DomainPatternType
 import com.example.engine.InMemoryDomainBlocklist
+import com.example.engine.UpstreamDnsProvider
 import com.example.service.DnsLogEntry
 import com.example.service.VpnRuntimeState
+import com.example.ui.components.AlwaysAllowExceptionsCard
 import com.example.ui.components.BlockedPatternRow
 import com.example.ui.components.BlockedWebsitesEntryCard
 import com.example.ui.components.ClearBlocklistConfirmationDialog
@@ -82,7 +85,9 @@ import com.example.ui.components.LivePatternTesterCard
 import com.example.ui.components.PatternComposerCard
 import com.example.ui.components.PatternComposerMode
 import com.example.ui.components.PatternListFilter
+import com.example.ui.components.UpstreamDnsProviderCard
 import com.example.ui.components.VpnSyncStatusBanner
+import com.example.ui.components.ambientBreathScale
 import com.example.ui.theme.HeroEmeraldEnd
 import com.example.ui.theme.HeroEmeraldStart
 import com.example.ui.theme.HeroSlateEnd
@@ -98,6 +103,8 @@ import java.util.Locale
 fun DnsFilterScreen(
     vpnState: VpnRuntimeState,
     customBlockedDomains: List<String>,
+    allowedDomains: List<String> = emptyList(),
+    upstreamProvider: UpstreamDnsProvider = UpstreamDnsProvider.CLOUDFLARE_FAMILY,
     totalBlockedWebsitesCount: Int = customBlockedDomains.size,
     activeChildName: String?,
     onOpenBlockedWebsites: () -> Unit = {},
@@ -106,6 +113,10 @@ fun DnsFilterScreen(
     onAddPatternPack: (List<String>) -> Unit,
     onRemoveDomain: (String) -> Unit,
     onClearAllDomains: () -> Unit,
+    onAddAllowedDomain: (String) -> Boolean = { false },
+    onRemoveAllowedDomain: (String) -> Unit = {},
+    onClearAllowedDomains: () -> Unit = {},
+    onSelectUpstreamProvider: (UpstreamDnsProvider) -> Unit = {},
     onTestDomainPattern: (String) -> DomainPatternMatch
 ) {
     var domainInput by remember { mutableStateOf("") }
@@ -124,7 +135,15 @@ fun DnsFilterScreen(
         }
     }
 
-    val liveTestMatch = remember(testQuery, effectivePatterns, vpnState.lastBlocklistSyncMs) {
+    val effectiveAllowedDomains = remember(vpnState.allowedInMemoryPatterns, allowedDomains) {
+        if (vpnState.allowedInMemoryPatterns.isNotEmpty() || allowedDomains.isEmpty()) {
+            vpnState.allowedInMemoryPatterns.ifEmpty { allowedDomains }
+        } else {
+            allowedDomains
+        }
+    }
+
+    val liveTestMatch = remember(testQuery, effectivePatterns, effectiveAllowedDomains, vpnState.lastBlocklistSyncMs) {
         val cleaned = testQuery.trim()
         if (cleaned.isEmpty()) null else onTestDomainPattern(cleaned)
     }
@@ -164,6 +183,26 @@ fun DnsFilterScreen(
             repeatMode = RepeatMode.Reverse
         ),
         label = "liveDotAlpha"
+    )
+    val animatedInspected by animateIntAsState(
+        targetValue = vpnState.queriesInspected,
+        animationSpec = spring(),
+        label = "dnsInspectedAnim"
+    )
+    val animatedBlocked by animateIntAsState(
+        targetValue = vpnState.queriesBlocked,
+        animationSpec = spring(),
+        label = "dnsBlockedAnim"
+    )
+    val animatedRulesCount by animateIntAsState(
+        targetValue = effectivePatterns.size,
+        animationSpec = spring(),
+        label = "dnsRulesAnim"
+    )
+    val shieldTint by animateColorAsState(
+        targetValue = if (vpnState.running) Color(0xFF7BE8D7) else Color.White.copy(alpha = 0.75f),
+        animationSpec = spring(),
+        label = "dnsShieldTint"
     )
 
     if (showClearConfirmDialog) {
@@ -212,14 +251,15 @@ fun DnsFilterScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(48.dp)
+                                        .ambientBreathScale(active = vpnState.running, minScale = 0.96f, maxScale = 1.07f, durationMillis = 1900)
                                         .clip(CircleShape)
-                                        .background(Color.White.copy(alpha = 0.16f)),
+                                        .background(Color.White.copy(alpha = if (vpnState.running) 0.20f else 0.14f)),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Icon(
                                         imageVector = Icons.Filled.Shield,
                                         contentDescription = stringResource(R.string.dns_status_cd),
-                                        tint = if (vpnState.running) Color(0xFF7BE8D7) else Color.White.copy(alpha = 0.75f),
+                                        tint = shieldTint,
                                         modifier = Modifier.size(26.dp)
                                     )
                                 }
@@ -278,17 +318,17 @@ fun DnsFilterScreen(
                             HeroMetricPill(
                                 modifier = Modifier.weight(1f),
                                 label = stringResource(R.string.dns_metric_inspected),
-                                value = "${vpnState.queriesInspected}"
+                                value = "$animatedInspected"
                             )
                             HeroMetricPill(
                                 modifier = Modifier.weight(1f),
                                 label = stringResource(R.string.dns_metric_blocked),
-                                value = "${vpnState.queriesBlocked}"
+                                value = "$animatedBlocked"
                             )
                             HeroMetricPill(
                                 modifier = Modifier.weight(1f),
                                 label = stringResource(R.string.dns_metric_custom_rules),
-                                value = "${effectivePatterns.size}"
+                                value = "$animatedRulesCount"
                             )
                         }
 
@@ -309,6 +349,25 @@ fun DnsFilterScreen(
                 customCount = effectivePatterns.size,
                 vpnRunning = vpnState.running,
                 onClick = onOpenBlockedWebsites
+            )
+        }
+
+        // 1c. Upstream Family DNS Resolver Picker (live switching without VPN restart)
+        item(key = "dns_upstream_provider") {
+            UpstreamDnsProviderCard(
+                selectedProvider = upstreamProvider,
+                vpnRunning = vpnState.running,
+                onSelectProvider = onSelectUpstreamProvider
+            )
+        }
+
+        // 1d. Always-Allow DNS Exceptions (highest-priority parent whitelist)
+        item(key = "dns_always_allow") {
+            AlwaysAllowExceptionsCard(
+                allowedDomains = effectiveAllowedDomains,
+                onAddAllowedDomain = onAddAllowedDomain,
+                onRemoveAllowedDomain = onRemoveAllowedDomain,
+                onClearAllowedDomains = onClearAllowedDomains
             )
         }
 
@@ -560,11 +619,15 @@ fun DnsFilterScreen(
                             recentLogsSlice.forEachIndexed { index, entry ->
                                 val alreadyBlocked = effectivePatterns.contains(entry.domain) ||
                                     effectivePatterns.contains("*.${entry.domain}")
+                                val alreadyAllowed = effectiveAllowedDomains.contains(entry.domain) ||
+                                    effectiveAllowedDomains.contains("*.${entry.domain}")
                                 LiveDnsLogRow(
                                     entry = entry,
                                     timeFormatter = logTimeFormatter,
                                     alreadyCustomBlocked = alreadyBlocked,
-                                    onQuickBlockWildcard = { onAddDomain("*.${entry.domain}") }
+                                    alreadyAllowlisted = alreadyAllowed,
+                                    onQuickBlockWildcard = { onAddDomain("*.${entry.domain}") },
+                                    onQuickAllowDomain = { onAddAllowedDomain(entry.domain) }
                                 )
                                 if (index < recentLogsSlice.lastIndex) {
                                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
@@ -623,9 +686,13 @@ private fun LiveDnsLogRow(
     entry: DnsLogEntry,
     timeFormatter: SimpleDateFormat,
     alreadyCustomBlocked: Boolean,
-    onQuickBlockWildcard: () -> Unit
+    alreadyAllowlisted: Boolean,
+    onQuickBlockWildcard: () -> Unit,
+    onQuickAllowDomain: () -> Unit
 ) {
-    val isBlocked = entry.verdict != DnsVerdict.ALLOWED && entry.verdict != DnsVerdict.SAFESEARCH_ENFORCED
+    val isBlocked = entry.verdict != DnsVerdict.ALLOWED &&
+        entry.verdict != DnsVerdict.ALLOWED_WHITELIST &&
+        entry.verdict != DnsVerdict.SAFESEARCH_ENFORCED
     val timeText = remember(entry.timestampMs) {
         timeFormatter.format(Date(entry.timestampMs))
     }
@@ -663,17 +730,23 @@ private fun LiveDnsLogRow(
                         isBlocked && !entry.matchedPattern.isNullOrBlank() ->
                             stringResource(R.string.dns_log_matched_pattern, timeText, entry.matchedPattern)
                         isBlocked -> stringResource(R.string.dns_log_sinkholed, timeText)
+                        entry.verdict == DnsVerdict.ALLOWED_WHITELIST ->
+                            stringResource(R.string.dns_log_allowlisted, timeText)
                         else -> stringResource(R.string.dns_log_forwarded, timeText)
                     },
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (isBlocked) StatusDangerRed else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = when {
+                        isBlocked -> StatusDangerRed
+                        entry.verdict == DnsVerdict.ALLOWED_WHITELIST -> StatusSafeGreen
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
         }
 
-        if (!isBlocked && !alreadyCustomBlocked) {
+        if (!isBlocked && !alreadyCustomBlocked && entry.verdict != DnsVerdict.ALLOWED_WHITELIST) {
             TextButton(
                 onClick = onQuickBlockWildcard,
                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
@@ -683,6 +756,19 @@ private fun LiveDnsLogRow(
                     text = stringResource(R.string.dns_block_wildcard_button),
                     style = MaterialTheme.typography.labelMedium,
                     color = StatusDangerRed,
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        } else if (isBlocked && !alreadyAllowlisted) {
+            TextButton(
+                onClick = onQuickAllowDomain,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                modifier = Modifier.testTag("dns_log_allow_${entry.domain}")
+            ) {
+                Text(
+                    text = stringResource(R.string.action_allow),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = StatusSafeGreen,
                     fontWeight = FontWeight.SemiBold
                 )
             }

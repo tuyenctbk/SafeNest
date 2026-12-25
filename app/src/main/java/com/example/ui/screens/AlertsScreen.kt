@@ -1,13 +1,20 @@
 package com.example.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -21,6 +28,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -34,6 +42,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -45,20 +54,30 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.annotation.StringRes
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.AlertSeverity
+import com.example.data.ChildProfile
 import com.example.data.SafetyAlert
 import com.example.data.UiState
+import com.example.engine.AlertFilterMode
+import com.example.engine.AlertTriageEngine
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import com.example.ui.components.AlertQuickActionsRow
+import com.example.ui.components.AlertTriageSummaryStrip
+import com.example.ui.components.AlertsSearchBar
+import com.example.ui.components.pressSpringScale
+import com.example.ui.components.staggeredEntrance
 import com.example.ui.theme.StatusDangerRed
 import com.example.ui.theme.StatusSafeGreen
 import com.example.ui.theme.StatusWarnAmber
@@ -66,20 +85,34 @@ import com.google.firebase.Timestamp
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-private enum class AlertFilter(@StringRes val labelRes: Int) {
-    ALL(R.string.alert_filter_all),
-    UNREVIEWED(R.string.alert_filter_unreviewed),
-    HIGH(R.string.alert_filter_high)
+@StringRes
+private fun alertFilterLabelRes(mode: AlertFilterMode): Int = when (mode) {
+    AlertFilterMode.ALL -> R.string.alert_filter_all
+    AlertFilterMode.UNREVIEWED -> R.string.alert_filter_unreviewed
+    AlertFilterMode.HIGH -> R.string.alert_filter_high
+    AlertFilterMode.WEB_BLOCKED -> R.string.alert_filter_web_blocked
+    AlertFilterMode.RISKS -> R.string.alert_filter_risks
+    AlertFilterMode.LIMITS -> R.string.alert_filter_limits
 }
 
 @Composable
 fun AlertsScreen(
     alertsState: UiState<List<SafetyAlert>>,
+    children: List<ChildProfile> = emptyList(),
+    allowedDomains: Set<String> = emptySet(),
+    customBlockedDomains: Set<String> = emptySet(),
     onAcknowledge: (SafetyAlert, Boolean) -> Unit,
     onAcknowledgeAll: () -> Unit,
-    onDelete: (SafetyAlert) -> Unit
+    onClearReviewed: () -> Unit = {},
+    onDelete: (SafetyAlert) -> Unit,
+    onAllowDomain: (String, SafetyAlert) -> Unit = { _, _ -> },
+    onBlockDomain: (String, SafetyAlert) -> Unit = { _, _ -> },
+    onAskCoach: (SafetyAlert) -> Unit = {}
 ) {
-    var activeFilter by remember { mutableStateOf(AlertFilter.ALL) }
+    var activeFilter by rememberSaveable { mutableStateOf(AlertFilterMode.ALL) }
+    var filterChildId by rememberSaveable { mutableStateOf<String?>(null) }
+    var searchExpanded by rememberSaveable { mutableStateOf(false) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
 
     when (alertsState) {
         is UiState.Loading -> {
@@ -105,109 +138,183 @@ fun AlertsScreen(
 
         is UiState.Success -> {
             val allAlerts = alertsState.data
-            val filtered = remember(allAlerts, activeFilter) {
-                when (activeFilter) {
-                    AlertFilter.ALL -> allAlerts
-                    AlertFilter.UNREVIEWED -> allAlerts.filter { !it.acknowledged }
-                    AlertFilter.HIGH -> allAlerts.filter { it.parsedSeverity() == AlertSeverity.HIGH }
-                }
+            val summary = remember(allAlerts) { AlertTriageEngine.computeSummary(allAlerts) }
+            val filtered = remember(allAlerts, activeFilter, filterChildId, searchQuery) {
+                AlertTriageEngine.filterAndSearch(
+                    alerts = allAlerts,
+                    filterMode = activeFilter,
+                    selectedChildId = filterChildId,
+                    query = searchQuery
+                )
             }
-
-            val unreviewedCount = remember(allAlerts) { allAlerts.count { !it.acknowledged } }
+            val hasActiveFilters = activeFilter != AlertFilterMode.ALL ||
+                filterChildId != null ||
+                searchQuery.isNotBlank()
 
             Column(modifier = Modifier.fillMaxSize()) {
-                // Filter Row + Mark All Reviewed Action
-                Row(
+                Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
+                    if (allAlerts.isNotEmpty()) {
+                        AlertTriageSummaryStrip(
+                            summary = summary,
+                            searchExpanded = searchExpanded,
+                            onToggleSearch = {
+                                searchExpanded = !searchExpanded
+                                if (!searchExpanded) searchQuery = ""
+                            },
+                            onReviewAll = onAcknowledgeAll,
+                            onClearReviewed = onClearReviewed
+                        )
+                    }
+
+                    AlertsSearchBar(
+                        visible = searchExpanded,
+                        query = searchQuery,
+                        onQueryChange = { searchQuery = it }
+                    )
+
+                    // Multi-Facet Alert Category Filter Row
                     Row(
                         modifier = Modifier
-                            .weight(1f)
+                            .fillMaxWidth()
                             .horizontalScroll(rememberScrollState()),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        AlertFilter.entries.forEach { filter ->
+                        AlertFilterMode.entries.forEach { mode ->
                             FilterChip(
-                                selected = activeFilter == filter,
-                                onClick = { activeFilter = filter },
-                                label = { Text(stringResource(filter.labelRes), maxLines = 1) },
-                                modifier = Modifier.testTag("alert_filter_${filter.name.lowercase()}")
+                                selected = activeFilter == mode,
+                                onClick = { activeFilter = mode },
+                                label = { Text(stringResource(alertFilterLabelRes(mode)), maxLines = 1) },
+                                modifier = Modifier.testTag("alert_filter_${mode.name.lowercase()}")
                             )
                         }
                     }
-                    AnimatedVisibility(visible = unreviewedCount > 0) {
-                        TextButton(
-                            onClick = onAcknowledgeAll,
-                            modifier = Modifier.testTag("mark_all_alerts_reviewed_button")
-                        ) {
-                            Text(stringResource(R.string.alerts_review_all), maxLines = 1)
-                        }
-                    }
-                }
 
-                if (filtered.isEmpty()) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(24.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Card(
-                            shape = RoundedCornerShape(24.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                            modifier = Modifier.fillMaxWidth()
+                    // Inline Child Filter Row (visible when 2+ children exist)
+                    if (children.size >= 2 && allAlerts.isNotEmpty()) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            Column(
-                                modifier = Modifier.padding(28.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                verticalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(58.dp)
-                                        .clip(CircleShape)
-                                        .background(MaterialTheme.colorScheme.primaryContainer),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Filled.Shield,
-                                        contentDescription = stringResource(R.string.all_clear_cd),
-                                        tint = StatusSafeGreen,
-                                        modifier = Modifier.size(30.dp)
-                                    )
-                                }
-                                Text(
-                                    text = stringResource(R.string.alerts_empty_title),
-                                    style = MaterialTheme.typography.headlineSmall
-                                )
-                                Text(
-                                    text = stringResource(R.string.alerts_empty_subtitle),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                            FilterChip(
+                                selected = filterChildId == null,
+                                onClick = { filterChildId = null },
+                                label = { Text(stringResource(R.string.alert_filter_all_children), maxLines = 1) },
+                                modifier = Modifier.testTag("alert_child_filter_all")
+                            )
+                            children.forEach { child ->
+                                FilterChip(
+                                    selected = filterChildId == child.id,
+                                    onClick = { filterChildId = if (filterChildId == child.id) null else child.id },
+                                    label = { Text(child.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                    modifier = Modifier.testTag("alert_child_filter_${child.name.lowercase()}")
                                 )
                             }
                         }
                     }
-                } else {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        items(filtered, key = { it.id }) { alert ->
-                            SafetyAlertCard(
-                                alert = alert,
-                                onAcknowledge = { onAcknowledge(alert, !alert.acknowledged) },
-                                onDelete = { onDelete(alert) },
-                                modifier = Modifier.animateItem()
-                            )
+                }
+
+                AnimatedContent(
+                    targetState = filtered.isEmpty(),
+                    transitionSpec = {
+                        (fadeIn(tween(220)) + scaleIn(
+                            initialScale = 0.97f,
+                            animationSpec = spring(stiffness = Spring.StiffnessMediumLow)
+                        )) togetherWith fadeOut(tween(140))
+                    },
+                    label = "alertsEmptyVsList"
+                ) { isEmpty ->
+                    if (isEmpty) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(24.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Card(
+                                shape = RoundedCornerShape(24.dp),
+                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .staggeredEntrance(delayMillis = 40L)
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(28.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(58.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.primaryContainer),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Filled.Shield,
+                                            contentDescription = stringResource(R.string.all_clear_cd),
+                                            tint = StatusSafeGreen,
+                                            modifier = Modifier.size(30.dp)
+                                        )
+                                    }
+                                    Text(
+                                        text = stringResource(
+                                            if (hasActiveFilters) R.string.alerts_filter_empty_title
+                                            else R.string.alerts_empty_title
+                                        ),
+                                        style = MaterialTheme.typography.headlineSmall
+                                    )
+                                    Text(
+                                        text = stringResource(
+                                            if (hasActiveFilters) R.string.alerts_filter_empty_subtitle
+                                            else R.string.alerts_empty_subtitle
+                                        ),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    if (hasActiveFilters) {
+                                        TextButton(
+                                            onClick = {
+                                                activeFilter = AlertFilterMode.ALL
+                                                filterChildId = null
+                                                searchQuery = ""
+                                            },
+                                            modifier = Modifier.testTag("alerts_reset_filters_button")
+                                        ) {
+                                            Text(stringResource(R.string.alerts_reset_filters))
+                                        }
+                                    }
+                                }
+                            }
                         }
-                        item { Spacer(modifier = Modifier.height(12.dp)) }
+                    } else {
+                        LazyColumn(
+                            modifier = Modifier.fillMaxSize(),
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            items(filtered, key = { it.id }) { alert ->
+                                SafetyAlertCard(
+                                    alert = alert,
+                                    allowedDomains = allowedDomains,
+                                    customBlockedDomains = customBlockedDomains,
+                                    onAcknowledge = { onAcknowledge(alert, !alert.acknowledged) },
+                                    onDelete = { onDelete(alert) },
+                                    onAllowDomain = { domain -> onAllowDomain(domain, alert) },
+                                    onBlockDomain = { domain -> onBlockDomain(domain, alert) },
+                                    onAskCoach = { onAskCoach(alert) },
+                                    modifier = Modifier.animateItem()
+                                )
+                            }
+                            item { Spacer(modifier = Modifier.height(12.dp)) }
+                        }
                     }
                 }
             }
@@ -218,8 +325,13 @@ fun AlertsScreen(
 @Composable
 private fun SafetyAlertCard(
     alert: SafetyAlert,
+    allowedDomains: Set<String>,
+    customBlockedDomains: Set<String>,
     onAcknowledge: () -> Unit,
     onDelete: () -> Unit,
+    onAllowDomain: (String) -> Unit,
+    onBlockDomain: (String) -> Unit,
+    onAskCoach: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val severity = alert.parsedSeverity()
@@ -250,6 +362,15 @@ private fun SafetyAlertCard(
     val timestampText = remember(alert.createdAt) {
         val ts = alert.createdAt ?: Timestamp.now()
         formatter.format(ts.toDate())
+    }
+    val extractedDomain = remember(alert.redactedSnippet) {
+        AlertTriageEngine.extractDomainFromSnippet(alert.redactedSnippet)
+    }
+    val isAllowlisted = remember(extractedDomain, allowedDomains) {
+        extractedDomain != null && AlertTriageEngine.isDomainInSet(extractedDomain, allowedDomains)
+    }
+    val isBlocked = remember(extractedDomain, customBlockedDomains) {
+        extractedDomain != null && AlertTriageEngine.isDomainInSet(extractedDomain, customBlockedDomains)
     }
 
     Card(
@@ -321,6 +442,12 @@ private fun SafetyAlertCard(
 
             // Confidence Meter
             val pct = (alert.confidence * 100).toInt().coerceIn(0, 100)
+            val animatedConfidence by animateFloatAsState(
+                targetValue = alert.confidence.toFloat().coerceIn(0f, 1f),
+                animationSpec = spring(stiffness = Spring.StiffnessLow),
+                label = "alertConfidenceBar"
+            )
+            val haptic = LocalHapticFeedback.current
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -338,7 +465,7 @@ private fun SafetyAlertCard(
                     )
                 }
                 LinearProgressIndicator(
-                    progress = { alert.confidence.toFloat().coerceIn(0f, 1f) },
+                    progress = { animatedConfidence },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(5.dp)
@@ -348,14 +475,31 @@ private fun SafetyAlertCard(
                 )
             }
 
+            // Inline One-Tap Remediation Actions (Always Allow / Block Site / Ask Coach)
+            AlertQuickActionsRow(
+                extractedDomain = extractedDomain,
+                isAllowlisted = isAllowlisted,
+                isBlocked = isBlocked,
+                onAllowDomain = onAllowDomain,
+                onBlockDomain = onBlockDomain,
+                onAskCoach = onAskCoach
+            )
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 FilledTonalButton(
-                    onClick = onAcknowledge,
-                    modifier = Modifier.testTag("acknowledge_alert_button")
+                    onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onAcknowledge()
+                    },
+                    modifier = Modifier
+                        .pressSpringScale(pressedScale = 0.96f)
+                        .testTag("acknowledge_alert_button")
                 ) {
                     Icon(
                         imageVector = Icons.Filled.DoneAll,
@@ -367,7 +511,10 @@ private fun SafetyAlertCard(
                 }
 
                 IconButton(
-                    onClick = onDelete,
+                    onClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                        onDelete()
+                    },
                     modifier = Modifier.testTag("delete_alert_button")
                 ) {
                     Icon(

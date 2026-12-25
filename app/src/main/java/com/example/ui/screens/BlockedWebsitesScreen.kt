@@ -104,11 +104,13 @@ fun BlockedWebsitesScreen(
     vpnState: VpnRuntimeState,
     filterSnapshot: LocalFilterSnapshot,
     activeBlockedWebsites: List<BlockedWebsiteEntry>,
+    allowedDomains: List<String> = emptyList(),
     activeChildName: String?,
     onToggleDnsVpn: (Boolean) -> Unit,
     onAddDomainsBatch: (String) -> Int,
     onRemoveCustomDomain: (String) -> Unit,
     onClearCustomDomains: () -> Unit,
+    onAddAllowedDomain: (String) -> Boolean = { false },
     onToggleDnsShield: (String, Boolean) -> Unit,
     onEvaluateWebsite: (String) -> DnsEvaluation
 ) {
@@ -175,9 +177,12 @@ fun BlockedWebsitesScreen(
         }
     }
 
+    val allowedDomainSet = remember(allowedDomains) { allowedDomains.toSet() }
+
     val liveCheckResult = remember(
         checkQuery,
         filterSnapshot,
+        allowedDomains,
         vpnState.lastBlocklistSyncMs,
         vpnState.lastCategoryCheckMs
     ) {
@@ -750,10 +755,17 @@ fun BlockedWebsitesScreen(
                 items = filteredWebsites,
                 key = { "${it.source.name}_${it.domain}" }
             ) { entry ->
+                val isOverridden = allowedDomainSet.contains(entry.domain)
                 BlockedWebsiteRow(
                     entry = entry,
                     onRemove = if (entry.removable) {
                         { onRemoveCustomDomain(entry.domain) }
+                    } else {
+                        null
+                    },
+                    isAllowlisted = isOverridden,
+                    onQuickAllow = if (!entry.removable && !isOverridden && !entry.domain.contains('*')) {
+                        { onAddAllowedDomain(entry.domain) }
                     } else {
                         null
                     }
@@ -769,6 +781,9 @@ fun BlockedWebsitesScreen(
                 evaluation = liveCheckResult,
                 onQuickBlockDomain = { domain ->
                     onAddDomainsBatch(domain)
+                },
+                onQuickAllowDomain = { domain ->
+                    onAddAllowedDomain(domain)
                 }
             )
         }

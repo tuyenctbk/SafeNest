@@ -20,10 +20,12 @@ import com.example.data.LocalPinStore
 import com.example.engine.CategoryTimeLimitEngine
 import com.example.engine.DnsVerdict
 import com.example.engine.DomainPatternMatch
+import com.example.engine.FocusScheduleEngine
 import com.example.engine.InMemoryDomainBlocklist
 import com.example.engine.Ipv4UdpPacket
 import com.example.engine.Ipv4UdpPacketCodec
 import com.example.engine.LocalDnsFilterEngine
+import com.example.engine.UpstreamDnsProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -66,10 +68,14 @@ data class VpnRuntimeState(
     val queriesBlocked: Int = 0,
     val recentLogs: List<DnsLogEntry> = emptyList(),
     val activeInMemoryPatterns: List<String> = emptyList(),
+    val allowedInMemoryPatterns: List<String> = emptyList(),
+    val upstreamProvider: UpstreamDnsProvider = UpstreamDnsProvider.CLOUDFLARE_FAMILY,
     val lastBlocklistSyncMs: Long = 0L,
     val enforcedCategories: Set<AppUsageCategory> = emptySet(),
     val categoryBlockedPatterns: List<String> = emptyList(),
-    val lastCategoryCheckMs: Long = 0L
+    val lastCategoryCheckMs: Long = 0L,
+    val focusModeEnforced: Boolean = false,
+    val focusBlockedPatterns: List<String> = emptyList()
 )
 
 /**
@@ -105,9 +111,23 @@ class SafeNestDnsVpnService : VpnService() {
             store.filterSnapshotFlow.collect { snapshot ->
                 activeRules = snapshot
                 updateInMemoryBlocklist(snapshot.customBlockedDomains)
+                updateAllowlist(snapshot.allowedDomains)
+                updateUpstreamProvider(snapshot.upstreamDnsProvider)
                 evaluateAndApplyCategoryLimits(usageChecker, snapshot)
+                applyFocusModeFromSnapshot(snapshot)
             }
         }
+    }
+
+    private fun applyFocusModeFromSnapshot(rules: LocalFilterSnapshot) {
+        val nowMs = System.currentTimeMillis()
+        val active = rules.focusSession.isActiveAt(nowMs)
+        val patterns = if (active) {
+            FocusScheduleEngine.focusBlockedPatterns(rules.focusSession, nowMs)
+        } else {
+            emptySet()
+        }
+        updateFocusModeEnforcement(active = active, patterns = patterns)
     }
 
     private fun evaluateAndApplyCategoryLimits(
@@ -169,9 +189,11 @@ class SafeNestDnsVpnService : VpnService() {
             categoryMonitorJob?.cancel()
             categoryMonitorJob = serviceScope.launch {
                 evaluateAndApplyCategoryLimits(usageChecker, activeRules)
+                applyFocusModeFromSnapshot(activeRules)
                 while (isActive) {
                     delay(CATEGORY_LIMIT_POLL_MS)
                     evaluateAndApplyCategoryLimits(usageChecker, activeRules)
+                    applyFocusModeFromSnapshot(activeRules)
                 }
             }
         } catch (e: Exception) {
@@ -184,7 +206,8 @@ class SafeNestDnsVpnService : VpnService() {
         val input = FileInputStream(pfd.fileDescriptor)
         val output = FileOutputStream(pfd.fileDescriptor)
         val packetBuffer = ByteArray(32767)
-        val upstreamServers = UPSTREAM_DNS_SERVERS.map { InetAddress.getByName(it) }
+        var cachedProvider = activeUpstreamProvider
+        var upstreamServers = cachedProvider.servers.map { InetAddress.getByName(it) }
 
         try {
             while (serviceScope.isActive && vpnInterface === pfd) {
@@ -194,6 +217,12 @@ class SafeNestDnsVpnService : VpnService() {
                     break
                 }
                 if (length <= 0) continue
+
+                val desiredProvider = activeUpstreamProvider
+                if (desiredProvider != cachedProvider) {
+                    cachedProvider = desiredProvider
+                    upstreamServers = desiredProvider.servers.map { InetAddress.getByName(it) }
+                }
 
                 // Filter strictly for IPv4 UDP packets destined for port 53
                 val udpPacket = Ipv4UdpPacketCodec.parseUdpPacket(
@@ -207,7 +236,9 @@ class SafeNestDnsVpnService : VpnService() {
                     rawDomain = question.domain,
                     rules = activeRules,
                     customBlocklist = runtimeBlocklist,
-                    categoryLimitBlocklist = categoryLimitBlocklist
+                    categoryLimitBlocklist = categoryLimitBlocklist,
+                    focusBlocklist = focusBlocklist,
+                    allowlist = runtimeAllowlist
                 )
 
                 val logEntry = DnsLogEntry(
@@ -229,10 +260,11 @@ class SafeNestDnsVpnService : VpnService() {
                     val sinkholePayload = LocalDnsFilterEngine.buildSinkholeResponse(udpPacket.payload, question)
                     writeReplyToTun(pfd, output, udpPacket, sinkholePayload)
                 } else {
+                    val serversForQuery = upstreamServers
                     // Non-blocking concurrent upstream forwarding with failover
                     serviceScope.launch {
                         upstreamConcurrency.withPermit {
-                            val upstreamResponse = forwardDnsWithFailover(udpPacket.payload, upstreamServers)
+                            val upstreamResponse = forwardDnsWithFailover(udpPacket.payload, serversForQuery)
                             if (upstreamResponse != null && vpnInterface === pfd) {
                                 writeReplyToTun(pfd, output, udpPacket, upstreamResponse)
                             }
@@ -361,7 +393,6 @@ class SafeNestDnsVpnService : VpnService() {
         private const val NOTIFICATION_ID = 4101
         private const val VPN_CLIENT_IP = "10.0.0.2"
         private const val VIRTUAL_DNS_IP = "10.0.0.1"
-        private val UPSTREAM_DNS_SERVERS = listOf("1.1.1.3", "1.0.0.3")
         private const val UPSTREAM_TIMEOUT_MS = 2000
         private const val CATEGORY_LIMIT_POLL_MS = 30_000L
 
@@ -369,7 +400,12 @@ class SafeNestDnsVpnService : VpnService() {
         const val ACTION_STOP = "com.example.action.STOP_DNS_VPN"
 
         private val runtimeBlocklist = InMemoryDomainBlocklist()
+        private val runtimeAllowlist = InMemoryDomainBlocklist()
         private val categoryLimitBlocklist = InMemoryDomainBlocklist()
+        private val focusBlocklist = InMemoryDomainBlocklist()
+
+        @Volatile
+        private var activeUpstreamProvider: UpstreamDnsProvider = UpstreamDnsProvider.CLOUDFLARE_FAMILY
 
         private val _runtimeState = MutableStateFlow(VpnRuntimeState())
         val runtimeState: StateFlow<VpnRuntimeState> = _runtimeState.asStateFlow()
@@ -387,6 +423,30 @@ class SafeNestDnsVpnService : VpnService() {
         }
 
         /**
+         * Replaces the in-memory Always-Allow exception list atomically at runtime.
+         */
+        fun updateAllowlist(domains: Set<String>) {
+            runtimeAllowlist.replaceAll(domains)
+            val snapshot = runtimeAllowlist.snapshotPatterns()
+            _runtimeState.update { state ->
+                state.copy(
+                    allowedInMemoryPatterns = snapshot,
+                    lastBlocklistSyncMs = System.currentTimeMillis()
+                )
+            }
+        }
+
+        /**
+         * Updates the active upstream family DNS resolver dynamically without restarting the VPN.
+         */
+        fun updateUpstreamProvider(provider: UpstreamDnsProvider) {
+            activeUpstreamProvider = provider
+            _runtimeState.update { state ->
+                state.copy(upstreamProvider = provider)
+            }
+        }
+
+        /**
          * Atomically updates the automatic category time-limit DNS blocklist enforced by VpnService
          * when UsageStats reports that one or more app categories reached their daily limit.
          */
@@ -401,6 +461,23 @@ class SafeNestDnsVpnService : VpnService() {
                     enforcedCategories = exceededCategories,
                     categoryBlockedPatterns = snapshotPatterns,
                     lastCategoryCheckMs = System.currentTimeMillis()
+                )
+            }
+        }
+
+        /**
+         * Atomically updates the Timed Focus / Homework Mode DNS blocklist enforced by VpnService.
+         */
+        fun updateFocusModeEnforcement(
+            active: Boolean,
+            patterns: Set<String>
+        ) {
+            focusBlocklist.replaceAll(if (active) patterns else emptySet())
+            val snapshotPatterns = focusBlocklist.snapshotPatterns()
+            _runtimeState.update { state ->
+                state.copy(
+                    focusModeEnforced = active && snapshotPatterns.isNotEmpty(),
+                    focusBlockedPatterns = snapshotPatterns
                 )
             }
         }
@@ -426,18 +503,33 @@ class SafeNestDnsVpnService : VpnService() {
         }
 
         /**
-         * Evaluates a test domain directly against the running VpnService's live in-memory blocklists
-         * (custom patterns first, then active category-limit auto-blocks).
+         * Evaluates a test domain directly against the running VpnService's live in-memory lists
+         * (Always-Allow exceptions first, then custom patterns, category-limit, and focus-mode auto-blocks).
          */
         fun testDomainAgainstInMemoryBlocklist(rawDomain: String): DomainPatternMatch {
+            val allow = runtimeAllowlist.match(rawDomain)
+            if (allow.blocked) {
+                return DomainPatternMatch(
+                    blocked = false,
+                    matchedPattern = allow.matchedPattern,
+                    patternType = allow.patternType,
+                    allowlisted = true
+                )
+            }
             val custom = runtimeBlocklist.match(rawDomain)
             if (custom.blocked) return custom
-            return categoryLimitBlocklist.match(rawDomain)
+            val category = categoryLimitBlocklist.match(rawDomain)
+            if (category.blocked) return category
+            return focusBlocklist.match(rawDomain)
         }
 
         fun getCustomBlocklist(): InMemoryDomainBlocklist = runtimeBlocklist
 
+        fun getAllowlist(): InMemoryDomainBlocklist = runtimeAllowlist
+
         fun getCategoryLimitBlocklist(): InMemoryDomainBlocklist = categoryLimitBlocklist
+
+        fun getFocusBlocklist(): InMemoryDomainBlocklist = focusBlocklist
 
         private fun publishBlocklistSnapshot() {
             val snapshot = runtimeBlocklist.snapshotPatterns()

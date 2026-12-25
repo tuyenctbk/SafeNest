@@ -11,6 +11,10 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.example.analytics.AppUsageCategory
 import com.example.engine.CategoryLimitRule
 import com.example.engine.CategoryTimeLimitEngine
+import com.example.engine.DailySchedulePlan
+import com.example.engine.FocusScheduleEngine
+import com.example.engine.FocusSessionState
+import com.example.engine.UpstreamDnsProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -28,7 +32,11 @@ data class LocalFilterSnapshot(
     val safeSearchEnabled: Boolean = true,
     val aiProtectionEnabled: Boolean = true,
     val customBlockedDomains: Set<String> = emptySet(),
+    val allowedDomains: Set<String> = emptySet(),
+    val upstreamDnsProvider: UpstreamDnsProvider = UpstreamDnsProvider.CLOUDFLARE_FAMILY,
     val categoryLimitRules: Map<AppUsageCategory, CategoryLimitRule> = CategoryTimeLimitEngine.defaultRuleMap(),
+    val focusSession: FocusSessionState = FocusSessionState(),
+    val dailySchedulePlan: DailySchedulePlan = DailySchedulePlan(),
     val activeChildId: String = "",
     val activeChildName: String = "Child",
     val weeklySummaryNotifyEnabled: Boolean = true,
@@ -45,7 +53,11 @@ class LocalPinStore(private val context: Context) {
     private val safeSearchKey = booleanPreferencesKey("dns_safe_search")
     private val aiProtectionKey = booleanPreferencesKey("edge_ai_enabled")
     private val customDomainsKey = stringSetPreferencesKey("dns_custom_domains")
+    private val allowedDomainsKey = stringSetPreferencesKey("dns_allowed_domains")
+    private val upstreamDnsProviderKey = stringPreferencesKey("dns_upstream_provider_v1")
     private val categoryLimitsKey = stringPreferencesKey("category_hard_limits_v1")
+    private val focusSessionKey = stringPreferencesKey("focus_session_v1")
+    private val dailyScheduleKey = stringPreferencesKey("daily_schedule_plan_v1")
     private val activeChildIdKey = stringPreferencesKey("active_child_id")
     private val activeChildNameKey = stringPreferencesKey("active_child_name")
     private val weeklySummaryNotifyEnabledKey = booleanPreferencesKey("weekly_summary_notify_enabled")
@@ -86,7 +98,11 @@ class LocalPinStore(private val context: Context) {
             safeSearchEnabled = prefs[safeSearchKey] ?: true,
             aiProtectionEnabled = prefs[aiProtectionKey] ?: true,
             customBlockedDomains = prefs[customDomainsKey] ?: emptySet(),
+            allowedDomains = prefs[allowedDomainsKey] ?: emptySet(),
+            upstreamDnsProvider = UpstreamDnsProvider.fromId(prefs[upstreamDnsProviderKey]),
             categoryLimitRules = CategoryTimeLimitEngine.decodeRules(prefs[categoryLimitsKey]),
+            focusSession = FocusScheduleEngine.decodeFocusSession(prefs[focusSessionKey]),
+            dailySchedulePlan = FocusScheduleEngine.decodeDailySchedule(prefs[dailyScheduleKey]),
             activeChildId = prefs[activeChildIdKey] ?: "",
             activeChildName = prefs[activeChildNameKey] ?: "Child",
             weeklySummaryNotifyEnabled = prefs[weeklySummaryNotifyEnabledKey] ?: true,
@@ -111,9 +127,42 @@ class LocalPinStore(private val context: Context) {
         }
     }
 
+    suspend fun saveAllowedDomains(domains: Set<String>) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[allowedDomainsKey] = domains
+                .map { it.trim().lowercase().trimEnd('.') }
+                .filter { it.isNotEmpty() }
+                .toSet()
+        }
+    }
+
+    suspend fun saveUpstreamDnsProvider(provider: UpstreamDnsProvider) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[upstreamDnsProviderKey] = provider.id
+        }
+    }
+
     suspend fun saveCategoryLimitRules(rules: Map<AppUsageCategory, CategoryLimitRule>) {
         context.safeNestDataStore.edit { prefs ->
             prefs[categoryLimitsKey] = CategoryTimeLimitEngine.encodeRules(rules)
+        }
+    }
+
+    suspend fun saveFocusSession(session: FocusSessionState) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[focusSessionKey] = FocusScheduleEngine.encodeFocusSession(session)
+        }
+    }
+
+    suspend fun clearFocusSession() {
+        context.safeNestDataStore.edit { prefs ->
+            prefs.remove(focusSessionKey)
+        }
+    }
+
+    suspend fun saveDailySchedulePlan(plan: DailySchedulePlan) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[dailyScheduleKey] = FocusScheduleEngine.encodeDailySchedule(plan)
         }
     }
 
@@ -165,7 +214,11 @@ class LocalPinStore(private val context: Context) {
         context.safeNestDataStore.edit { prefs ->
             prefs.remove(pinHashKey)
             prefs.remove(customDomainsKey)
+            prefs.remove(allowedDomainsKey)
+            prefs.remove(upstreamDnsProviderKey)
             prefs.remove(categoryLimitsKey)
+            prefs.remove(focusSessionKey)
+            prefs.remove(dailyScheduleKey)
             prefs.remove(activeChildIdKey)
             prefs.remove(activeChildNameKey)
             prefs.remove(weeklySummaryLastSentWeekKey)

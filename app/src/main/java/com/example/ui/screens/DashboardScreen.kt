@@ -41,6 +41,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BatteryStd
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.PlayCircle
@@ -56,6 +57,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -86,11 +88,20 @@ import com.example.data.ChildProfile
 import com.example.data.DailySummary
 import com.example.data.SafetyAlert
 import com.example.data.UiState
+import com.example.engine.FocusSessionState
+import com.example.engine.ProtectionReadinessEngine
+import com.example.engine.ProtectionSetupStepId
 import com.example.service.DeviceHealthStatus
+import com.example.ui.components.ActiveFocusModeBanner
 import com.example.ui.components.AiCoachEntryCard
 import com.example.ui.components.BlockedWebsitesEntryCard
+import com.example.ui.components.DashboardProtectionChecklistCard
+import com.example.ui.components.DashboardQuickActionBar
 import com.example.ui.components.WeeklySummaryCard
+import com.example.ui.components.ambientBreathScale
 import com.example.ui.components.avatarColorFor
+import com.example.ui.components.pressSpringScale
+import com.example.ui.components.shimmerPlaceholder
 import com.example.ui.theme.HeroEmeraldEnd
 import com.example.ui.theme.HeroEmeraldStart
 import com.example.ui.theme.StatusDangerRed
@@ -110,11 +121,23 @@ fun DashboardScreen(
     totalBlockedWebsitesCount: Int = 0,
     customBlockedWebsitesCount: Int = 0,
     aiCoachPrefs: AiCoachPreferences = AiCoachPreferences(),
+    focusSession: FocusSessionState = FocusSessionState(),
+    hasParentPin: Boolean = false,
     onToggleWeeklyPush: (Boolean) -> Unit,
     onSendWeeklyPushNow: () -> Unit,
     onSelectChild: (String) -> Unit,
     onOpenAddChild: () -> Unit,
+    onEditChild: (ChildProfile) -> Unit = {},
     onTogglePause: (ChildProfile) -> Unit,
+    onToggleVpnRequest: (Boolean) -> Unit = {},
+    onRequestUsageAccess: () -> Unit = {},
+    onRequestNotificationAccess: () -> Unit = {},
+    onRequestBatteryWhitelist: () -> Unit = {},
+    onOpenPinSetup: () -> Unit = {},
+    onOpenFocusSheet: () -> Unit = {},
+    onExtendFocus15Min: () -> Unit = {},
+    onStopFocus: () -> Unit = {},
+    onGrantBonusTime: (ChildProfile) -> Unit = {},
     onSyncDeviceUsage: (ChildProfile) -> Unit,
     onNavigateToAlerts: () -> Unit,
     onNavigateToShield: () -> Unit,
@@ -187,6 +210,15 @@ fun DashboardScreen(
                 animationSpec = tween(durationMillis = 350),
                 label = "dashboardUnreviewedInt"
             )
+            val readinessSummary = remember(deviceHealth, hasParentPin) {
+                ProtectionReadinessEngine.evaluateReadiness(
+                    vpnRunning = deviceHealth.vpnRunning,
+                    usageAccessGranted = deviceHealth.usageAccessGranted,
+                    notificationAccessGranted = deviceHealth.notificationAccessGranted,
+                    batteryOptimizationIgnored = deviceHealth.batteryOptimizationIgnored,
+                    hasParentPin = hasParentPin
+                )
+            }
             val haptic = LocalHapticFeedback.current
 
             LazyColumn(
@@ -214,6 +246,7 @@ fun DashboardScreen(
                                 border = if (isSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(50))
+                                    .pressSpringScale(pressedScale = 0.94f)
                                     .clickable { onSelectChild(child.id) }
                                     .testTag("child_pill_${child.name.lowercase()}")
                             ) {
@@ -264,18 +297,34 @@ fun DashboardScreen(
                     }
                 }
 
+                // Live Timed Focus / Homework Mode Countdown Banner (visible when active)
+                item(key = "active_focus_banner", contentType = "focus_banner") {
+                    ActiveFocusModeBanner(
+                        focusSession = focusSession,
+                        vpnRunning = deviceHealth.vpnRunning,
+                        onExtend15Min = onExtendFocus15Min,
+                        onStopFocus = onStopFocus,
+                        onEnableVpn = { onToggleVpnRequest(true) },
+                        onOpenFocusSheet = onOpenFocusSheet
+                    )
+                }
+
                 // Hero Protection Status Card with Animated Crossfade & Radial Screen Time Gauge
                 item(key = "hero_status", contentType = "hero") {
                     AnimatedContent(
                         targetState = activeChild,
                         transitionSpec = {
-                            fadeIn(tween(200)) togetherWith fadeOut(tween(150))
+                            (fadeIn(tween(220)) + androidx.compose.animation.scaleIn(
+                                initialScale = 0.97f,
+                                animationSpec = spring(stiffness = Spring.StiffnessMediumLow)
+                            )) togetherWith fadeOut(tween(140))
                         },
                         label = "heroChildCrossfade"
                     ) { targetChild ->
                         HeroChildStatusCard(
                             child = targetChild,
                             vpnRunning = deviceHealth.vpnRunning,
+                            onEditChild = { onEditChild(targetChild) },
                             onTogglePause = {
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                 onTogglePause(targetChild)
@@ -284,6 +333,37 @@ fun DashboardScreen(
                             onRequestChildMode = {
                                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                 onRequestChildMode()
+                            }
+                        )
+                    }
+                }
+
+                // One-Tap Quick Action Bar (Focus Mode, Pause/Resume, DNS Shield, +15m Bonus Time)
+                item(key = "quick_actions_bar", contentType = "quick_actions") {
+                    DashboardQuickActionBar(
+                        child = activeChild,
+                        focusSession = focusSession,
+                        vpnRunning = deviceHealth.vpnRunning,
+                        onOpenFocusSheet = onOpenFocusSheet,
+                        onTogglePause = { onTogglePause(activeChild) },
+                        onToggleVpn = onToggleVpnRequest,
+                        onGrantBonusTime = { onGrantBonusTime(activeChild) }
+                    )
+                }
+
+                // Guided Protection Readiness Checklist (visible inline until 5/5 complete)
+                if (!readinessSummary.isFullyProtected) {
+                    item(key = "protection_checklist", contentType = "checklist") {
+                        DashboardProtectionChecklistCard(
+                            readiness = readinessSummary,
+                            onStartStep = { stepId ->
+                                when (stepId) {
+                                    ProtectionSetupStepId.LOCAL_DNS_VPN -> onToggleVpnRequest(true)
+                                    ProtectionSetupStepId.USAGE_ACCESS -> onRequestUsageAccess()
+                                    ProtectionSetupStepId.PARENT_PIN -> onOpenPinSetup()
+                                    ProtectionSetupStepId.NOTIFICATION_ACCESS -> onRequestNotificationAccess()
+                                    ProtectionSetupStepId.BATTERY_KEEP_ALIVE -> onRequestBatteryWhitelist()
+                                }
                             }
                         )
                     }
@@ -298,6 +378,7 @@ fun DashboardScreen(
                         MetricTile(
                             modifier = Modifier
                                 .weight(1f)
+                                .pressSpringScale(pressedScale = 0.95f)
                                 .clickable { onNavigateToShield() }
                                 .testTag("shield_readiness_tile"),
                             icon = Icons.Filled.Shield,
@@ -311,6 +392,7 @@ fun DashboardScreen(
                         MetricTile(
                             modifier = Modifier
                                 .weight(1f)
+                                .pressSpringScale(pressedScale = 0.95f)
                                 .clickable { onNavigateToAlerts() }
                                 .testTag("alerts_summary_tile"),
                             icon = Icons.Outlined.NotificationsActive,
@@ -598,6 +680,7 @@ fun DashboardScreen(
 private fun HeroChildStatusCard(
     child: ChildProfile,
     vpnRunning: Boolean,
+    onEditChild: () -> Unit,
     onTogglePause: () -> Unit,
     onOpenUsageInsights: () -> Unit,
     onRequestChildMode: () -> Unit
@@ -611,6 +694,11 @@ private fun HeroChildStatusCard(
             stiffness = Spring.StiffnessLow
         ),
         label = "screenTimeGaugeProgress"
+    )
+    val animatedUsedMin by animateIntAsState(
+        targetValue = child.todayScreenTimeMin.toInt(),
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "heroUsedMinInt"
     )
     val gaugeColor by animateColorAsState(
         targetValue = when {
@@ -650,11 +738,30 @@ private fun HeroChildStatusCard(
                         modifier = Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Text(
-                            text = stringResource(R.string.child_name_age, child.name, child.age),
-                            style = MaterialTheme.typography.headlineSmall,
-                            color = Color.White
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.child_name_age, child.name, child.age),
+                                style = MaterialTheme.typography.headlineSmall,
+                                color = Color.White,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            IconButton(
+                                onClick = onEditChild,
+                                modifier = Modifier.testTag("dashboard_edit_child_button")
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Edit,
+                                    contentDescription = stringResource(R.string.edit_child_profile_cd),
+                                    tint = Color.White.copy(alpha = 0.9f),
+                                    modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
                         Text(
                             text = child.deviceModel,
                             style = MaterialTheme.typography.bodySmall,
@@ -680,13 +787,28 @@ private fun HeroChildStatusCard(
                     // Radial Screen Time Gauge (tap to open category charts)
                     Box(
                         modifier = Modifier
-                            .size(92.dp)
+                            .size(94.dp)
+                            .pressSpringScale(pressedScale = 0.93f)
                             .clip(CircleShape)
                             .clickable(onClick = onOpenUsageInsights)
                             .testTag("hero_screen_time_gauge"),
                         contentAlignment = Alignment.Center
                     ) {
-                        Canvas(modifier = Modifier.fillMaxSize()) {
+                        Box(
+                            modifier = Modifier
+                                .size(94.dp)
+                                .ambientBreathScale(active = !child.downtimePaused, minScale = 0.94f, maxScale = 1.06f, durationMillis = 2200)
+                                .clip(CircleShape)
+                                .background(
+                                    Brush.radialGradient(
+                                        colors = listOf(
+                                            gaugeColor.copy(alpha = if (child.downtimePaused) 0.08f else 0.22f),
+                                            Color.Transparent
+                                        )
+                                    )
+                                )
+                        )
+                        Canvas(modifier = Modifier.size(88.dp)) {
                             val stroke = Stroke(width = 9.dp.toPx(), cap = StrokeCap.Round)
                             drawArc(
                                 color = Color.White.copy(alpha = 0.2f),
@@ -705,7 +827,7 @@ private fun HeroChildStatusCard(
                         }
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                text = stringResource(R.string.minutes_short, child.todayScreenTimeMin),
+                                text = stringResource(R.string.minutes_short, animatedUsedMin),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = Color.White,
                                 fontWeight = FontWeight.Bold
@@ -733,6 +855,7 @@ private fun HeroChildStatusCard(
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
+                            .pressSpringScale(pressedScale = 0.96f)
                             .testTag("toggle_pause_device_button")
                     ) {
                         Icon(
@@ -757,6 +880,7 @@ private fun HeroChildStatusCard(
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
+                            .pressSpringScale(pressedScale = 0.96f)
                             .testTag("enter_child_guard_button")
                     ) {
                         Icon(
@@ -919,17 +1043,8 @@ private fun EmptyFamilyOnboarding(
 
 @Composable
 private fun DashboardLoadingSkeleton() {
-    val shimmerTransition = rememberInfiniteTransition(label = "dashboardShimmer")
-    val alpha by shimmerTransition.animateFloat(
-        initialValue = 0.35f,
-        targetValue = 0.75f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 850, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "shimmerAlpha"
-    )
-    val placeholderColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = alpha)
+    val baseColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+    val highlightColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.88f)
 
     Column(
         modifier = Modifier
@@ -943,14 +1058,14 @@ private fun DashboardLoadingSkeleton() {
                     .width(104.dp)
                     .height(42.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(placeholderColor)
+                    .shimmerPlaceholder(baseColor, highlightColor)
             )
             Box(
                 modifier = Modifier
                     .width(108.dp)
                     .height(42.dp)
                     .clip(RoundedCornerShape(50))
-                    .background(placeholderColor)
+                    .shimmerPlaceholder(baseColor, highlightColor)
             )
         }
         Box(
@@ -958,7 +1073,7 @@ private fun DashboardLoadingSkeleton() {
                 .fillMaxWidth()
                 .height(196.dp)
                 .clip(RoundedCornerShape(26.dp))
-                .background(placeholderColor)
+                .shimmerPlaceholder(baseColor, highlightColor)
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -970,7 +1085,7 @@ private fun DashboardLoadingSkeleton() {
                         .weight(1f)
                         .height(110.dp)
                         .clip(RoundedCornerShape(18.dp))
-                        .background(placeholderColor)
+                        .shimmerPlaceholder(baseColor, highlightColor)
                 )
             }
         }
@@ -979,7 +1094,7 @@ private fun DashboardLoadingSkeleton() {
                 .fillMaxWidth()
                 .height(140.dp)
                 .clip(RoundedCornerShape(22.dp))
-                .background(placeholderColor)
+                .shimmerPlaceholder(baseColor, highlightColor)
         )
     }
 }

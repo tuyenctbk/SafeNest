@@ -419,11 +419,13 @@ class AndroidAiCoachLocalizer(
     override fun dnsVerdictReasonLabel(verdict: DnsVerdict, fallbackReason: String): String = when (verdict) {
         DnsVerdict.BLOCKED_CUSTOM -> context.getString(R.string.dns_reason_custom)
         DnsVerdict.BLOCKED_CATEGORY_LIMIT -> context.getString(R.string.dns_reason_category_limit)
+        DnsVerdict.BLOCKED_FOCUS_MODE -> context.getString(R.string.dns_reason_focus_mode)
         DnsVerdict.BLOCKED_ADULT -> context.getString(R.string.dns_reason_adult)
         DnsVerdict.BLOCKED_GAMBLING -> context.getString(R.string.dns_reason_gambling)
         DnsVerdict.BLOCKED_MALWARE -> context.getString(R.string.dns_reason_malware)
         DnsVerdict.BLOCKED_SOCIAL -> context.getString(R.string.dns_reason_social)
         DnsVerdict.SAFESEARCH_ENFORCED -> context.getString(R.string.dns_reason_safesearch)
+        DnsVerdict.ALLOWED_WHITELIST -> context.getString(R.string.dns_reason_allowlist)
         DnsVerdict.ALLOWED -> context.getString(R.string.dns_reason_allowed)
     }
 

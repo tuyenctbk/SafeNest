@@ -172,7 +172,7 @@
         <strong>Application Name:</strong> SafeNest<br />
         <strong>Android Package ID:</strong> <code>com.soloprono.safenest</code><br />
         <strong>Developer / Data Controller:</strong> SafeNest Developer (<a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>)<br />
-        <strong>Effective Date &amp; Last Updated:</strong> November 22, 2026
+        <strong>Effective Date &amp; Last Updated:</strong> December 25, 2026
       </p>
     </header>
 
@@ -239,7 +239,7 @@
           </tr>
           <tr>
             <td>Child Profiles &amp; Safety Rules</td>
-            <td>Parent-assigned child nickname/label, age group, daily screen-time limit, bedtime start/end hours, DNS safety category toggles (adult, gambling, malware, social, SafeSearch), daily category time limits (Games, Video, Social, etc.), and custom blocked domains.</td>
+            <td>Parent-assigned child nickname/label, age group, device label, avatar color, daily screen-time limit, bedtime start/end hours, timed Focus &amp; Homework sessions, DNS safety category toggles (adult, gambling, malware, social, SafeSearch), daily category time limits (Games, Video, Social, etc.), custom blocked domains, and Always-Allow DNS exception domains.</td>
             <td>Configured directly by the parent or legal guardian.</td>
           </tr>
           <tr>
@@ -264,10 +264,11 @@
       <ul>
         <li>
           <strong>Local DNS Queries (Android <code>VpnService</code>):</strong> When the Local DNS Shield is active, SafeNest intercepts
-          only UDP port 53 DNS lookup packets on a local loopback interface (<code>10.0.0.1</code>). Blocked domains (including custom blocklists
-          and Category Time Limit blocks) are sinkholed locally to <code>0.0.0.0</code> / <code>::</code>. Only allowed domain lookups are
-          forwarded to Cloudflare Family DNS (<code>1.1.1.3</code> / <code>1.0.0.3</code>). Non-DNS packets bypass the VPN interface untouched,
-          and full browsing histories are never uploaded to SafeNest servers.
+          only UDP port 53 DNS lookup packets on a local loopback interface (<code>10.0.0.1</code>). Blocked domains (including custom blocklists,
+          active Focus &amp; Homework Mode filters, and Category Time Limit blocks) are sinkholed locally to <code>0.0.0.0</code> / <code>::</code>,
+          while parent-approved Always-Allow whitelist domains remain accessible. Allowed domain lookups are forwarded to the family-safe upstream
+          DNS resolver selected by the parent (default: Cloudflare Family DNS <code>1.1.1.3</code> / <code>1.0.0.3</code>). Non-DNS packets bypass
+          the VPN interface untouched, and full browsing histories are never uploaded to SafeNest servers.
         </li>
         <li>
           <strong>Raw Notification Text (Transient Evaluation):</strong> If you grant Notification Access, notifications are evaluated
@@ -301,7 +302,7 @@
       <h2>3. How We Use Data &amp; Legal Bases</h2>
       <p>We process information strictly for the following purposes:</p>
       <ul>
-        <li><strong>Providing Parental Control &amp; Core Safety Features:</strong> Authenticating the parent account, applying DNS filtering and category time limits, enforcing Parent PIN lockouts, and syncing family rules across parent sessions.</li>
+        <li><strong>Providing Parental Control &amp; Core Safety Features:</strong> Authenticating the parent account, applying DNS filtering, Always-Allow exceptions, Focus &amp; Homework schedules, and category time limits, enabling one-tap alert triage (review, allow, or block domains), enforcing Parent PIN lockouts, and syncing family rules across parent sessions.</li>
         <li><strong>Generating Digital Wellbeing Insights &amp; Alerts:</strong> Calculating daily screen-time budgets, flagging late-night anomalies, delivering weekly coaching summaries, and surfacing privacy-redacted safety alerts.</li>
         <li><strong>Powering Optional AI Safety Coaching:</strong> Answering parent questions, evaluating suspicious apps/links/screenshots requested by the parent, and enforcing user-configured daily AI quota caps and automatic fallbacks.</li>
         <li><strong>Service Integrity &amp; Security:</strong> Enforcing per-user Firestore access rules and protecting against unauthorized account access or quota abuse.</li>

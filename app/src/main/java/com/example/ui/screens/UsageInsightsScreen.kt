@@ -85,6 +85,7 @@ import com.example.ui.components.DailyStackedBarChart
 import com.example.ui.components.WeeklySummaryCard
 import com.example.ui.components.avatarColorFor
 import com.example.ui.components.formatDurationLabel
+import com.example.ui.components.pressSpringScale
 import com.example.ui.theme.HeroEmeraldStart
 import com.example.ui.theme.HeroInsightsEnd
 import com.example.ui.theme.StatusDangerRed
@@ -184,6 +185,7 @@ fun UsageInsightsScreen(
                             border = if (isSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                             modifier = Modifier
                                 .clip(RoundedCornerShape(50))
+                                .pressSpringScale(pressedScale = 0.94f)
                                 .clickable { onSelectChild(child.id) }
                                 .testTag("insights_child_${child.name.lowercase()}")
                         ) {

@@ -94,9 +94,9 @@ fun SafeNestSplashScreen(
             )
         )
         showWordmark = true
-        delay(220)
+        delay(160)
         showBadges = true
-        delay(720)
+        delay(560)
         onFinished()
     }
 
@@ -106,9 +106,9 @@ fun SafeNestSplashScreen(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color(0xFF065651),
-                        Color(0xFF034E4A),
-                        Color(0xFF022B29)
+                        Color(0xFF055A43),
+                        Color(0xFF044438),
+                        Color(0xFF022622)
                     )
                 )
             )
@@ -121,9 +121,9 @@ fun SafeNestSplashScreen(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier.padding(horizontal = 32.dp)
         ) {
-            // Emblem with perfectly concentric radar ripples
+            // Emblem with perfectly concentric mint & warm gold radar ripples
             Box(
-                modifier = Modifier.size(230.dp),
+                modifier = Modifier.size(236.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Canvas(modifier = Modifier.fillMaxSize()) {
@@ -133,7 +133,8 @@ fun SafeNestSplashScreen(
                     drawCircle(
                         brush = Brush.radialGradient(
                             colors = listOf(
-                                Color(0xFF7BE8D7).copy(alpha = 0.22f),
+                                Color(0xFFF3C97A).copy(alpha = 0.24f),
+                                Color(0xFF7BE8D7).copy(alpha = 0.14f),
                                 Color.Transparent
                             ),
                             center = center,
@@ -146,7 +147,7 @@ fun SafeNestSplashScreen(
                     val baseR = 54.dp.toPx()
                     val r1 = baseR + ((maxRadius - baseR) * ring1Progress)
                     drawCircle(
-                        color = Color(0xFF7BE8D7).copy(alpha = (1f - ring1Progress) * 0.40f),
+                        color = Color(0xFF7BE8D7).copy(alpha = (1f - ring1Progress) * 0.44f),
                         radius = r1,
                         center = center,
                         style = Stroke(width = 2.dp.toPx())
@@ -154,7 +155,7 @@ fun SafeNestSplashScreen(
 
                     val r2 = baseR + ((maxRadius - baseR) * ring2Progress)
                     drawCircle(
-                        color = Color(0xFF7BE8D7).copy(alpha = (1f - ring2Progress) * 0.26f),
+                        color = Color(0xFFF3C97A).copy(alpha = (1f - ring2Progress) * 0.30f),
                         radius = r2,
                         center = center,
                         style = Stroke(width = 1.5.dp.toPx())
@@ -164,11 +165,16 @@ fun SafeNestSplashScreen(
                 Box(
                     modifier = Modifier
                         .scale(emblemScale.value)
-                        .size(104.dp)
+                        .size(106.dp)
                         .clip(RoundedCornerShape(28.dp))
                         .border(
                             width = 1.5.dp,
-                            color = Color(0xFF7BE8D7).copy(alpha = 0.45f),
+                            brush = Brush.linearGradient(
+                                colors = listOf(
+                                    Color(0xFF8EF0D6).copy(alpha = 0.65f),
+                                    Color(0xFFF3C97A).copy(alpha = 0.48f)
+                                )
+                            ),
                             shape = RoundedCornerShape(28.dp)
                         ),
                     contentAlignment = Alignment.Center
