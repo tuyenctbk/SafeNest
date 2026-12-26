@@ -287,27 +287,35 @@ interface QuotaRemoteLedger {
 /**
  * Firestore-backed Source of Truth for `/users/{userId}/usageQuota/{periodId}`.
  * Uses atomic Firestore Transactions for rollover reset, deduct-with-refund, and one-time grace credits.
- * Targets `R.string.firestore_database_id` (falling back to the `(default)` Firestore database).
+ * Targets `R.string.firestore_database_id` (disabled in offline-first mode when blank).
  */
 class FirestoreQuotaRemoteLedger(
-    private val db: FirebaseFirestore,
-    private val auth: FirebaseAuth = Firebase.auth,
+    private val db: FirebaseFirestore? = null,
+    private val auth: FirebaseAuth? = null,
     private val period: QuotaPeriod = QuotaPeriod.DAILY
 ) : QuotaRemoteLedger {
 
     constructor(context: Context, period: QuotaPeriod = QuotaPeriod.DAILY) : this(
         db = context.applicationContext.getString(R.string.firestore_database_id).trim().let { dbId ->
-            if (dbId.isBlank() || dbId == "(default)") {
-                FirebaseFirestore.getInstance()
+            if (dbId.isBlank()) {
+                null
             } else {
-                FirebaseFirestore.getInstance(dbId)
+                runCatching {
+                    if (dbId == "(default)") {
+                        FirebaseFirestore.getInstance()
+                    } else {
+                        FirebaseFirestore.getInstance(dbId)
+                    }
+                }.getOrNull()
             }
         },
         period = period
     )
 
+    private fun currentAuth(): FirebaseAuth? = auth ?: runCatching { Firebase.auth }.getOrNull()
+
     private fun requireUserId(expectedUid: String): String {
-        val uid = auth.currentUser?.uid
+        val uid = currentAuth()?.currentUser?.uid
             ?: throw IllegalStateException("User must be signed in with Google before accessing usageQuota.")
         if (expectedUid.isBlank() || expectedUid != uid) {
             throw IllegalStateException("Signed-in user mismatch; refusing cross-user quota access.")
@@ -315,24 +323,27 @@ class FirestoreQuotaRemoteLedger(
         return uid
     }
 
-    private fun quotaDocRef(uid: String) =
-        db.collection("users").document(uid).collection("usageQuota").document(period.docId)
+    private fun quotaDocRef(firestore: FirebaseFirestore, uid: String) =
+        firestore.collection("users").document(uid).collection("usageQuota").document(period.docId)
 
     private fun quotaPath(uid: String) = "users/$uid/usageQuota/${period.docId}"
 
-    override fun observeQuotaLedger(userId: String): Flow<UsageQuotaLedger?> = flow {
-        val uid = requireUserId(userId)
-        val path = quotaPath(uid)
-        emitAll(
-            quotaDocRef(uid)
-                .snapshots()
-                .map { snapshot -> UsageQuotaLedger.fromSnapshot(snapshot) }
-                .catch { error ->
-                    if (error is CancellationException) throw error
-                    handleFirestoreError(error, OperationType.GET, path)
-                    throw error
-                }
-        )
+    override fun observeQuotaLedger(userId: String): Flow<UsageQuotaLedger?> {
+        val firestore = db ?: return NoOpQuotaRemoteLedger.observeQuotaLedger(userId)
+        return flow {
+            val uid = requireUserId(userId)
+            val path = quotaPath(uid)
+            emitAll(
+                quotaDocRef(firestore, uid)
+                    .snapshots()
+                    .map { snapshot -> UsageQuotaLedger.fromSnapshot(snapshot) }
+                    .catch { error ->
+                        if (error is CancellationException) throw error
+                        handleFirestoreError(error, OperationType.GET, path)
+                        throw error
+                    }
+            )
+        }
     }
 
     override suspend fun reserveCloudCredit(
@@ -341,11 +352,14 @@ class FirestoreQuotaRemoteLedger(
         fallbackDailyLimit: Int,
         fallbackEcoLite: Boolean
     ): Result<RemoteReserveResult> {
+        val firestore = db ?: return NoOpQuotaRemoteLedger.reserveCloudCredit(
+            userId, periodIso, fallbackDailyLimit, fallbackEcoLite
+        )
         val path = quotaPath(userId)
         return try {
             val uid = requireUserId(userId)
-            val docRef = quotaDocRef(uid)
-            val outcome = db.runTransaction { tx ->
+            val docRef = quotaDocRef(firestore, uid)
+            val outcome = firestore.runTransaction { tx ->
                 val snap = tx.get(docRef)
                 val existing = UsageQuotaLedger.fromSnapshot(snap)
                 if (existing == null) {
@@ -397,11 +411,14 @@ class FirestoreQuotaRemoteLedger(
         fallbackDailyLimit: Int,
         fallbackEcoLite: Boolean
     ): Result<UsageQuotaLedger> {
+        val firestore = db ?: return NoOpQuotaRemoteLedger.commitFeatureUsage(
+            userId, periodIso, channel, cascadedTier, refundReservedCloudCredit, fallbackDailyLimit, fallbackEcoLite
+        )
         val path = quotaPath(userId)
         return try {
             val uid = requireUserId(userId)
-            val docRef = quotaDocRef(uid)
-            val updated = db.runTransaction { tx ->
+            val docRef = quotaDocRef(firestore, uid)
+            val updated = firestore.runTransaction { tx ->
                 val snap = tx.get(docRef)
                 val existing = UsageQuotaLedger.fromSnapshot(snap)
                 if (existing == null) {
@@ -447,11 +464,12 @@ class FirestoreQuotaRemoteLedger(
         userId: String,
         periodIso: String
     ): Result<UsageQuotaLedger?> {
+        val firestore = db ?: return NoOpQuotaRemoteLedger.refundCloudCredit(userId, periodIso)
         val path = quotaPath(userId)
         return try {
             val uid = requireUserId(userId)
-            val docRef = quotaDocRef(uid)
-            val updated = db.runTransaction { tx ->
+            val docRef = quotaDocRef(firestore, uid)
+            val updated = firestore.runTransaction { tx ->
                 val snap = tx.get(docRef)
                 val existing = UsageQuotaLedger.fromSnapshot(snap) ?: return@runTransaction null
                 if (existing.dateIso != periodIso) return@runTransaction existing
@@ -476,11 +494,14 @@ class FirestoreQuotaRemoteLedger(
         fallbackDailyLimit: Int,
         fallbackEcoLite: Boolean
     ): Result<Pair<Boolean, UsageQuotaLedger>> {
+        val firestore = db ?: return NoOpQuotaRemoteLedger.claimGraceCredits(
+            userId, periodIso, fallbackDailyLimit, fallbackEcoLite
+        )
         val path = quotaPath(userId)
         return try {
             val uid = requireUserId(userId)
-            val docRef = quotaDocRef(uid)
-            val outcome = db.runTransaction { tx ->
+            val docRef = quotaDocRef(firestore, uid)
+            val outcome = firestore.runTransaction { tx ->
                 val snap = tx.get(docRef)
                 val existing = UsageQuotaLedger.fromSnapshot(snap)
                 if (existing == null) {
@@ -528,6 +549,9 @@ class FirestoreQuotaRemoteLedger(
         dailyCloudLimit: Int,
         ecoLiteMode: Boolean
     ): Result<Unit> {
+        val firestore = db ?: return NoOpQuotaRemoteLedger.updatePreferences(
+            userId, periodIso, dailyCloudLimit, ecoLiteMode
+        )
         val path = quotaPath(userId)
         return try {
             val uid = requireUserId(userId)
@@ -535,8 +559,8 @@ class FirestoreQuotaRemoteLedger(
                 AiCoachPreferences.MIN_DAILY_CLOUD_LIMIT,
                 AiCoachPreferences.MAX_DAILY_CLOUD_LIMIT
             )
-            val docRef = quotaDocRef(uid)
-            db.runTransaction { tx ->
+            val docRef = quotaDocRef(firestore, uid)
+            firestore.runTransaction { tx ->
                 val snap = tx.get(docRef)
                 if (!snap.exists()) {
                     val created = UsageQuotaLedger.initial(

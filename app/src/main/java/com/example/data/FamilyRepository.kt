@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import java.text.SimpleDateFormat
@@ -23,21 +24,32 @@ import java.util.Date
 import java.util.Locale
 
 class FamilyRepository(
-    private val db: FirebaseFirestore,
-    private val auth: FirebaseAuth = Firebase.auth
+    private val db: FirebaseFirestore? = null,
+    private val auth: FirebaseAuth? = null
 ) : SafeNestRepository {
     constructor(context: Context) : this(
-        context.applicationContext.getString(R.string.firestore_database_id).trim().let { dbId ->
-            if (dbId.isBlank() || dbId == "(default)") {
-                FirebaseFirestore.getInstance()
+        db = context.applicationContext.getString(R.string.firestore_database_id).trim().let { dbId ->
+            if (dbId.isBlank()) {
+                null
             } else {
-                FirebaseFirestore.getInstance(dbId)
+                runCatching {
+                    if (dbId == "(default)") {
+                        FirebaseFirestore.getInstance()
+                    } else {
+                        FirebaseFirestore.getInstance(dbId)
+                    }
+                }.getOrNull()
             }
         }
     )
 
+    private fun currentAuth(): FirebaseAuth? = auth ?: runCatching { Firebase.auth }.getOrNull()
+
+    private fun firestoreDisabledError(): IllegalStateException =
+        IllegalStateException("Cloud Firestore is disabled (offline-first mode).")
+
     private fun requireUserId(expectedUid: String? = null): String {
-        val uid = auth.currentUser?.uid
+        val uid = currentAuth()?.currentUser?.uid
             ?: throw IllegalStateException("User must be signed in with Google before accessing Firestore.")
         if (expectedUid != null && expectedUid != uid) {
             throw IllegalStateException("Signed-in user changed; refusing cross-user operation.")
@@ -45,32 +57,36 @@ class FamilyRepository(
         return uid
     }
 
-    override fun observeParentProfile(userId: String): Flow<ParentProfile?> = flow {
-        val uid = requireUserId(userId)
-        val path = "users/$uid"
-        emitAll(
-            db.collection("users").document(uid)
-                .snapshots()
-                .map { snapshot ->
-                    if (snapshot.exists()) {
-                        snapshot.toObject(
-                            ParentProfile::class.java,
-                            DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
-                        )
-                    } else null
-                }
-                .catch { error ->
-                    handleFlowError(error, OperationType.GET, path, uid)
-                    throw error
-                }
-        )
+    override fun observeParentProfile(userId: String): Flow<ParentProfile?> {
+        val firestore = db ?: return flowOf(null)
+        return flow {
+            val uid = requireUserId(userId)
+            val path = "users/$uid"
+            emitAll(
+                firestore.collection("users").document(uid)
+                    .snapshots()
+                    .map { snapshot ->
+                        if (snapshot.exists()) {
+                            snapshot.toObject(
+                                ParentProfile::class.java,
+                                DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                            )
+                        } else null
+                    }
+                    .catch { error ->
+                        handleFlowError(error, OperationType.GET, path, uid)
+                        throw error
+                    }
+            )
+        }
     }
 
     override suspend fun ensureParentProfile(userId: String, displayName: String): Result<Unit> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val path = "users/$userId"
         return try {
             val uid = requireUserId(userId)
-            val docRef = db.collection("users").document(uid)
+            val docRef = firestore.collection("users").document(uid)
             val existing = docRef.get().await()
             if (!existing.exists()) {
                 val safeName = displayName.trim().ifBlank { "Parent" }.take(80)
@@ -99,10 +115,11 @@ class FamilyRepository(
         activeChildId: String?,
         fallbackDisplayName: String
     ): Result<Unit> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val path = "users/$userId"
         return try {
             val uid = requireUserId(userId)
-            val docRef = db.collection("users").document(uid)
+            val docRef = firestore.collection("users").document(uid)
             val existing = docRef.get().await()
             if (!existing.exists()) {
                 ensureParentProfile(uid, fallbackDisplayName).getOrThrow()
@@ -123,23 +140,26 @@ class FamilyRepository(
         }
     }
 
-    override fun observeChildren(userId: String): Flow<List<ChildProfile>> = flow {
-        val uid = requireUserId(userId)
-        val path = "users/$uid/children"
-        emitAll(
-            db.collection("users").document(uid).collection("children")
-                .snapshots()
-                .map { snapshot ->
-                    snapshot.toObjects(
-                        ChildProfile::class.java,
-                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
-                    ).sortedBy { it.createdAt ?: Timestamp(0, 0) }
-                }
-                .catch { error ->
-                    handleFlowError(error, OperationType.LIST, path, uid)
-                    throw error
-                }
-        )
+    override fun observeChildren(userId: String): Flow<List<ChildProfile>> {
+        val firestore = db ?: return flowOf(emptyList())
+        return flow {
+            val uid = requireUserId(userId)
+            val path = "users/$uid/children"
+            emitAll(
+                firestore.collection("users").document(uid).collection("children")
+                    .snapshots()
+                    .map { snapshot ->
+                        snapshot.toObjects(
+                            ChildProfile::class.java,
+                            DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                        ).sortedBy { it.createdAt ?: Timestamp(0, 0) }
+                    }
+                    .catch { error ->
+                        handleFlowError(error, OperationType.LIST, path, uid)
+                        throw error
+                    }
+            )
+        }
     }
 
     override suspend fun createChild(
@@ -153,6 +173,7 @@ class FamilyRepository(
         bedtimeEnd: String,
         initialDnsSnapshot: LocalFilterSnapshot?
     ): Result<String> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         var docPath = "users/$userId/children"
         return try {
             val uid = requireUserId(userId)
@@ -164,7 +185,7 @@ class FamilyRepository(
             val validStart = if (TIME_REGEX.matches(bedtimeStart)) bedtimeStart else "21:30"
             val validEnd = if (TIME_REGEX.matches(bedtimeEnd)) bedtimeEnd else "06:30"
 
-            val docRef = db.collection("users").document(uid).collection("children").document()
+            val docRef = firestore.collection("users").document(uid).collection("children").document()
             docPath = docRef.path
             val payload = mapOf(
                 "userId" to uid,
@@ -206,6 +227,7 @@ class FamilyRepository(
         childId: String,
         updates: Map<String, Any>
     ): Result<Unit> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val path = "users/$userId/children/$childId"
         return try {
             val uid = requireUserId(userId)
@@ -249,7 +271,7 @@ class FamilyRepository(
             }
             if (sanitized.isEmpty()) return Result.success(Unit)
             sanitized["updatedAt"] = FieldValue.serverTimestamp()
-            db.collection("users").document(uid)
+            firestore.collection("users").document(uid)
                 .collection("children").document(childId)
                 .update(sanitized)
                 .await()
@@ -269,11 +291,12 @@ class FamilyRepository(
         blockedAttemptsToday: Long,
         batteryPercent: Long
     ): Result<Unit> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val path = "users/$userId/children/$childId"
         return try {
             val uid = requireUserId(userId)
             require(childId.isNotBlank()) { "Child ID must not be blank" }
-            db.collection("users").document(uid)
+            firestore.collection("users").document(uid)
                 .collection("children").document(childId)
                 .update(
                     mapOf(
@@ -294,11 +317,12 @@ class FamilyRepository(
     }
 
     override suspend fun deleteChild(userId: String, childId: String): Result<Unit> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val path = "users/$userId/children/$childId"
         return try {
             val uid = requireUserId(userId)
             require(childId.isNotBlank()) { "Child ID must not be blank" }
-            db.collection("users").document(uid)
+            firestore.collection("users").document(uid)
                 .collection("children").document(childId)
                 .delete()
                 .await()
@@ -311,23 +335,26 @@ class FamilyRepository(
         }
     }
 
-    override fun observeAlerts(userId: String): Flow<List<SafetyAlert>> = flow {
-        val uid = requireUserId(userId)
-        val path = "users/$uid/alerts"
-        emitAll(
-            db.collection("users").document(uid).collection("alerts")
-                .snapshots()
-                .map { snapshot ->
-                    snapshot.toObjects(
-                        SafetyAlert::class.java,
-                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
-                    ).sortedByDescending { it.createdAt ?: Timestamp(0, 0) }
-                }
-                .catch { error ->
-                    handleFlowError(error, OperationType.LIST, path, uid)
-                    throw error
-                }
-        )
+    override fun observeAlerts(userId: String): Flow<List<SafetyAlert>> {
+        val firestore = db ?: return flowOf(emptyList())
+        return flow {
+            val uid = requireUserId(userId)
+            val path = "users/$uid/alerts"
+            emitAll(
+                firestore.collection("users").document(uid).collection("alerts")
+                    .snapshots()
+                    .map { snapshot ->
+                        snapshot.toObjects(
+                            SafetyAlert::class.java,
+                            DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                        ).sortedByDescending { it.createdAt ?: Timestamp(0, 0) }
+                    }
+                    .catch { error ->
+                        handleFlowError(error, OperationType.LIST, path, uid)
+                        throw error
+                    }
+            )
+        }
     }
 
     override suspend fun createAlert(
@@ -340,11 +367,12 @@ class FamilyRepository(
         redactedSnippet: String,
         confidence: Double
     ): Result<String> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         var docPath = "users/$userId/alerts"
         return try {
             val uid = requireUserId(userId)
             require(childId.isNotBlank()) { "Child ID is required for alerts" }
-            val docRef = db.collection("users").document(uid).collection("alerts").document()
+            val docRef = firestore.collection("users").document(uid).collection("alerts").document()
             docPath = docRef.path
             val payload = mapOf(
                 "userId" to uid,
@@ -374,11 +402,12 @@ class FamilyRepository(
         alertId: String,
         acknowledged: Boolean
     ): Result<Unit> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val path = "users/$userId/alerts/$alertId"
         return try {
             val uid = requireUserId(userId)
             require(alertId.isNotBlank()) { "Alert ID must not be blank" }
-            db.collection("users").document(uid)
+            firestore.collection("users").document(uid)
                 .collection("alerts").document(alertId)
                 .update(
                     mapOf(
@@ -400,14 +429,15 @@ class FamilyRepository(
         userId: String,
         alertIds: List<String>
     ): Result<Unit> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val path = "users/$userId/alerts"
         return try {
             val uid = requireUserId(userId)
             val validIds = alertIds.filter { it.isNotBlank() }.distinct()
             if (validIds.isEmpty()) return Result.success(Unit)
-            val alertsCol = db.collection("users").document(uid).collection("alerts")
+            val alertsCol = firestore.collection("users").document(uid).collection("alerts")
             validIds.chunked(400).forEach { chunk ->
-                val batch = db.batch()
+                val batch = firestore.batch()
                 chunk.forEach { id ->
                     batch.update(
                         alertsCol.document(id),
@@ -429,11 +459,12 @@ class FamilyRepository(
     }
 
     override suspend fun deleteAlert(userId: String, alertId: String): Result<Unit> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val path = "users/$userId/alerts/$alertId"
         return try {
             val uid = requireUserId(userId)
             require(alertId.isNotBlank()) { "Alert ID must not be blank" }
-            db.collection("users").document(uid)
+            firestore.collection("users").document(uid)
                 .collection("alerts").document(alertId)
                 .delete()
                 .await()
@@ -447,14 +478,15 @@ class FamilyRepository(
     }
 
     override suspend fun deleteAlerts(userId: String, alertIds: List<String>): Result<Int> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val path = "users/$userId/alerts"
         return try {
             val uid = requireUserId(userId)
             val validIds = alertIds.filter { it.isNotBlank() }.distinct()
             if (validIds.isEmpty()) return Result.success(0)
-            val alertsCol = db.collection("users").document(uid).collection("alerts")
+            val alertsCol = firestore.collection("users").document(uid).collection("alerts")
             validIds.chunked(400).forEach { chunk ->
-                val batch = db.batch()
+                val batch = firestore.batch()
                 chunk.forEach { id ->
                     batch.delete(alertsCol.document(id))
                 }
@@ -469,23 +501,26 @@ class FamilyRepository(
         }
     }
 
-    override fun observeDailySummaries(userId: String): Flow<List<DailySummary>> = flow {
-        val uid = requireUserId(userId)
-        val path = "users/$uid/dailySummaries"
-        emitAll(
-            db.collection("users").document(uid).collection("dailySummaries")
-                .snapshots()
-                .map { snapshot ->
-                    snapshot.toObjects(
-                        DailySummary::class.java,
-                        DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
-                    ).sortedByDescending { it.dateKey }
-                }
-                .catch { error ->
-                    handleFlowError(error, OperationType.LIST, path, uid)
-                    throw error
-                }
-        )
+    override fun observeDailySummaries(userId: String): Flow<List<DailySummary>> {
+        val firestore = db ?: return flowOf(emptyList())
+        return flow {
+            val uid = requireUserId(userId)
+            val path = "users/$uid/dailySummaries"
+            emitAll(
+                firestore.collection("users").document(uid).collection("dailySummaries")
+                    .snapshots()
+                    .map { snapshot ->
+                        snapshot.toObjects(
+                            DailySummary::class.java,
+                            DocumentSnapshot.ServerTimestampBehavior.ESTIMATE
+                        ).sortedByDescending { it.dateKey }
+                    }
+                    .catch { error ->
+                        handleFlowError(error, OperationType.LIST, path, uid)
+                        throw error
+                    }
+            )
+        }
     }
 
     override suspend fun upsertDailySummary(
@@ -498,6 +533,7 @@ class FamilyRepository(
         anomalyNote: String,
         topApps: List<String>
     ): Result<Unit> {
+        val firestore = db ?: return Result.failure(firestoreDisabledError())
         val summaryId = "${childId}_${dateKey}".replace(Regex("[^a-zA-Z0-9_\\-]"), "_").take(128)
         val path = "users/$userId/dailySummaries/$summaryId"
         return try {
@@ -507,7 +543,7 @@ class FamilyRepository(
             } else {
                 SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
             }
-            val docRef = db.collection("users").document(uid)
+            val docRef = firestore.collection("users").document(uid)
                 .collection("dailySummaries").document(summaryId)
             val existing = docRef.get().await()
             val cleanApps = topApps.take(10).map { it.take(120) }
@@ -559,7 +595,7 @@ class FamilyRepository(
             .firstOrNull()
         if (firestoreError == null && error is CancellationException) throw error
         val exceptionToLog = firestoreError ?: (error as? Exception)
-        if (exceptionToLog != null && auth.currentUser?.uid == uid) {
+        if (exceptionToLog != null && currentAuth()?.currentUser?.uid == uid) {
             handleFirestoreError(exceptionToLog, opType, path)
         }
     }
