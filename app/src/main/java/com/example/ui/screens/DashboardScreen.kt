@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -88,6 +89,8 @@ import com.example.data.ChildProfile
 import com.example.data.DailySummary
 import com.example.data.SafetyAlert
 import com.example.data.UiState
+import com.example.engine.ChildChoresSnapshot
+import com.example.engine.DailyChoreItem
 import com.example.engine.FocusSessionState
 import com.example.engine.ProtectionReadinessEngine
 import com.example.engine.ProtectionSetupStepId
@@ -95,6 +98,7 @@ import com.example.service.DeviceHealthStatus
 import com.example.ui.components.ActiveFocusModeBanner
 import com.example.ui.components.AiCoachEntryCard
 import com.example.ui.components.BlockedWebsitesEntryCard
+import com.example.ui.components.DashboardChoresCard
 import com.example.ui.components.DashboardProtectionChecklistCard
 import com.example.ui.components.DashboardQuickActionBar
 import com.example.ui.components.WeeklySummaryCard
@@ -104,6 +108,9 @@ import com.example.ui.components.pressSpringScale
 import com.example.ui.components.shimmerPlaceholder
 import com.example.ui.theme.HeroEmeraldEnd
 import com.example.ui.theme.HeroEmeraldStart
+import com.example.engine.ChildRequestsSnapshot
+import com.example.engine.ParentRequestItem
+import com.example.ui.components.DashboardRequestsInboxCard
 import com.example.ui.theme.StatusDangerRed
 import com.example.ui.theme.StatusSafeGreen
 import com.example.ui.theme.StatusWarnAmber
@@ -123,6 +130,16 @@ fun DashboardScreen(
     aiCoachPrefs: AiCoachPreferences = AiCoachPreferences(),
     focusSession: FocusSessionState = FocusSessionState(),
     hasParentPin: Boolean = false,
+    choresSnapshot: ChildChoresSnapshot = ChildChoresSnapshot(childId = ""),
+    onAddChore: () -> Unit = {},
+    onApproveChore: (ChildProfile, DailyChoreItem) -> Unit = { _, _ -> },
+    onSendBackChore: (DailyChoreItem) -> Unit = {},
+    onDeleteChore: (DailyChoreItem) -> Unit = {},
+    requestsSnapshot: ChildRequestsSnapshot = ChildRequestsSnapshot(childId = ""),
+    onApproveRequest: (ChildProfile, ParentRequestItem) -> Unit = { _, _ -> },
+    onDenyRequest: (ParentRequestItem) -> Unit = {},
+    onDismissRequest: (ParentRequestItem) -> Unit = {},
+    onClearResolvedRequests: (ChildProfile) -> Unit = {},
     onToggleWeeklyPush: (Boolean) -> Unit,
     onSendWeeklyPushNow: () -> Unit,
     onSelectChild: (String) -> Unit,
@@ -245,6 +262,7 @@ fun DashboardScreen(
                                 color = pillBg,
                                 border = if (isSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                                 modifier = Modifier
+                                    .heightIn(min = 48.dp)
                                     .clip(RoundedCornerShape(50))
                                     .pressSpringScale(pressedScale = 0.94f)
                                     .clickable { onSelectChild(child.id) }
@@ -348,6 +366,30 @@ fun DashboardScreen(
                         onTogglePause = { onTogglePause(activeChild) },
                         onToggleVpn = onToggleVpnRequest,
                         onGrantBonusTime = { onGrantBonusTime(activeChild) }
+                    )
+                }
+
+                // Parent Requests Inbox (extra time & site unblock requests from Child Guard Mode)
+                if (requestsSnapshot.items.isNotEmpty()) {
+                    item(key = "parent_requests_inbox", contentType = "requests_inbox") {
+                        DashboardRequestsInboxCard(
+                            snapshot = requestsSnapshot,
+                            onApproveRequest = { req -> onApproveRequest(activeChild, req) },
+                            onDenyRequest = onDenyRequest,
+                            onDismissRequest = onDismissRequest,
+                            onClearResolved = { onClearResolvedRequests(activeChild) }
+                        )
+                    }
+                }
+
+                // Daily Chores & Bonus Screen Time Rewards Card
+                item(key = "daily_chores_card", contentType = "chores_card") {
+                    DashboardChoresCard(
+                        snapshot = choresSnapshot,
+                        onAddChore = onAddChore,
+                        onApproveChore = { chore -> onApproveChore(activeChild, chore) },
+                        onSendBackChore = onSendBackChore,
+                        onDeleteChore = onDeleteChore
                     )
                 }
 
@@ -594,15 +636,21 @@ fun DashboardScreen(
                                     text = stringResource(R.string.recent_signals_title),
                                     style = MaterialTheme.typography.titleMedium
                                 )
-                                Text(
-                                    text = stringResource(R.string.view_all),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.primary,
+                                Box(
                                     modifier = Modifier
+                                        .heightIn(min = 48.dp)
                                         .clip(RoundedCornerShape(8.dp))
                                         .clickable { onNavigateToAlerts() }
-                                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                                )
+                                        .padding(horizontal = 8.dp)
+                                        .testTag("dashboard_view_all_alerts"),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.view_all),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
                             }
 
                             if (childAlerts.isEmpty()) {

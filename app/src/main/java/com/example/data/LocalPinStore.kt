@@ -11,9 +11,13 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.example.analytics.AppUsageCategory
 import com.example.engine.CategoryLimitRule
 import com.example.engine.CategoryTimeLimitEngine
+import com.example.engine.DailyChoresEngine
+import com.example.engine.DailyChoresStore
 import com.example.engine.DailySchedulePlan
 import com.example.engine.FocusScheduleEngine
 import com.example.engine.FocusSessionState
+import com.example.engine.ParentRequestEngine
+import com.example.engine.ParentRequestStore
 import com.example.engine.UpstreamDnsProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -37,11 +41,13 @@ data class LocalFilterSnapshot(
     val categoryLimitRules: Map<AppUsageCategory, CategoryLimitRule> = CategoryTimeLimitEngine.defaultRuleMap(),
     val focusSession: FocusSessionState = FocusSessionState(),
     val dailySchedulePlan: DailySchedulePlan = DailySchedulePlan(),
-    val lastAutoAppliedScheduleKey: String = "",
+    val dailyChoresStore: DailyChoresStore = DailyChoresStore(),
+    val parentRequestsStore: ParentRequestStore = ParentRequestStore(),
     val activeChildId: String = "",
     val activeChildName: String = "Child",
     val weeklySummaryNotifyEnabled: Boolean = true,
-    val lastWeeklySummaryWeekKey: String = ""
+    val lastWeeklySummaryWeekKey: String = "",
+    val lastAutoAppliedScheduleKey: String = ""
 )
 
 class LocalPinStore(private val context: Context) {
@@ -59,11 +65,13 @@ class LocalPinStore(private val context: Context) {
     private val categoryLimitsKey = stringPreferencesKey("category_hard_limits_v1")
     private val focusSessionKey = stringPreferencesKey("focus_session_v1")
     private val dailyScheduleKey = stringPreferencesKey("daily_schedule_plan_v1")
-    private val lastAutoAppliedScheduleKey = stringPreferencesKey("daily_schedule_last_applied_v1")
+    private val dailyChoresKey = stringPreferencesKey("daily_chores_v1")
+    private val parentRequestsKey = stringPreferencesKey("parent_requests_v1")
     private val activeChildIdKey = stringPreferencesKey("active_child_id")
     private val activeChildNameKey = stringPreferencesKey("active_child_name")
     private val weeklySummaryNotifyEnabledKey = booleanPreferencesKey("weekly_summary_notify_enabled")
     private val weeklySummaryLastSentWeekKey = stringPreferencesKey("weekly_summary_last_sent_week")
+    private val lastAutoAppliedScheduleKey = stringPreferencesKey("last_auto_applied_schedule_key")
     private val localPrivateModeKey = booleanPreferencesKey("local_private_mode_enabled")
     private val onboardingCompletedKey = booleanPreferencesKey("onboarding_completed_v1")
 
@@ -105,11 +113,13 @@ class LocalPinStore(private val context: Context) {
             categoryLimitRules = CategoryTimeLimitEngine.decodeRules(prefs[categoryLimitsKey]),
             focusSession = FocusScheduleEngine.decodeFocusSession(prefs[focusSessionKey]),
             dailySchedulePlan = FocusScheduleEngine.decodeDailySchedule(prefs[dailyScheduleKey]),
-            lastAutoAppliedScheduleKey = prefs[lastAutoAppliedScheduleKey] ?: "",
+            dailyChoresStore = DailyChoresEngine.decodeStore(prefs[dailyChoresKey]),
+            parentRequestsStore = ParentRequestEngine.decodeStore(prefs[parentRequestsKey]),
             activeChildId = prefs[activeChildIdKey] ?: "",
             activeChildName = prefs[activeChildNameKey] ?: "Child",
             weeklySummaryNotifyEnabled = prefs[weeklySummaryNotifyEnabledKey] ?: true,
-            lastWeeklySummaryWeekKey = prefs[weeklySummaryLastSentWeekKey] ?: ""
+            lastWeeklySummaryWeekKey = prefs[weeklySummaryLastSentWeekKey] ?: "",
+            lastAutoAppliedScheduleKey = prefs[lastAutoAppliedScheduleKey] ?: ""
         )
     }
 
@@ -169,10 +179,15 @@ class LocalPinStore(private val context: Context) {
         }
     }
 
-    suspend fun recordAutoAppliedScheduleKey(key: String) {
-        if (key.isBlank()) return
+    suspend fun saveDailyChoresStore(store: DailyChoresStore) {
         context.safeNestDataStore.edit { prefs ->
-            prefs[lastAutoAppliedScheduleKey] = key
+            prefs[dailyChoresKey] = DailyChoresEngine.encodeStore(store)
+        }
+    }
+
+    suspend fun saveParentRequestsStore(store: ParentRequestStore) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[parentRequestsKey] = ParentRequestEngine.encodeStore(store)
         }
     }
 
@@ -186,6 +201,13 @@ class LocalPinStore(private val context: Context) {
         if (isoWeekKey.isBlank()) return
         context.safeNestDataStore.edit { prefs ->
             prefs[weeklySummaryLastSentWeekKey] = isoWeekKey
+        }
+    }
+
+    suspend fun recordAutoAppliedScheduleKey(key: String) {
+        if (key.isBlank()) return
+        context.safeNestDataStore.edit { prefs ->
+            prefs[lastAutoAppliedScheduleKey] = key
         }
     }
 
@@ -229,10 +251,12 @@ class LocalPinStore(private val context: Context) {
             prefs.remove(categoryLimitsKey)
             prefs.remove(focusSessionKey)
             prefs.remove(dailyScheduleKey)
-            prefs.remove(lastAutoAppliedScheduleKey)
+            prefs.remove(dailyChoresKey)
+            prefs.remove(parentRequestsKey)
             prefs.remove(activeChildIdKey)
             prefs.remove(activeChildNameKey)
             prefs.remove(weeklySummaryLastSentWeekKey)
+            prefs.remove(lastAutoAppliedScheduleKey)
             prefs[localPrivateModeKey] = false
         }
     }

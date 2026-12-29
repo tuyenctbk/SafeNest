@@ -126,6 +126,7 @@ import com.example.service.SafeNestDnsVpnService
 import com.example.service.WeeklySummaryNotifier
 import com.example.ui.SafeNestViewModel
 import com.example.ui.components.AddChildDialog
+import com.example.ui.components.AddChoreDialog
 import com.example.ui.components.ChildGuardModeScreen
 import com.example.ui.components.EditChildProfileDialog
 import com.example.ui.components.EngagementPromptHost
@@ -389,6 +390,8 @@ private fun SafeNestMainShell(
     val aiKeyTestResult by viewModel.aiKeyTestResult.collectAsStateWithLifecycle()
     val focusSessionState by viewModel.focusSessionState.collectAsStateWithLifecycle()
     val dailySchedulePlan by viewModel.dailySchedulePlan.collectAsStateWithLifecycle()
+    val activeChildChores by viewModel.activeChildChores.collectAsStateWithLifecycle()
+    val activeChildRequests by viewModel.activeChildRequests.collectAsStateWithLifecycle()
 
     var currentTab by rememberSaveable { mutableStateOf(SafeNestTab.HOME) }
     var secondaryScreen by rememberSaveable { mutableStateOf(SecondaryScreen.NONE) }
@@ -410,6 +413,7 @@ private fun SafeNestMainShell(
         }
     }
     var showAddChildDialog by remember { mutableStateOf(false) }
+    var showAddChoreDialog by remember { mutableStateOf(false) }
     var editingChild by remember { mutableStateOf<ChildProfile?>(null) }
     var showFocusModeSheet by remember { mutableStateOf(false) }
     var pendingDisclosure by remember { mutableStateOf<DisclosureType?>(null) }
@@ -455,8 +459,8 @@ private fun SafeNestMainShell(
     }
 
     // Keep live modal context synced so delayed auto-prompts never fire or count impressions behind another dialog
-    LaunchedEffect(showAddChildDialog, editingChild, showFocusModeSheet, pendingDisclosure, pinModalMode, showOnboardingReplay) {
-        val hasOpenModal = showAddChildDialog || editingChild != null || showFocusModeSheet || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
+    LaunchedEffect(showAddChildDialog, showAddChoreDialog, editingChild, showFocusModeSheet, pendingDisclosure, pinModalMode, showOnboardingReplay) {
+        val hasOpenModal = showAddChildDialog || showAddChoreDialog || editingChild != null || showFocusModeSheet || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
         viewModel.updateUiPromptContext(
             hasOpenModal = hasOpenModal,
             isOnBlockingFlow = pinModalMode != null || pendingDisclosure != null || showOnboardingReplay
@@ -466,7 +470,7 @@ private fun SafeNestMainShell(
     // Evaluate optional app update only after each session has settled (never at cold start)
     LaunchedEffect(currentUserId, sessionVersion) {
         delay(16_000L)
-        val hasOpenModal = showAddChildDialog || editingChild != null || showFocusModeSheet || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
+        val hasOpenModal = showAddChildDialog || showAddChoreDialog || editingChild != null || showFocusModeSheet || pendingDisclosure != null || pinModalMode != null || showOnboardingReplay
         viewModel.onSessionSettled(hasOpenModal = hasOpenModal)
     }
 
@@ -536,6 +540,15 @@ private fun SafeNestMainShell(
         ChildGuardModeScreen(
             activeChild = activeChild,
             vpnRunning = vpnState.running,
+            choresSnapshot = activeChildChores,
+            onMarkChoreDone = viewModel::requestChoreApproval,
+            requestsSnapshot = activeChildRequests,
+            onSubmitExtraTimeRequest = { minutes, note ->
+                viewModel.submitExtraTimeRequest(activeChild, minutes, note)
+            },
+            onSubmitSiteUnblockRequest = { domain, note ->
+                viewModel.submitSiteUnblockRequest(activeChild, domain, note)
+            },
             onRequestParentUnlock = {
                 pinErrorText = null
                 pinModalMode = PinModalMode.UNLOCK_PARENT_MODE
@@ -800,6 +813,16 @@ private fun SafeNestMainShell(
                                         aiCoachPrefs = aiCoachPrefs,
                                         focusSession = focusSessionState,
                                         hasParentPin = hasParentPin,
+                                        choresSnapshot = activeChildChores,
+                                        onAddChore = { showAddChoreDialog = true },
+                                        onApproveChore = viewModel::approveDailyChore,
+                                        onSendBackChore = viewModel::sendChoreBack,
+                                        onDeleteChore = viewModel::deleteDailyChore,
+                                        requestsSnapshot = activeChildRequests,
+                                        onApproveRequest = viewModel::approveParentRequest,
+                                        onDenyRequest = viewModel::denyParentRequest,
+                                        onDismissRequest = viewModel::dismissParentRequest,
+                                        onClearResolvedRequests = viewModel::clearResolvedRequests,
                                         onToggleWeeklyPush = viewModel::setWeeklySummaryNotifyEnabled,
                                         onSendWeeklyPushNow = triggerWeeklySummaryPush,
                                         onSelectChild = viewModel::selectChild,
@@ -1015,6 +1038,22 @@ private fun SafeNestMainShell(
         )
     }
 
+    // Add Daily Chore Modal (Positive Rewards & Bonus Screen Time)
+    if (showAddChoreDialog && activeChild != null) {
+        AddChoreDialog(
+            onDismiss = { showAddChoreDialog = false },
+            onSave = { title, rewardMinutes, iconKey ->
+                viewModel.addDailyChore(
+                    child = activeChild,
+                    title = title,
+                    rewardMinutes = rewardMinutes,
+                    iconKey = iconKey
+                )
+                showAddChoreDialog = false
+            }
+        )
+    }
+
     // Timed Focus & Homework Mode Modal Bottom Sheet
     if (showFocusModeSheet) {
         FocusModeBottomSheet(
@@ -1154,6 +1193,7 @@ private fun SafeNestMainShell(
     val canDisplayEngagementPrompt = !isChildMode &&
         !showOnboardingReplay &&
         !showAddChildDialog &&
+        !showAddChoreDialog &&
         editingChild == null &&
         !showFocusModeSheet &&
         pendingDisclosure == null &&

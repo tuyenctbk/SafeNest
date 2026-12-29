@@ -53,6 +53,11 @@ import com.example.engine.CategoryEnforcementSnapshot
 import com.example.engine.CategoryLimitPreset
 import com.example.engine.CategoryLimitRule
 import com.example.engine.CategoryTimeLimitEngine
+import com.example.engine.ChildChoresSnapshot
+import com.example.engine.ChoreIconKey
+import com.example.engine.DailyChoreItem
+import com.example.engine.DailyChoresEngine
+import com.example.engine.DailyChoresStore
 import com.example.engine.DailySchedulePlan
 import com.example.engine.DayScheduleKind
 import com.example.engine.DnsEvaluation
@@ -63,6 +68,12 @@ import com.example.engine.FocusSessionState
 import com.example.engine.HabitAnomalyReport
 import com.example.engine.InMemoryDomainBlocklist
 import com.example.engine.LocalDnsFilterEngine
+import com.example.engine.ChildRequestsSnapshot
+import com.example.engine.ParentRequestEngine
+import com.example.engine.ParentRequestItem
+import com.example.engine.ParentRequestStore
+import com.example.engine.ParentRequestType
+import com.example.engine.RequestSubmitResult
 import com.example.engine.AndroidAiCoachLocalizer
 import com.example.engine.OnDeviceSafetyEngine
 import com.example.engine.ParentAiCoachEngine
@@ -79,13 +90,11 @@ import com.example.service.WeeklySummaryNotifier
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -229,8 +238,56 @@ class SafeNestViewModel(
                 initialValue = DailySchedulePlan()
             )
 
+    val dailyChoresStore: StateFlow<DailyChoresStore> =
+        localPinStore.filterSnapshotFlow
+            .map { snapshot -> snapshot.dailyChoresStore }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = DailyChoresStore()
+            )
+
     private val _selectedChildId = MutableStateFlow<String?>(null)
     val selectedChildId: StateFlow<String?> = _selectedChildId.asStateFlow()
+
+    val activeChildChores: StateFlow<ChildChoresSnapshot> =
+        combine(childrenState, selectedChildId, dailyChoresStore) { childrenUi, selectedId, store ->
+            val children = (childrenUi as? UiState.Success)?.data.orEmpty()
+            val activeChild = children.firstOrNull { it.id == selectedId } ?: children.firstOrNull()
+            if (activeChild == null) {
+                ChildChoresSnapshot(childId = "")
+            } else {
+                DailyChoresEngine.snapshotForChild(store = store, childId = activeChild.id)
+            }
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+            initialValue = ChildChoresSnapshot(childId = "")
+        )
+
+    val parentRequestsStore: StateFlow<ParentRequestStore> =
+        localPinStore.filterSnapshotFlow
+            .map { snapshot -> snapshot.parentRequestsStore }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+                initialValue = ParentRequestStore()
+            )
+
+    val activeChildRequests: StateFlow<ChildRequestsSnapshot> =
+        combine(childrenState, selectedChildId, parentRequestsStore) { childrenUi, selectedId, store ->
+            val children = (childrenUi as? UiState.Success)?.data.orEmpty()
+            val activeChild = children.firstOrNull { it.id == selectedId } ?: children.firstOrNull()
+            if (activeChild == null) {
+                ChildRequestsSnapshot(childId = "")
+            } else {
+                ParentRequestEngine.snapshotForChild(store = store, childId = activeChild.id)
+            }
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+            initialValue = ChildRequestsSnapshot(childId = "")
+        )
 
     private val _deviceHealth = MutableStateFlow(deviceChecker.inspectHealth(vpnState.value.running))
     val deviceHealth: StateFlow<DeviceHealthStatus> = _deviceHealth.asStateFlow()
@@ -256,6 +313,7 @@ class SafeNestViewModel(
     private val _todayCategoryUsage = MutableStateFlow<DailyCategoryUsage?>(null)
     private val _alertedExceededCategories = mutableSetOf<AppUsageCategory>()
     private var _alertedDateKey: String = ""
+    private var _lastAttemptedAutoScheduleKey: String = ""
 
     val weeklySummaryReport: StateFlow<WeeklySummaryReport?> =
         combine(
@@ -415,49 +473,6 @@ class SafeNestViewModel(
             }
         }
         viewModelScope.launch {
-            focusSessionState.collectLatest { session ->
-                if (session.active) {
-                    val remaining = session.endsAtMs - System.currentTimeMillis()
-                    if (remaining > 0L) {
-                        delay(remaining)
-                    }
-                    SafeNestDnsVpnService.updateFocusModeEnforcement(active = false, patterns = emptySet())
-                    localPinStore.clearFocusSession()
-                }
-            }
-        }
-        viewModelScope.launch {
-            combine(localPinStore.filterSnapshotFlow, childrenState, selectedChildId) { snapshot, childrenUi, selId ->
-                Triple(snapshot, childrenUi, selId)
-            }.collect { (snapshot, childrenUi, selId) ->
-                if (!snapshot.dailySchedulePlan.enabled) return@collect
-                val children = (childrenUi as? UiState.Success)?.data.orEmpty()
-                val activeChild = children.firstOrNull { it.id == selId } ?: children.firstOrNull()
-                    ?: return@collect
-                val todayKey = "${currentTodayDateKey()}|${activeChild.id}"
-                if (snapshot.lastAutoAppliedScheduleKey != todayKey) {
-                    val resolution = FocusScheduleEngine.resolveTodaySchedule(
-                        plan = snapshot.dailySchedulePlan,
-                        currentLimitMin = activeChild.dailyLimitMin,
-                        currentBedtimeStart = activeChild.bedtimeStart,
-                        currentBedtimeEnd = activeChild.bedtimeEnd
-                    )
-                    localPinStore.recordAutoAppliedScheduleKey(todayKey)
-                    if (!resolution.isAppliedToChild) {
-                        repository.updateChildRules(
-                            currentUserId,
-                            activeChild.id,
-                            mapOf(
-                                "dailyLimitMin" to resolution.targetLimitMin.toLong(),
-                                "bedtimeStart" to resolution.targetBedtimeStart,
-                                "bedtimeEnd" to resolution.targetBedtimeEnd
-                            )
-                        )
-                    }
-                }
-            }
-        }
-        viewModelScope.launch {
             categoryEnforcementState.collect { snapshot ->
                 SafeNestDnsVpnService.updateCategoryLimitEnforcement(
                     exceededCategories = snapshot.exceededCategories,
@@ -481,6 +496,37 @@ class SafeNestViewModel(
                         }
                         localPinStore.syncLocalRulesFromChild(active)
                         SafeNestDnsVpnService.updateInMemoryBlocklist(active.customBlockedDomains.toSet())
+                        val scheduleKey = "${active.id}_${currentTodayDateKey()}"
+                        val snapshot = localPinStore.getFilterSnapshot()
+                        if (snapshot.dailySchedulePlan.enabled &&
+                            snapshot.lastAutoAppliedScheduleKey != scheduleKey &&
+                            _lastAttemptedAutoScheduleKey != scheduleKey
+                        ) {
+                            _lastAttemptedAutoScheduleKey = scheduleKey
+                            val resolution = FocusScheduleEngine.resolveTodaySchedule(
+                                plan = snapshot.dailySchedulePlan,
+                                currentLimitMin = active.dailyLimitMin,
+                                currentBedtimeStart = active.bedtimeStart,
+                                currentBedtimeEnd = active.bedtimeEnd
+                            )
+                            if (resolution.isAppliedToChild) {
+                                localPinStore.recordAutoAppliedScheduleKey(scheduleKey)
+                            } else {
+                                repository.updateChildRules(
+                                    currentUserId,
+                                    active.id,
+                                    mapOf(
+                                        "dailyLimitMin" to resolution.targetLimitMin.toLong(),
+                                        "bedtimeStart" to resolution.targetBedtimeStart,
+                                        "bedtimeEnd" to resolution.targetBedtimeEnd
+                                    )
+                                ).onSuccess {
+                                    localPinStore.recordAutoAppliedScheduleKey(scheduleKey)
+                                }.onFailure {
+                                    _lastAttemptedAutoScheduleKey = ""
+                                }
+                            }
+                        }
                     } else {
                         _selectedChildId.value = null
                     }
@@ -980,6 +1026,10 @@ class SafeNestViewModel(
             repository.deleteChild(currentUserId, child.id)
                 .onSuccess {
                     _aiWeeklyBrief.value = null
+                    val cleanedStore = DailyChoresEngine.removeChildData(dailyChoresStore.value, child.id)
+                    localPinStore.saveDailyChoresStore(cleanedStore)
+                    val cleanedRequests = ParentRequestEngine.removeChildData(parentRequestsStore.value, child.id)
+                    localPinStore.saveParentRequestsStore(cleanedRequests)
                     val remaining = (childrenState.value as? UiState.Success)?.data.orEmpty()
                         .filterNot { it.id == child.id }
                     if (remaining.isEmpty()) {
@@ -1090,6 +1140,233 @@ class SafeNestViewModel(
         }
     }
 
+    fun addDailyChore(
+        child: ChildProfile,
+        title: String,
+        rewardMinutes: Int,
+        iconKey: ChoreIconKey
+    ) {
+        val updated = DailyChoresEngine.addChore(
+            store = dailyChoresStore.value,
+            childId = child.id,
+            rawTitle = title,
+            rewardMinutes = rewardMinutes,
+            iconKey = iconKey
+        )
+        if (updated == dailyChoresStore.value) return
+        val savedItem = updated.items.lastOrNull() ?: return
+        viewModelScope.launch {
+            localPinStore.saveDailyChoresStore(updated)
+            _bannerMessage.value = appContext.getString(
+                R.string.banner_chore_added,
+                savedItem.title,
+                savedItem.rewardMinutes,
+                child.name
+            )
+        }
+    }
+
+    fun requestChoreApproval(chore: DailyChoreItem) {
+        val updated = DailyChoresEngine.requestApproval(
+            store = dailyChoresStore.value,
+            choreId = chore.id
+        )
+        viewModelScope.launch {
+            localPinStore.saveDailyChoresStore(updated)
+            _bannerMessage.value = appContext.getString(R.string.banner_chore_requested, chore.title)
+        }
+    }
+
+    fun sendChoreBack(chore: DailyChoreItem) {
+        val updated = DailyChoresEngine.sendBack(
+            store = dailyChoresStore.value,
+            choreId = chore.id
+        )
+        viewModelScope.launch {
+            localPinStore.saveDailyChoresStore(updated)
+            _bannerMessage.value = appContext.getString(R.string.banner_chore_sent_back, chore.title)
+        }
+    }
+
+    fun approveDailyChore(child: ChildProfile, chore: DailyChoreItem) {
+        if (chore.childId != child.id) return
+        val result = DailyChoresEngine.approveChore(
+            store = dailyChoresStore.value,
+            choreId = chore.id
+        )
+        if (result.grantedMinutes <= 0) return
+        val nextLimit = (child.dailyLimitMin + result.grantedMinutes).coerceIn(15L, 720L)
+        viewModelScope.launch {
+            repository.updateChildRules(
+                currentUserId,
+                child.id,
+                mapOf("dailyLimitMin" to nextLimit)
+            ).onSuccess {
+                localPinStore.saveDailyChoresStore(result.store)
+                _bannerMessage.value = appContext.getString(
+                    R.string.banner_chore_approved,
+                    chore.title,
+                    result.grantedMinutes,
+                    child.name
+                )
+            }.onFailure {
+                _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_rule_update_failed)
+            }
+        }
+    }
+
+    fun deleteDailyChore(chore: DailyChoreItem) {
+        val updated = DailyChoresEngine.deleteChore(
+            store = dailyChoresStore.value,
+            choreId = chore.id
+        )
+        viewModelScope.launch {
+            localPinStore.saveDailyChoresStore(updated)
+            _bannerMessage.value = appContext.getString(R.string.banner_chore_deleted, chore.title)
+        }
+    }
+
+    fun submitExtraTimeRequest(child: ChildProfile?, minutes: Int, note: String) {
+        if (child == null) return
+        when (
+            val result = ParentRequestEngine.submitExtraTimeRequest(
+                store = parentRequestsStore.value,
+                childId = child.id,
+                minutes = minutes,
+                rawNote = note
+            )
+        ) {
+            is RequestSubmitResult.Success -> {
+                viewModelScope.launch {
+                    localPinStore.saveParentRequestsStore(result.store)
+                    _bannerMessage.value = appContext.getString(
+                        R.string.banner_req_time_sent,
+                        result.item.minutesRequested
+                    )
+                }
+            }
+            RequestSubmitResult.PendingLimitReached -> {
+                _bannerMessage.value = appContext.getString(R.string.banner_req_limit)
+            }
+            else -> Unit
+        }
+    }
+
+    fun submitSiteUnblockRequest(child: ChildProfile?, domain: String, note: String) {
+        if (child == null) return
+        when (
+            val result = ParentRequestEngine.submitSiteUnblockRequest(
+                store = parentRequestsStore.value,
+                childId = child.id,
+                rawDomain = domain,
+                rawNote = note
+            )
+        ) {
+            is RequestSubmitResult.Success -> {
+                viewModelScope.launch {
+                    localPinStore.saveParentRequestsStore(result.store)
+                    _bannerMessage.value = appContext.getString(
+                        R.string.banner_req_site_sent,
+                        result.item.domain
+                    )
+                }
+            }
+            RequestSubmitResult.InvalidDomain -> {
+                _bannerMessage.value = appContext.getString(R.string.requests_domain_error)
+            }
+            RequestSubmitResult.DuplicatePending -> {
+                val cleaned = ParentRequestEngine.normalizeRequestedDomain(domain) ?: domain
+                _bannerMessage.value = appContext.getString(R.string.banner_req_duplicate, cleaned)
+            }
+            RequestSubmitResult.PendingLimitReached -> {
+                _bannerMessage.value = appContext.getString(R.string.banner_req_limit)
+            }
+            RequestSubmitResult.InvalidChild -> Unit
+        }
+    }
+
+    fun approveParentRequest(child: ChildProfile, request: ParentRequestItem) {
+        if (request.childId != child.id) return
+        val result = ParentRequestEngine.approveRequest(
+            store = parentRequestsStore.value,
+            requestId = request.id
+        )
+        val approved = result.resolvedItem ?: return
+        viewModelScope.launch {
+            when (approved.type) {
+                ParentRequestType.EXTRA_TIME -> {
+                    val nextLimit = (child.dailyLimitMin + result.grantedMinutes).coerceIn(15L, 720L)
+                    repository.updateChildRules(
+                        currentUserId,
+                        child.id,
+                        mapOf("dailyLimitMin" to nextLimit)
+                    ).onSuccess {
+                        localPinStore.saveParentRequestsStore(result.store)
+                        _bannerMessage.value = appContext.getString(
+                            R.string.banner_req_time_approved,
+                            result.grantedMinutes,
+                            child.name
+                        )
+                    }.onFailure {
+                        _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_rule_update_failed)
+                    }
+                }
+                ParentRequestType.SITE_UNBLOCK -> {
+                    val domain = result.allowedDomain
+                    if (domain.isBlank()) return@launch
+                    val currentAllowlist = allowedDomains.value.toSet()
+                    if (!currentAllowlist.contains(domain) &&
+                        currentAllowlist.size >= UpstreamDnsProvider.MAX_ALLOWLIST_ENTRIES
+                    ) {
+                        _bannerMessage.value = appContext.getString(R.string.banner_allowlist_limit_reached)
+                        return@launch
+                    }
+                    val updatedAllowlist = currentAllowlist + domain
+                    SafeNestDnsVpnService.updateAllowlist(updatedAllowlist)
+                    localPinStore.saveAllowedDomains(updatedAllowlist)
+                    localPinStore.saveParentRequestsStore(result.store)
+                    _bannerMessage.value = appContext.getString(
+                        R.string.banner_req_site_approved,
+                        domain,
+                        child.name
+                    )
+                }
+            }
+        }
+    }
+
+    fun denyParentRequest(request: ParentRequestItem) {
+        val result = ParentRequestEngine.denyRequest(
+            store = parentRequestsStore.value,
+            requestId = request.id
+        )
+        if (result.resolvedItem == null) return
+        viewModelScope.launch {
+            localPinStore.saveParentRequestsStore(result.store)
+            _bannerMessage.value = appContext.getString(R.string.banner_req_denied)
+        }
+    }
+
+    fun dismissParentRequest(request: ParentRequestItem) {
+        val updated = ParentRequestEngine.dismissRequest(
+            store = parentRequestsStore.value,
+            requestId = request.id
+        )
+        viewModelScope.launch {
+            localPinStore.saveParentRequestsStore(updated)
+        }
+    }
+
+    fun clearResolvedRequests(child: ChildProfile) {
+        val updated = ParentRequestEngine.clearResolvedForChild(
+            store = parentRequestsStore.value,
+            childId = child.id
+        )
+        viewModelScope.launch {
+            localPinStore.saveParentRequestsStore(updated)
+        }
+    }
+
     fun updateDailySchedulePlan(plan: DailySchedulePlan, showBanner: Boolean = false) {
         viewModelScope.launch {
             localPinStore.saveDailySchedulePlan(plan)
@@ -1107,8 +1384,6 @@ class SafeNestViewModel(
             currentBedtimeEnd = child.bedtimeEnd
         )
         viewModelScope.launch {
-            localPinStore.saveDailySchedulePlan(plan.copy(enabled = true))
-            localPinStore.recordAutoAppliedScheduleKey("${currentTodayDateKey()}|${child.id}")
             repository.updateChildRules(
                 currentUserId,
                 child.id,
@@ -1118,6 +1393,10 @@ class SafeNestViewModel(
                     "bedtimeEnd" to resolution.targetBedtimeEnd
                 )
             ).onSuccess {
+                val scheduleKey = "${child.id}_${currentTodayDateKey()}"
+                localPinStore.saveDailySchedulePlan(plan.copy(enabled = true))
+                localPinStore.recordAutoAppliedScheduleKey(scheduleKey)
+                _lastAttemptedAutoScheduleKey = scheduleKey
                 val dayLabel = appContext.getString(
                     if (resolution.dayKind == DayScheduleKind.WEEKEND) {
                         R.string.smart_schedule_today_weekend
@@ -1148,17 +1427,6 @@ class SafeNestViewModel(
         FocusPreset.FAMILY_TIME -> R.string.focus_preset_family_title
     }
 
-    private fun removeConflictingAllowlistEntries(blockedPatterns: Collection<String>) {
-        val blockedSet = blockedPatterns.toSet()
-        val conflicts = allowedDomains.value.filter { it in blockedSet }.toSet()
-        if (conflicts.isEmpty()) return
-        val remaining = allowedDomains.value.toSet() - conflicts
-        SafeNestDnsVpnService.updateAllowlist(remaining)
-        viewModelScope.launch {
-            localPinStore.saveAllowedDomains(remaining)
-        }
-    }
-
     fun addCustomBlockedDomain(child: ChildProfile, rawDomain: String): Boolean {
         val cleaned = normalizeDomainInput(rawDomain)
         if (cleaned == null) {
@@ -1174,7 +1442,6 @@ class SafeNestViewModel(
             return false
         }
         val updated = (child.customBlockedDomains + cleaned).distinct()
-        removeConflictingAllowlistEntries(listOf(cleaned))
         SafeNestDnsVpnService.updateInMemoryBlocklist(updated.toSet())
         viewModelScope.launch { localPinStore.saveCustomBlockedDomains(updated.toSet()) }
         updateRuleField(child, "customBlockedDomains", updated)
@@ -1216,7 +1483,6 @@ class SafeNestViewModel(
             return false
         }
         val updated = current + cleaned
-        removeConflictingAllowlistEntries(listOf(cleaned))
         SafeNestDnsVpnService.updateInMemoryBlocklist(updated)
         viewModelScope.launch {
             localPinStore.saveCustomBlockedDomains(updated)
@@ -1248,7 +1514,6 @@ class SafeNestViewModel(
         val accepted = toAdd.take(availableSlots)
         val updated = (current + accepted).distinct()
 
-        removeConflictingAllowlistEntries(accepted)
         SafeNestDnsVpnService.updateInMemoryBlocklist(updated.toSet())
         viewModelScope.launch {
             localPinStore.saveCustomBlockedDomains(updated.toSet())
@@ -1267,7 +1532,7 @@ class SafeNestViewModel(
         SafeNestDnsVpnService.testDomainAgainstInMemoryBlocklist(rawDomain)
 
     fun evaluateWebsiteWithLocalDns(rawDomain: String): DnsEvaluation {
-        return LocalDnsFilterEngine.evaluateDomain(
+        val result = LocalDnsFilterEngine.evaluateDomain(
             rawDomain = rawDomain,
             rules = localFilterSnapshot.value,
             customBlocklist = SafeNestDnsVpnService.getCustomBlocklist(),
@@ -1275,6 +1540,14 @@ class SafeNestViewModel(
             focusBlocklist = SafeNestDnsVpnService.getFocusBlocklist(),
             allowlist = SafeNestDnsVpnService.getAllowlist()
         )
+        if (rawDomain.trim().isNotEmpty()) {
+            eventTracker.trackEvent(
+                event = AppEventName.DNS_LAB_TEST_RUN,
+                detail = "blocked_sites",
+                contextFlags = currentPromptContextFlags()
+            )
+        }
+        return result
     }
 
     fun addAllowedDomain(rawDomain: String): Boolean {
@@ -1361,7 +1634,6 @@ class SafeNestViewModel(
         }
         val accepted = toAdd.take(availableSlots)
         val updated = (current + accepted).distinct()
-        removeConflictingAllowlistEntries(accepted)
         SafeNestDnsVpnService.updateInMemoryBlocklist(updated.toSet())
         viewModelScope.launch {
             localPinStore.saveCustomBlockedDomains(updated.toSet())
@@ -1616,7 +1888,6 @@ class SafeNestViewModel(
                         confidence = 0.88
                     )
                 }
-                _aiWeeklyBrief.value = null
                 _bannerMessage.value = appContext.getString(R.string.banner_usage_synced, snapshot.totalMinutes)
                 eventTracker.trackEvent(
                     event = AppEventName.USAGE_SYNC_COMPLETED,

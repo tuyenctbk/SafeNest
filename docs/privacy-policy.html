@@ -172,7 +172,7 @@
         <strong>Application Name:</strong> SafeNest<br />
         <strong>Android Package ID:</strong> <code>com.soloprono.safenest</code><br />
         <strong>Developer / Data Controller:</strong> SafeNest Developer (<a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>)<br />
-        <strong>Effective Date &amp; Last Updated:</strong> December 25, 2026
+        <strong>Effective Date &amp; Last Updated:</strong> December 29, 2026
       </p>
     </header>
 
@@ -286,6 +286,12 @@
           <strong>Personal BYOK Gemini API Key:</strong> Stored exclusively in local Jetpack DataStore (see <a href="#ai-features">Section 4</a>).
         </li>
         <li>
+          <strong>Daily Chores &amp; Habit Rewards:</strong> Chore definitions, completion statuses, streaks, and earned bonus minutes are stored strictly on-device in Jetpack DataStore. When a parent explicitly approves a completed chore, only the updated daily screen-time limit (<code>dailyLimitMin</code>) syncs to your authenticated Firestore child profile.
+        </li>
+        <li>
+          <strong>Child Extra-Time &amp; Site-Unblock Requests:</strong> Child-submitted requests (extra minutes or exact school website domains and optional short notes) are stored strictly on-device in Jetpack DataStore. Wildcard domains are rejected so requests remain narrow and specific. When a parent approves a request, only the updated <code>dailyLimitMin</code> syncs to Firestore or the approved domain is added to your local Always-Allow DNS list.
+        </li>
+        <li>
           <strong>Local Prompt &amp; Interaction Counters:</strong> Lightweight counters (session counts, dismissal timestamps) stored locally
           in Jetpack DataStore solely to respect cooldowns for optional update, feedback, or share prompts.
         </li>
@@ -302,7 +308,7 @@
       <h2>3. How We Use Data &amp; Legal Bases</h2>
       <p>We process information strictly for the following purposes:</p>
       <ul>
-        <li><strong>Providing Parental Control &amp; Core Safety Features:</strong> Authenticating the parent account, applying DNS filtering, Always-Allow exceptions, Focus &amp; Homework schedules, and category time limits, enabling one-tap alert triage (review, allow, or block domains), enforcing Parent PIN lockouts, and syncing family rules across parent sessions.</li>
+        <li><strong>Providing Parental Control &amp; Core Safety Features:</strong> Authenticating the parent account, applying DNS filtering, Always-Allow exceptions, Focus &amp; Homework schedules, and category time limits, enabling one-tap alert triage (review, allow, or block domains), managing Daily Chores &amp; Bonus Screen Time rewards and child Extra-Time/Site-Unblock requests, enforcing Parent PIN lockouts, and syncing family rules across parent sessions across 30 supported interface languages.</li>
         <li><strong>Generating Digital Wellbeing Insights &amp; Alerts:</strong> Calculating daily screen-time budgets, flagging late-night anomalies, delivering weekly coaching summaries, and surfacing privacy-redacted safety alerts.</li>
         <li><strong>Powering Optional AI Safety Coaching:</strong> Answering parent questions, evaluating suspicious apps/links/screenshots requested by the parent, and enforcing user-configured daily AI quota caps and automatic fallbacks.</li>
         <li><strong>Service Integrity &amp; Security:</strong> Enforcing per-user Firestore access rules and protecting against unauthorized account access or quota abuse.</li>

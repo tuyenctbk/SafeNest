@@ -239,9 +239,18 @@ fun AddChildDialog(
                                     ),
                                 contentAlignment = Alignment.Center
                             ) {
-                                if (selected) {
+                                val dotScale by animateFloatAsState(
+                                    targetValue = if (selected) 1f else 0f,
+                                    animationSpec = spring(
+                                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                                        stiffness = Spring.StiffnessMedium
+                                    ),
+                                    label = "avatarToneDotScale"
+                                )
+                                if (dotScale > 0.01f) {
                                     Box(
                                         modifier = Modifier
+                                            .scale(dotScale)
                                             .size(10.dp)
                                             .clip(CircleShape)
                                             .background(Color.White)
@@ -527,8 +536,14 @@ fun ParentPinDialog(
 fun ChildGuardModeScreen(
     activeChild: ChildProfile?,
     vpnRunning: Boolean,
+    choresSnapshot: com.example.engine.ChildChoresSnapshot? = null,
+    onMarkChoreDone: (com.example.engine.DailyChoreItem) -> Unit = {},
+    requestsSnapshot: com.example.engine.ChildRequestsSnapshot? = null,
+    onSubmitExtraTimeRequest: (minutes: Int, note: String) -> Unit = { _, _ -> },
+    onSubmitSiteUnblockRequest: (domain: String, note: String) -> Unit = { _, _ -> },
     onRequestParentUnlock: () -> Unit
 ) {
+    var showAskParentDialog by remember { mutableStateOf(false) }
     // Prevent exiting Child Guard Mode via hardware/gesture Back button
     BackHandler(enabled = true) {
         onRequestParentUnlock()
@@ -582,15 +597,18 @@ fun ChildGuardModeScreen(
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .widthIn(max = 460.dp),
+                .widthIn(max = 460.dp)
+                .staggeredEntrance(delayMillis = 0L, offsetYPx = 24f),
             shape = RoundedCornerShape(28.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
         ) {
             Column(
-                modifier = Modifier.padding(28.dp),
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Box(
                     modifier = Modifier.size(104.dp),
@@ -695,7 +713,21 @@ fun ChildGuardModeScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(4.dp))
+                if (choresSnapshot != null && choresSnapshot.chores.isNotEmpty()) {
+                    ChildGuardChoresCard(
+                        snapshot = choresSnapshot,
+                        onMarkDone = onMarkChoreDone
+                    )
+                }
+
+                if (requestsSnapshot != null) {
+                    ChildGuardRequestsCard(
+                        snapshot = requestsSnapshot,
+                        onOpenAskDialog = { showAskParentDialog = true }
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(2.dp))
 
                 OutlinedButton(
                     onClick = onRequestParentUnlock,
@@ -717,5 +749,19 @@ fun ChildGuardModeScreen(
                 }
             }
         }
+    }
+
+    if (showAskParentDialog) {
+        ChildAskParentDialog(
+            onDismiss = { showAskParentDialog = false },
+            onSubmitExtraTime = { minutes, note ->
+                onSubmitExtraTimeRequest(minutes, note)
+                showAskParentDialog = false
+            },
+            onSubmitSiteUnblock = { domain, note ->
+                onSubmitSiteUnblockRequest(domain, note)
+                showAskParentDialog = false
+            }
+        )
     }
 }

@@ -167,9 +167,13 @@ class LocalFamilyRepository(private val context: Context) : SafeNestRepository {
                         blockMalware = (updates["blockMalware"] as? Boolean) ?: child.blockMalware,
                         blockSocial = (updates["blockSocial"] as? Boolean) ?: child.blockSocial,
                         customBlockedDomains = (updates["customBlockedDomains"] as? List<*>)
-                            ?.mapNotNull { it as? String }?.take(50) ?: child.customBlockedDomains,
+                            ?.mapNotNull { (it as? String)?.trim()?.takeIf { s -> s.isNotEmpty() }?.take(120) }
+                            ?.distinct()
+                            ?.take(50) ?: child.customBlockedDomains,
                         blockedAppPackages = (updates["blockedAppPackages"] as? List<*>)
-                            ?.mapNotNull { it as? String }?.take(50) ?: child.blockedAppPackages,
+                            ?.mapNotNull { (it as? String)?.trim()?.takeIf { s -> s.isNotEmpty() }?.take(120) }
+                            ?.distinct()
+                            ?.take(50) ?: child.blockedAppPackages,
                         updatedAt = Timestamp.now()
                     )
                 }
