@@ -74,6 +74,8 @@ import com.example.data.AiCoachPreferences
 import com.example.data.ChildProfile
 import com.example.engine.DnsEvaluation
 import com.example.engine.DnsVerdict
+import com.example.engine.DowntimeEnforcementReason
+import com.example.engine.DowntimeStatus
 import com.example.engine.SafetyClassificationResult
 import com.example.service.DeviceHealthStatus
 import com.example.service.VpnRuntimeState
@@ -89,6 +91,7 @@ fun ShieldLabScreen(
     hasParentPin: Boolean,
     isLocalMode: Boolean = false,
     vpnState: VpnRuntimeState,
+    downtimeStatus: DowntimeStatus = DowntimeStatus(),
     deviceHealth: DeviceHealthStatus,
     labAiResult: SafetyClassificationResult?,
     labDnsResult: DnsEvaluation?,
@@ -218,6 +221,53 @@ fun ShieldLabScreen(
                             value = "${vpnState.queriesBlocked}",
                             accent = if (vpnState.queriesBlocked > 0) StatusDangerRed else MaterialTheme.colorScheme.primary
                         )
+                    }
+
+                    if (downtimeStatus.isDowntimeActive || downtimeStatus.blockedAppPatterns.isNotEmpty()) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            if (downtimeStatus.isDowntimeActive) {
+                                Surface(
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = StatusDangerRed.copy(alpha = 0.12f),
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(
+                                        text = stringResource(
+                                            if (downtimeStatus.reason == DowntimeEnforcementReason.BEDTIME) {
+                                                R.string.shield_downtime_bedtime_chip
+                                            } else {
+                                                R.string.shield_downtime_paused_chip
+                                            }
+                                        ),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = StatusDangerRed,
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                    )
+                                }
+                            }
+                            if (downtimeStatus.blockedAppPatterns.isNotEmpty()) {
+                                Surface(
+                                    shape = RoundedCornerShape(10.dp),
+                                    color = StatusWarnAmber.copy(alpha = 0.13f),
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Text(
+                                        text = stringResource(
+                                            R.string.shield_app_rules_chip,
+                                            downtimeStatus.blockedAppPatterns.size
+                                        ),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = StatusWarnAmber,
+                                        fontWeight = FontWeight.SemiBold,
+                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                                    )
+                                }
+                            }
+                        }
                     }
 
                     if (vpnState.recentLogs.isNotEmpty()) {
@@ -476,6 +526,8 @@ fun ShieldLabScreen(
                             dnsRes.verdict == DnsVerdict.BLOCKED_CUSTOM -> stringResource(R.string.dns_reason_custom)
                             dnsRes.verdict == DnsVerdict.BLOCKED_CATEGORY_LIMIT -> stringResource(R.string.dns_reason_category_limit)
                             dnsRes.verdict == DnsVerdict.BLOCKED_FOCUS_MODE -> stringResource(R.string.dns_reason_focus_mode)
+                            dnsRes.verdict == DnsVerdict.BLOCKED_BLOCKED_APP -> stringResource(R.string.dns_reason_blocked_app)
+                            dnsRes.verdict == DnsVerdict.BLOCKED_DOWNTIME -> stringResource(R.string.dns_reason_downtime)
                             dnsRes.verdict == DnsVerdict.BLOCKED_ADULT -> stringResource(R.string.dns_reason_adult)
                             dnsRes.verdict == DnsVerdict.BLOCKED_GAMBLING -> stringResource(R.string.dns_reason_gambling)
                             dnsRes.verdict == DnsVerdict.BLOCKED_MALWARE -> stringResource(R.string.dns_reason_malware)

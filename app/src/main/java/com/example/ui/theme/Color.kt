@@ -79,6 +79,8 @@ val HeroSlateStart = Color(0xFF2D403E)
 val HeroSlateEnd = Color(0xFF1D2B2A)
 val HeroCrimsonStart = Color(0xFFB3392B)
 val HeroCrimsonEnd = Color(0xFF7D241C)
+val HeroBedtimeStart = Color(0xFF2A3B7A)
+val HeroBedtimeEnd = Color(0xFF17214B)
 
 // Nordic Calm Teal Tonal Containers for NavigationBar, FilterChips, SegmentedButtons & FilledTonalButtons
 val TealTonalContainerLight = Color(0xFFD8F0EC)

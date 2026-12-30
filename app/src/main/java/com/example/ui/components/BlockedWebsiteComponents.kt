@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Close
@@ -197,6 +198,7 @@ fun BlockedWebsiteRow(
     val (sourceLabelRes, badgeTint) = when (entry.source) {
         BlockedWebsiteSource.CUSTOM -> R.string.blocked_sites_source_custom to StatusDangerRed
         BlockedWebsiteSource.CATEGORY_LIMIT -> R.string.blocked_sites_source_time_limit to StatusWarnAmber
+        BlockedWebsiteSource.BLOCKED_APP -> R.string.blocked_sites_source_app_rule to StatusWarnAmber
         BlockedWebsiteSource.ADULT_SHIELD -> R.string.blocked_sites_source_adult to Color(0xFFC2385B)
         BlockedWebsiteSource.GAMBLING_SHIELD -> R.string.blocked_sites_source_gambling to Color(0xFFB36B00)
         BlockedWebsiteSource.MALWARE_SHIELD -> R.string.blocked_sites_source_malware to Color(0xFF8B2E2E)
@@ -206,21 +208,23 @@ fun BlockedWebsiteRow(
     val leadingIcon = when (entry.source) {
         BlockedWebsiteSource.CUSTOM -> Icons.Filled.Block
         BlockedWebsiteSource.CATEGORY_LIMIT -> Icons.Filled.Timer
+        BlockedWebsiteSource.BLOCKED_APP -> Icons.Filled.Apps
         else -> Icons.Filled.Shield
     }
 
-    val detailText = if (entry.source == BlockedWebsiteSource.CUSTOM) {
-        val scopeRes = when (entry.patternType) {
-            DomainPatternType.DOMAIN_SUFFIX -> R.string.dns_pattern_scope_domain
-            DomainPatternType.SUBDOMAIN_WILDCARD -> R.string.dns_pattern_scope_subdomain
-            DomainPatternType.WILDCARD -> R.string.dns_pattern_scope_wildcard
-            DomainPatternType.KEYWORD -> R.string.dns_pattern_scope_keyword
+    val detailText = when (entry.source) {
+        BlockedWebsiteSource.CUSTOM -> {
+            val scopeRes = when (entry.patternType) {
+                DomainPatternType.DOMAIN_SUFFIX -> R.string.dns_pattern_scope_domain
+                DomainPatternType.SUBDOMAIN_WILDCARD -> R.string.dns_pattern_scope_subdomain
+                DomainPatternType.WILDCARD -> R.string.dns_pattern_scope_wildcard
+                DomainPatternType.KEYWORD -> R.string.dns_pattern_scope_keyword
+            }
+            stringResource(scopeRes)
         }
-        stringResource(scopeRes)
-    } else if (entry.source == BlockedWebsiteSource.CATEGORY_LIMIT) {
-        stringResource(R.string.blocked_sites_auto_limit_desc)
-    } else {
-        stringResource(R.string.blocked_sites_builtin_shield_desc)
+        BlockedWebsiteSource.CATEGORY_LIMIT -> stringResource(R.string.blocked_sites_auto_limit_desc)
+        BlockedWebsiteSource.BLOCKED_APP -> stringResource(R.string.blocked_sites_app_rule_desc)
+        else -> stringResource(R.string.blocked_sites_builtin_shield_desc)
     }
 
     Surface(
@@ -441,6 +445,8 @@ fun LocalDnsFullCheckCard(
                         DnsVerdict.BLOCKED_SOCIAL -> stringResource(R.string.blocked_sites_verdict_social)
                         DnsVerdict.BLOCKED_CATEGORY_LIMIT -> stringResource(R.string.blocked_sites_verdict_time_limit)
                         DnsVerdict.BLOCKED_FOCUS_MODE -> stringResource(R.string.dns_reason_focus_mode)
+                        DnsVerdict.BLOCKED_BLOCKED_APP -> stringResource(R.string.dns_reason_blocked_app)
+                        DnsVerdict.BLOCKED_DOWNTIME -> stringResource(R.string.dns_reason_downtime)
                         DnsVerdict.SAFESEARCH_ENFORCED -> stringResource(R.string.blocked_sites_verdict_safesearch)
                         DnsVerdict.ALLOWED_WHITELIST -> stringResource(
                             R.string.blocked_sites_verdict_allowlisted,

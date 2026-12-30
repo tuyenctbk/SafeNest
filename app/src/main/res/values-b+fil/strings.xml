@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="notification_listener_label">SafeNest On-Device Safety Shield</string>
+    <string name="notification_listener_label">Pananggalang ng Kaligtasan sa Device ng SafeNest</string>
     <string name="vpn_notification_channel">SafeNest Lokal na DNS Shield</string>
     <string name="vpn_notification_title">Aktibo ang SafeNest DNS Shield</string>
     <string name="vpn_notification_text">Sinasala nang lokal sa device na ito ang mga adult, pagsusugal, at scam na domain.</string>
@@ -23,7 +23,6 @@
     <string name="auth_signing_in">Nagsa-sign in gamit ang Google…</string>
     <string name="auth_continue_local_device">Magpatuloy nang Pribado sa Device</string>
     <string name="auth_local_device_hint" formatted="false">Walang kailangang account • 100% on-device na DNS, patakaran at AI safety</string>
-    <string name="auth_local_mode_badge">Pribadong Mode sa Device</string>
     <string name="auth_switch_account_mode">Lumipat ng Account / Mode</string>
     <string name="shield_privacy_policy_button">Tingnan ang Patakaran sa Privacy</string>
     <string name="banner_privacy_policy_note" formatted="false">100% on-device na DNS at AI safety • Walang ads • Walang bentahan ng data.</string>
@@ -43,8 +42,7 @@
     <string name="auth_err_generic">Nabigo ang pag-sign in. Suriin ang koneksyon at subukan muli.</string>
     <string name="parent_default_name">Magulang</string>
     <string name="child_default_name">Anak</string>
-    <string name="default_device_model">Android Device</string>
-    <string name="default_phone_model">Android Phone</string>
+    <string name="default_phone_model">Teleponong Android</string>
 
     <!-- Navigation & Top Bar -->
     <string name="nav_home">Home</string>
@@ -62,7 +60,7 @@
     <string name="tone_coral">Kulay Coral</string>
     <string name="tone_indigo">Malalim na Indigo</string>
     <string name="tone_sage">Malambot na Sage</string>
-    <string name="alert_type_cyberbullying">Cyberbullying</string>
+    <string name="alert_type_cyberbullying">Panunukso sa Online</string>
     <string name="alert_type_self_harm">Senyales ng Pananakit sa Sarili</string>
     <string name="alert_type_grooming">Grooming / Maselan</string>
     <string name="alert_type_scam">Scam / Pagsusugal</string>
@@ -81,6 +79,7 @@
     <string name="resume_device">Ipagpatuloy</string>
     <string name="status_paused">Naka-pause</string>
     <string name="status_active">Aktibo</string>
+    <string name="status_bedtime">Oras ng Tulog</string>
     <string name="battery_cd">Baterya</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$dm</string>
@@ -115,16 +114,13 @@
     <string name="dns_metric_inspected">Nasuri</string>
     <string name="dns_metric_blocked">Hinarang</string>
     <string name="dns_metric_custom_rules">Custom na Patakaran</string>
-    <string name="dns_add_domain_title">Magdagdag ng Custom na Domain sa Blocklist</string>
     <string name="dns_add_domain_synced">Agad na inilalapat sa memory at sini-sync kay %1$s</string>
     <string name="dns_add_domain_local">Agad na gumagana sa device na ito</string>
-    <string name="dns_domain_input_label">Domain (hal. ads.example.com)</string>
     <string name="dns_clear_input_cd">Burahin ang Domain Input</string>
     <string name="dns_block_button">Harangin</string>
     <string name="dns_block_cd">Harangin ang Domain</string>
     <string name="dns_quick_add">Mabilisang Dagdag</string>
     <string name="dns_blocklist_title">In-Memory na Blocklist (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Awtomatikong kasama ang lahat ng subdomain</string>
     <string name="dns_clear_all">Burahin</string>
     <string name="dns_clear_all_cd">Burahin Lahat ng Domain</string>
     <string name="dns_filter_blocklist_label">Salain ang blocklist</string>
@@ -138,7 +134,7 @@
     <string name="dns_status_blocked">Hinarang</string>
     <string name="dns_status_allowed">Pinayagan</string>
     <string name="dns_log_sinkholed">%1$s • Hinarang</string>
-    <string name="dns_log_forwarded">%1$s • Ipinasa 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Ipinasa (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Mga Patakaran at Iskedyul</string>
@@ -151,7 +147,7 @@
     <string name="bedtime_window_subtitle">Kasalukuyang oras: %1$s – %2$s</string>
     <string name="bedtime_preset_early">Maaga (8:30 PM)</string>
     <string name="bedtime_preset_school">May Pasok (9:30 PM)</string>
-    <string name="bedtime_preset_teen">Teen (10:30 PM)</string>
+    <string name="bedtime_preset_teen">Tinedyer (10:30 PM)</string>
     <string name="dns_categories_title">Lokal na DNS at Edge AI na Proteksyon</string>
     <string name="dns_categories_subtitle">Pinapatakbo sa device nang walang gastos sa API ($0)</string>
     <string name="rule_block_adult_title">Harangin ang Adult Content</string>
@@ -197,7 +193,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">On-Device Shield at Lab</string>
     <string name="shield_vpn_title">Lokal na DNS VPN Shield</string>
-    <string name="shield_vpn_active_sub">Aktibo • 10.0.0.1 DNS tunnel lang (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Aktibo • 10.0.0.1 lokal na DNS tunnel</string>
     <string name="shield_vpn_stopped_sub">Nakapatay • Walang gastos sa server</string>
     <string name="action_start">Simulan</string>
     <string name="action_stop">Ihinto</string>
@@ -205,7 +201,7 @@
     <string name="shield_blocked_locally">Hinarang nang Lokal</string>
     <string name="shield_live_activity">Live na Lokal na DNS Activity</string>
     <string name="shield_status_ok">OK</string>
-    <string name="shield_ai_lab_title">On-Device Edge AI Inspector ($0)</string>
+    <string name="shield_ai_lab_title">Inspektor ng Edge AI sa Device ($0)</string>
     <string name="shield_ai_lab_sub">Subukan nang lokal ang 3-stage na multilingual safety filter</string>
     <string name="shield_ai_input_label">Mensaheng i-scan sa device</string>
     <string name="shield_ai_input_hint">Maglagay ng mensahe o slang…</string>
@@ -213,12 +209,12 @@
     <string name="shield_ai_flagged">NA-FLAG: %1$s</string>
     <string name="shield_ai_safe">LIGTAS NA MENSAHE</string>
     <string name="shield_latency_ms">%1$.2f ms</string>
-    <string name="shield_stage1_prefix">Stage 1 Pre-Filter: %1$s</string>
+    <string name="shield_stage1_prefix">Unang Yugto ng Filter: %1$s</string>
     <string name="shield_no_triggers">Walang trigger ng panganib</string>
     <string name="shield_stage3_output">Stage 3 Redacted na Output: \"%1$s\"</string>
     <string name="shield_save_alert_to_feed">I-save ang Redacted na Alerto kay %1$s</string>
     <string name="ai_class_safe">Ligtas</string>
-    <string name="shield_dns_tester_title">DNS Domain Filter Tester</string>
+    <string name="shield_dns_tester_title">Tagasuri ng DNS Domain Filter</string>
     <string name="shield_dns_input_label">Domain o URL</string>
     <string name="action_test">Subukan</string>
     <string name="shield_dns_blocked_badge">HINARANG</string>
@@ -228,7 +224,7 @@
     <string name="perm_usage_title">Access sa Paggamit ng App</string>
     <string name="perm_usage_sub">Sinusubaybayan ang pang-araw-araw na screen time at biglaang pagtaas</string>
     <string name="action_grant">Payagan</string>
-    <string name="perm_notif_title">Notification AI Listener</string>
+    <string name="perm_notif_title">Tagapakinig ng Abiso ng AI</string>
     <string name="perm_notif_sub">Sina-scan nang lokal ang chat alerts para sa bullying o scam</string>
     <string name="action_enable">I-enable</string>
     <string name="perm_battery_title">Exclusion sa Battery Saver</string>
@@ -241,7 +237,7 @@
     <string name="shield_pin_not_set">Mag-set ng 4-digit PIN upang i-lock ang Child Mode</string>
     <string name="action_change_pin">Palitan ang PIN</string>
     <string name="action_set_pin">I-set ang PIN</string>
-    <string name="child_mode_short">Child Mode</string>
+    <string name="child_mode_short">Mode ng Bata</string>
     <string name="sign_out_parent_account">Mag-sign Out sa Parent Account</string>
     <string name="sign_out">Mag-sign Out</string>
 
@@ -252,7 +248,7 @@
     <string name="dialog_age_label">Edad</string>
     <string name="dialog_age_years">%1$d taon</string>
     <string name="dialog_daily_limit_label">Araw-araw na Screen Limit</string>
-    <string name="hours_minutes_short">%1$dh %2$dm</string>
+    <string name="hours_minutes_short">%1$do %2$dm</string>
     <string name="dialog_avatar_color_label">Kulay ng Avatar</string>
     <string name="dialog_bedtime_label">Oras ng Tulog</string>
     <string name="dialog_wakeup_label">Oras ng Gising</string>
@@ -269,9 +265,9 @@
     <string name="vpn_disclosure_title">Paliwanag sa Lokal na DNS VPN</string>
     <string name="vpn_disclosure_body">Ginagamit ng SafeNest ang Android VpnService nang lokal sa device na ito upang suriin ang DNS requests (port 53) at harangin ang adult, sugal, malware, o hinarang na website ng magulang.
 
-• Ligtas na lookup: Ipinapasa ang pinayagang queries sa Cloudflare Family DNS (1.1.1.3 / 1.0.0.3).
-• Safety logs: Naitatala ang hinarang na domain at oras sa log ng magulang at sini-sync sa SafeNest account.
-• Walang web traffic routing: Hindi hinaharang o ipinapasa ng SafeNest ang iyong browsing traffic sa malayong VPN server.</string>
+• Ligtas na lookups: Ipinapasa ang mga pinapayagang query sa napili mong family DNS resolver (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield, o Quad9).
+• Mga log ng kaligtasan: Itinatala ang mga hinarang na domain at oras sa safety log ng magulang at isi-sync sa iyong account.
+• Walang pag-route ng web traffic: Hindi kailanman pinapadaan ng SafeNest ang iyong web browsing sa anumang remote VPN tunnel.</string>
     <string name="vpn_disclosure_confirm">I-enable ang DNS Shield</string>
     <string name="usage_disclosure_title">Paliwanag sa App Usage Access</string>
     <string name="usage_disclosure_body">Ginagamit ng SafeNest ang Usage Access upang sukatin ang araw-araw na screen time bawat app at kalkulahin ang gawi nang lokal. Ang buod ay sini-sync lang sa naka-sign in na parent account.</string>
@@ -281,8 +277,8 @@
     <string name="notif_disclosure_confirm">Buksan ang Notification Access</string>
 
     <!-- PIN & Child Guard Mode -->
-    <string name="pin_cd">Parent PIN</string>
-    <string name="pin_input_label">4-Digit Parent PIN</string>
+    <string name="pin_cd">PIN ng Magulang</string>
+    <string name="pin_input_label">4-Digit na PIN ng Magulang</string>
     <string name="pin_setup_title">I-set ang Parent PIN</string>
     <string name="pin_setup_subtitle">Pumili ng 4-digit PIN upang i-lock ang Child Guard Mode at protektahan ang mga setting.</string>
     <string name="pin_setup_confirm">I-save ang PIN</string>
@@ -293,8 +289,7 @@
     <string name="pin_unlock_subtitle">Ilagay ang 4-digit Parent PIN upang bumalik sa Parent Dashboard.</string>
     <string name="pin_unlock_confirm">I-unlock</string>
     <string name="pin_incorrect_error">Maling 4-digit PIN. Pakisubukan muli.</string>
-    <string name="child_guard_mode">Child Guard Mode</string>
-    <string name="parent_mode">Parent Mode</string>
+    <string name="parent_mode">Mode ng Magulang</string>
     <string name="child_guard_active_cd">Aktibo ang Child Guard</string>
     <string name="child_guard_paused_title">Naka-pause ang Device ng Magulang</string>
     <string name="child_guard_active_title">Aktibo ang SafeNest Child Guard</string>
@@ -303,8 +298,8 @@
     <string name="child_guard_remaining">Natitirang Oras</string>
     <string name="child_guard_bedtime">Oras ng Pagtulog</string>
     <string name="child_guard_dns_label">Lokal na DNS Shield</string>
-    <string name="child_guard_standby">Standby</string>
-    <string name="child_guard_unlock_btn">Parent Unlock (PIN)</string>
+    <string name="child_guard_standby">Naka-standby</string>
+    <string name="child_guard_unlock_btn">I-unlock ng Magulang (PIN)</string>
     <string name="child_guard_unlock_cd">I-unlock ang Parent Mode</string>
 
     <!-- ViewModel Banners & Engine Localized Messages -->
@@ -341,7 +336,7 @@
     <string name="error_load_failed">Nabigo sa pag-load ng %1$s</string>
     <string name="source_local_dns">Lokal na DNS Shield</string>
     <string name="source_habit_zscore">Pang-araw-araw na Pagsusuri</string>
-    <string name="source_ai_lab">On-Device AI Lab</string>
+    <string name="source_ai_lab">AI Lab sa Device</string>
     <string name="alert_dns_blocked_snippet">Hinarang na domain: %1$s (%2$s)</string>
 
     <!-- DNS Evaluation & Habit Anomaly Localized Reasons -->
@@ -384,10 +379,10 @@
     <string name="telemetry_card_title">Mga Update, Komunidad at Event Log</string>
     <string name="telemetry_card_subtitle">Lokal na engagement tracking • Anti-spam na timing</string>
     <string name="telemetry_sessions_label">Mga Session</string>
-    <string name="telemetry_score_label">Engagement</string>
+    <string name="telemetry_score_label">Pakikipag-ugnayan</string>
     <string name="telemetry_events_label">Mga Event</string>
     <string name="telemetry_cooldown_active">Smart prompt guard: may cooldown (%1$dh natitira)</string>
-    <string name="telemetry_scheduler_status">Smart prompt guard: %1$s</string>
+    <string name="telemetry_scheduler_status">Smart guard ng paalala: %1$s</string>
     <string name="telemetry_recent_events_title">Kamakailang Lokal na App Events</string>
     <string name="action_update_short">I-update</string>
     <string name="action_rate_short">I-rate</string>
@@ -432,12 +427,11 @@
     <string name="insights_no_child_selected">Pumili o magdagdag ng profile ng anak para makita ang insights.</string>
     <string name="insights_range_today">Ngayon</string>
     <string name="insights_range_7days">7 Araw</string>
-    <string name="insights_duration_hm">%1$dh %2$dm</string>
     <string name="insights_donut_chart_cd">Distribusyon ng screen time ayon sa kategorya ng app</string>
     <string name="insights_stacked_bar_cd">7-araw na screen time ayon sa kategorya</string>
     <string name="insights_percent_of_total">%1$d%% ng kabuuan</string>
     <string name="insights_total_screen_time">Kabuuang oras sa screen</string>
-    <string name="insights_limit_line_label">Limit: %1$dm</string>
+    <string name="insights_limit_line_label">Limitasyon: %1$dm</string>
     <string name="insights_category_share_title">Oras sa Screen ayon sa Kategorya</string>
     <string name="insights_category_tap_hint">I-tap ang bahagi o chip para salain ang charts</string>
     <string name="insights_clear_filter">Burahin</string>
@@ -479,39 +473,39 @@
     <string name="dns_pattern_composer_title">Magdagdag ng Blocked Domain Pattern</string>
     <string name="dns_pattern_mode_domain">Domain</string>
     <string name="dns_pattern_mode_subdomain">*.Subdomains</string>
-    <string name="dns_pattern_mode_keyword">*Keyword*</string>
+    <string name="dns_pattern_mode_keyword">*Salita*</string>
     <string name="dns_pattern_hint_domain">hal. tiktok.com o ads.*.example.com</string>
     <string name="dns_pattern_hint_subdomain">hal. doubleclick.net → *.doubleclick.net</string>
     <string name="dns_pattern_hint_keyword">hal. casino → *casino*</string>
     <string name="dns_pattern_preview_label">Pattern na haharangin: %1$s</string>
     <string name="dns_pattern_invalid_hint">Gumamit ng wastong domain (example.com), subdomain wildcard (*.example.com), o 3+ letrang keyword (*casino*).</string>
-    <string name="dns_pattern_packs_title">One-Tap Pattern Packs</string>
-    <string name="dns_pack_short_video">Short Video</string>
+    <string name="dns_pattern_packs_title">Isang-Tapik na Pattern Pack</string>
+    <string name="dns_pack_short_video">Maikling Video</string>
     <string name="dns_pack_ads_trackers">Ads at Trackers</string>
     <string name="dns_pack_gambling">Pagsusugal</string>
-    <string name="dns_pack_gaming">Gaming</string>
+    <string name="dns_pack_gaming">Paglalaro</string>
     <string name="dns_tester_title">Subukan ang Pattern sa Live VpnService</string>
     <string name="dns_tester_subtitle">Tingnan kung paano hinahawakan ng aktibong blocklist ang anumang host</string>
     <string name="dns_tester_input_label">Test host (hal. m.tiktok.com)</string>
     <string name="dns_tester_result_blocked">Hinarang ng %1$s</string>
     <string name="dns_tester_result_allowed">Pinayagan — walang custom pattern na tumugma</string>
     <string name="dns_filter_all">Lahat</string>
-    <string name="dns_filter_domains">Domains</string>
-    <string name="dns_filter_wildcards">Wildcards</string>
-    <string name="dns_filter_keywords">Keywords</string>
+    <string name="dns_filter_domains">Mga Domain</string>
+    <string name="dns_filter_wildcards">Mga Wildcard</string>
+    <string name="dns_filter_keywords">Mga Keyword</string>
     <string name="dns_pattern_type_domain">DOMAIN</string>
     <string name="dns_pattern_type_subdomain">*.SUBDOMAIN</string>
     <string name="dns_pattern_type_wildcard">WILDCARD</string>
     <string name="dns_pattern_type_keyword">KEYWORD</string>
     <string name="dns_pattern_scope_domain">Hinaharang ang eksaktong host at lahat ng subdomain</string>
     <string name="dns_pattern_scope_subdomain">Wildcard match sa lahat ng subdomain</string>
-    <string name="dns_pattern_scope_wildcard">Custom glob wildcard match</string>
+    <string name="dns_pattern_scope_wildcard">Tugma sa custom na wildcard</string>
     <string name="dns_pattern_scope_keyword">Hinaharang ang anumang domain na may keyword</string>
     <string name="dns_blocklist_capacity">%1$d / 50 patakaran</string>
     <string name="dns_clear_dialog_title">Burahin Lahat ng Hinarang na Pattern?</string>
     <string name="dns_clear_dialog_body">Agad nitong inaalis ang lahat ng %1$d custom patterns sa tumatakbong VpnService blocklist.</string>
     <string name="dns_clear_dialog_confirm">Burahin Lahat</string>
-    <string name="dns_log_matched_pattern">%1$s • Pattern: %2$s</string>
+    <string name="dns_log_matched_pattern">%1$s • Tugma: %2$s</string>
     <string name="dns_block_wildcard_button">Harangin *</string>
 
     <!-- Hard Category Time Limits -->
@@ -526,7 +520,7 @@
     <string name="cat_limits_hero_subtitle">Sinusubaybayan ang pang-araw-araw na oras at hinaharang ang site kapag naabot ang limit</string>
     <string name="cat_limits_metric_active">Aktibo</string>
     <string name="cat_limits_metric_locked">Naka-lock Ngayon</string>
-    <string name="cat_limits_metric_vpn_rules">VPN Rules</string>
+    <string name="cat_limits_metric_vpn_rules">Mga Panuntunan sa VPN</string>
     <string name="cat_limits_chip_usage_ok">Aktibo UsageStats</string>
     <string name="cat_limits_chip_usage_grant">Payagan Usage Access</string>
     <string name="cat_limits_chip_vpn_ok">Aktibo ang VPN</string>
@@ -536,7 +530,7 @@
     <string name="cat_limits_presets_subtitle">Maglapat ng balanseng template sa isang tap</string>
     <string name="cat_limits_preset_school">May Pasok</string>
     <string name="cat_limits_preset_balanced">Balanse</string>
-    <string name="cat_limits_preset_weekend">Weekend</string>
+    <string name="cat_limits_preset_weekend">Katapusan ng Linggo</string>
     <string name="cat_limits_reset_all">I-reset Lahat</string>
     <string name="cat_limits_status_locked">NAABOT ANG LIMIT</string>
     <string name="cat_limits_status_remaining">%1$dm natitira</string>
@@ -555,7 +549,7 @@
     <string name="banner_category_limits_cleared">Nabura lahat ng limitasyon sa kategorya.</string>
     <string name="banner_category_enforcement_blocking">Naabot ang limit sa %1$d kategorya • Hinaharang ang %2$d patterns sa VPN.</string>
     <string name="banner_category_enforcement_clear">Nasuri ang UsageStats • Pasok sa budget ang %1$d kategorya.</string>
-    <string name="source_category_limit_guard">Category Limit Guard</string>
+    <string name="source_category_limit_guard">Bantay ng Limitasyon sa Kategorya</string>
     <string name="alert_category_limit_reached_snippet">Naabot ng %1$s ang %2$dm na limitasyon; aktibo ang pagharang sa VPN.</string>
 
     <!-- Weekly Screen Time Summary & Push Notifications -->
@@ -607,12 +601,12 @@
     <string name="blocked_sites_screen_title">Mga Hinarang na Website</string>
     <string name="blocked_sites_count_pill">%1$d hinarang</string>
     <string name="blocked_sites_entry_subtitle">%1$d custom rules • Tingnan at pamahalaan ang lahat ng hinarang na domain</string>
-    <string name="blocked_sites_hero_title">Website Blocklist</string>
+    <string name="blocked_sites_hero_title">Listahan ng Harang na Site</string>
     <string name="blocked_sites_hero_active_desc">Aktibong hinaharang ng lokal na DNS filter ang mga domain sa device na ito.</string>
     <string name="blocked_sites_hero_paused_desc">I-enable ang Lokal na DNS Shield upang ipatupad ang mga pagharang nang real time.</string>
     <string name="blocked_sites_metric_total">Hinarang</string>
-    <string name="blocked_sites_metric_custom">Custom</string>
-    <string name="blocked_sites_metric_shields">DNS Shields</string>
+    <string name="blocked_sites_metric_custom">Pasadya</string>
+    <string name="blocked_sites_metric_shields">Mga Pananggalang DNS</string>
     <string name="blocked_sites_input_title">Harangin ang Partikular na Website</string>
     <string name="blocked_sites_input_subtitle_child">Agad na naka-sync sa lokal na DNS blocklist ni %1$s</string>
     <string name="blocked_sites_input_subtitle_local">Agad na ipinapatupad ng lokal na DNS filtering</string>
@@ -630,12 +624,12 @@
     <string name="blocked_sites_search_hint">Maghanap ng hinarang na website…</string>
     <string name="blocked_sites_empty_all">Walang hinarang na website ngayon. Magdagdag ng domain o mag-on ng DNS shield.</string>
     <string name="blocked_sites_empty_filter">Walang hinarang na website na tumutugma sa paghahanap o filter.</string>
-    <string name="blocked_sites_source_custom">Custom</string>
-    <string name="blocked_sites_source_time_limit">Time Limit</string>
-    <string name="blocked_sites_source_adult">Adult</string>
+    <string name="blocked_sites_source_custom">Pasadya</string>
+    <string name="blocked_sites_source_time_limit">Limitasyon sa Oras</string>
+    <string name="blocked_sites_source_adult">Pang-adulto</string>
     <string name="blocked_sites_source_gambling">Sugal</string>
     <string name="blocked_sites_source_malware">Malware</string>
-    <string name="blocked_sites_source_social">Social</string>
+    <string name="blocked_sites_source_social">Panlipunan</string>
     <string name="blocked_sites_auto_limit_desc">Awtomatikong hinarang dahil naabot ang limitasyon ng kategorya</string>
     <string name="blocked_sites_builtin_shield_desc">Protektado ng built-in na lokal na DNS shield</string>
     <string name="blocked_sites_builtin_lock_cd">Pinamamahalaan ng DNS shield toggle</string>
@@ -677,12 +671,11 @@
     <string name="banner_auto_prompts_paused">Naka-pause ang auto-suggestions (aktibo pa rin ang security updates).</string>
     <string name="banner_event_log_cleared">Nabura ang lokal na event log.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Anak</string>
     <string name="action_save">I-save</string>
     <string name="event_ai_coach_query">Nagtanong sa Parent AI coach</string>
     <string name="event_ai_risk_check">Pinatakbo ang AI safety risk check</string>
     <string name="event_ai_byok_configured">Na-update ang AI coach plan</string>
-    <string name="ai_coach_title">Parent AI Safety Coach</string>
+    <string name="ai_coach_title">AI Coach sa Kaligtasan ng Magulang</string>
     <string name="ai_coach_entry_subtitle">Libreng on-device coach, app at screenshot risk advisor, at opsyonal na BYOK Gemini</string>
     <string name="ai_coach_open_cd">Buksan ang Parent AI Safety Coach</string>
     <string name="ai_coach_badge_free_short">On-Device Libre</string>
@@ -690,26 +683,25 @@
     <string name="ai_coach_mode_on_device_active">Aktibo ang Libreng On-Device Engine ($0)</string>
     <string name="ai_coach_mode_byok_active">Aktibo ang BYOK Cloud • %1$s</string>
     <string name="ai_coach_privacy_pii_note">Lokal na itinatago ang email, telepono, OTP at handle</string>
-    <string name="ai_coach_plan_button">AI Plan</string>
+    <string name="ai_coach_plan_button">Planong AI</string>
     <string name="ai_coach_daily_budget_counter">Cloud calls ngayon: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Naka-on ang auto-fallback</string>
     <string name="ai_coach_origin_on_device">On-Device Libre</string>
     <string name="ai_coach_origin_cloud_byok">Cloud BYOK</string>
-    <string name="ai_coach_origin_fallback">On-Device Fallback (%1$s)</string>
+    <string name="ai_coach_origin_fallback">Backup sa Device (%1$s)</string>
     <string name="ai_coach_fallback_quota">Araw-araw na cap</string>
     <string name="ai_coach_fallback_no_key">Walang key</string>
-    <string name="ai_coach_fallback_auth">Key/limit</string>
-    <string name="ai_coach_fallback_timeout">Timeout</string>
-    <string name="ai_coach_fallback_offline">Offline</string>
+    <string name="ai_coach_fallback_auth">Susi/limitasyon</string>
+    <string name="ai_coach_fallback_timeout">Nag-timeout</string>
+    <string name="ai_coach_fallback_offline">Walang internet</string>
     <string name="ai_coach_action_block_domain">Harangin ang %1$s sa DNS</string>
     <string name="ai_coach_action_school_night">Ilapat ang May Pasok Preset</string>
     <string name="ai_coach_action_open_limits">Buksan ang Category Limits</string>
     <string name="ai_coach_action_open_blocked_sites">Buksan ang Hinarang na Sites</string>
     <string name="ai_coach_settings_title">AI Engine at BYOK Plan</string>
     <string name="ai_coach_settings_intro" formatted="false">Ang on-device AI Coach ng SafeNest ay 100% libre at offline. Opsyonal na idagdag ang sarili mong Gemini API key para sa cloud coaching at screenshot vision, na may araw-araw na cap at auto-fallback.</string>
-    <string name="ai_coach_mode_section_label">AI Engine Mode</string>
+    <string name="ai_coach_mode_section_label">Mode ng AI Engine</string>
     <string name="ai_coach_mode_free_option">On-Device Libre ($0)</string>
-    <string name="ai_coach_mode_byok_option">BYOK Cloud + Fallback</string>
+    <string name="ai_coach_mode_byok_option">BYOK Cloud + Backup</string>
     <string name="ai_coach_api_key_label">Personal na Gemini API Key (BYOK)</string>
     <string name="ai_coach_api_key_placeholder">I-paste ang AIza… key</string>
     <string name="ai_coach_toggle_key_cd">Ipakita/itago ang API key</string>
@@ -722,7 +714,7 @@
     <string name="ai_coach_settings_saved">Nai-save ang AI Coach plan.</string>
     <string name="ai_coach_key_cleared">Naalis ang personal API key. Lumipat sa Libreng On-Device mode.</string>
     <string name="ai_coach_tab_chat">Coach</string>
-    <string name="ai_coach_tab_risk">Risk Check</string>
+    <string name="ai_coach_tab_risk">Suri ng Panganib</string>
     <string name="ai_coach_tab_brief">Lingguhang Buod</string>
     <string name="ai_coach_starter_gaming">Paano bawasan ang gaming nang walang away?</string>
     <string name="ai_coach_starter_bedtime">Mga tip para sa payapang oras ng tulog</string>
@@ -762,14 +754,14 @@
     <string name="ai_coach_recovery_local_cta">Gamitin ang On-Device Libre ($0)</string>
     <string name="ai_coach_origin_eco_lite">Cloud Eco Lite</string>
     <string name="ai_coach_origin_cached">Naka-cache (0 credits)</string>
-    <string name="ai_coach_eco_lite_label">Eco Lite Mode (3× stretch)</string>
+    <string name="ai_coach_eco_lite_label">Eco Lite Mode (3× haba)</string>
     <string name="ai_coach_eco_lite_desc">Gamitin ang magaan na Gemini Flash-Lite upang makatipid sa quota.</string>
     <string name="ai_coach_eco_lite_enabled_banner">Naka-on ang Eco Lite Mode — mas tatagal ang iyong cloud quota.</string>
     <string name="ai_coach_eco_lite_disabled_banner">Naka-off ang Eco Lite Mode — ginagamit ang Standard Gemini.</string>
     <string name="ai_coach_grace_claimed_banner">Naidagdag ang +3 Libreng Grace Credits para ngayon!</string>
     <string name="ai_coach_grace_already_used_banner">Nakuha na ang +3 Grace Credits ngayon. Walang limitasyon ang On-Device Libre.</string>
     <string name="ai_coach_switched_local_banner">Lumipat sa On-Device Libre mode ($0, gumagana offline).</string>
-    <string name="ai_model_primary_standard">Gemini 3.8 Flash (Standard)</string>
+    <string name="ai_model_primary_standard">Gemini 3.8 Flash (Karaniwan)</string>
     <string name="ai_model_economy_lite">Gemini 3.5 Flash-Lite (Eco)</string>
     <string name="ai_test_key_too_short">Masyadong maikli ang API key. Mag-paste ng wastong Gemini key.</string>
     <string name="ai_test_key_success">Matagumpay na nakakonekta sa %1$s.</string>
@@ -858,14 +850,14 @@
     <string name="onboard_page1_image_cd">Ilustrasyon ng SafeNest DNS shield na nagbabantay sa pamilya</string>
     <string name="onboard_page2_title">Balanseng Screen Time at Tulog</string>
     <string name="onboard_page2_body">Gabayan ang malusog na gawi sa tulong ng limitasyon sa kategorya, oras ng tulog, at lingguhang ulat.</string>
-    <string name="onboard_page2_pill_1">Category Limits</string>
+    <string name="onboard_page2_pill_1">Mga Limitasyon sa Kategorya</string>
     <string name="onboard_page2_pill_2">Oras ng Tulog</string>
     <string name="onboard_page2_pill_3">Lingguhang Insight</string>
     <string name="onboard_page2_image_cd">Ilustrasyon ng balanseng pag-aaral, tulog at tamang oras sa screen</string>
     <string name="onboard_page3_title">Pribadong On-Device Safety Coach</string>
     <string name="onboard_page3_body" formatted="false">Tukuyin ang mapanganib na alerto nang lokal, magtanong nang pribado, at pumili ng Cloud Sync o 100% Lokal na Mode.</string>
     <string name="onboard_page3_pill_1">Pribadong On-Device AI</string>
-    <string name="onboard_page3_pill_2">Parent PIN Guard</string>
+    <string name="onboard_page3_pill_2">Bantay na PIN ng Magulang</string>
     <string name="onboard_page3_pill_3">Cloud o Lokal na Mode</string>
     <string name="onboard_page3_image_cd">Ilustrasyon ng pribadong AI compass na gumagabay sa magulang at anak</string>
     <string name="shield_replay_onboarding_button">Tingnan ang Tour ng App</string>
@@ -887,17 +879,17 @@
     <string name="focus_preset_family_title">Oras sa Pamilya</string>
     <string name="focus_preset_family_desc">Ipi-pause ang libangan, social at pag-browse tuwing hapunan.</string>
     <string name="quick_actions_title">Mabilisang Aksyon</string>
-    <string name="quick_action_focus_label">Focus Mode</string>
+    <string name="quick_action_focus_label">Mode ng Pokus</string>
     <string name="quick_action_focus_idle">Timer sa aralin</string>
     <string name="quick_action_focus_active_short">%1$dm natitira</string>
     <string name="quick_action_pause_label">I-pause Net</string>
     <string name="quick_action_resume_label">Ipagpatuloy</string>
     <string name="quick_action_paused_sub">Naka-pause ngayon</string>
     <string name="quick_action_active_sub">Aktibo ngayon</string>
-    <string name="quick_action_dns_label">DNS Shield</string>
+    <string name="quick_action_dns_label">Pananggalang DNS</string>
     <string name="quick_action_dns_on">Shield NAKA-ON</string>
     <string name="quick_action_dns_off">I-tap para i-on</string>
-    <string name="quick_action_bonus_label">+15m Bonus</string>
+    <string name="quick_action_bonus_label">+15m Dagdag</string>
     <string name="quick_action_bonus_sub">Oras ng premyo</string>
     <string name="focus_banner_active_title">Aktibo ang %1$s</string>
     <string name="focus_banner_blocks_count">Hinaharang ang %1$d patakaran ng pang-abala sa device</string>
@@ -931,7 +923,7 @@
     <string name="dns_tester_result_allowlisted">Palaging Pinapayagan ng exception: %1$s</string>
     <string name="blocked_sites_verdict_allowlisted">Palaging Pinapayagan ng exception (%1$s)</string>
     <string name="blocked_sites_allow_now_cta">Palaging Payagan %1$s</string>
-    <string name="dns_upstream_title">Upstream Family DNS</string>
+    <string name="dns_upstream_title">Upstream na Family DNS</string>
     <string name="dns_upstream_change">Palitan</string>
     <string name="dns_upstream_done">Tapos</string>
     <string name="dns_upstream_status_live">Agad na nagpapalit habang tumatakbo ang Lokal na DNS Shield.</string>
@@ -946,7 +938,7 @@
     <string name="dns_upstream_opendns_desc">Pre-configured na proteksyon ng Cisco laban sa adult at phishing.</string>
     <string name="dns_upstream_quad9_title">Quad9 Security</string>
     <string name="dns_upstream_quad9_desc">Pribadong proteksyon laban sa malware at phishing kasama ang lokal na shields.</string>
-    <string name="dns_allowlist_title">Always-Allow Exceptions (%1$d)</string>
+    <string name="dns_allowlist_title">Mga Laging Pinapayagan (%1$d)</string>
     <string name="dns_allowlist_subtitle">Nalalampasan ng pinagkakatiwalaang domain ang shields, blocklist, at Focus Mode.</string>
     <string name="dns_allowlist_clear_cd">Burahin lahat ng exception</string>
     <string name="dns_allowlist_input_label">hal. khanacademy.org o *.edu.org</string>
@@ -1107,4 +1099,37 @@
     <string name="chores_icon_school">Pag-aaral</string>
     <string name="chores_icon_dining">Kainan</string>
     <string name="chores_icon_star">Pangkalahatan</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Mag-sign in gamit ang Google o piliin ang Lokal na Mode upang magpatuloy.</string>
+    <string name="error_firestore_unavailable">Hindi available ang cloud sync sa ngayon.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Panuntunan ng domain ng naka-block na app</string>
+    <string name="dns_reason_downtime">Aktibo ang pause o lock sa oras ng pagtulog</string>
+    <string name="downtime_banner_pause_badge">Naka-pause</string>
+    <string name="downtime_banner_pause_title">Naka-pause ang Internet</string>
+    <string name="downtime_banner_bedtime_title">Aktibo ang Lock sa Pagtulog</string>
+    <string name="downtime_banner_enforced_body">Naka-block lahat ng internet maliban sa %1$d Laging-Pinapayagang site.</string>
+    <string name="downtime_banner_bedtime_enforced_body">%1$d min na lang. %2$d pinapayagang site lang ang bukas.</string>
+    <string name="downtime_banner_vpn_needed_body">I-on ang DNS Shield para i-block ang internet habang bukas ang mga pinapayagang site.</string>
+    <string name="downtime_manage_bedtime">Oras ng Pagtulog</string>
+    <string name="downtime_allowlist_cta">Laging Bukas (%1$d)</string>
+    <string name="dns_app_rules_active_title">Mga DNS Rule ng Naka-block na App</string>
+    <string name="dns_app_rules_active_body">%1$d naka-block na app ang nagpapatupad ng %2$d DNS rule</string>
+    <string name="dns_pause_bedtime_lock_btn">I-pause ang Lock sa Pagtulog</string>
+    <string name="controls_bedtime_active_pill">Aktibo sa DNS Shield</string>
+    <string name="controls_bedtime_window_pill">Nasa oras ng pagtulog</string>
+    <string name="rule_bedtime_dns_title">Ipatupad ang Oras ng Pagtulog sa DNS Shield</string>
+    <string name="rule_bedtime_dns_sub">Bino-block ang internet maliban sa mga pinapayagang site kapag oras ng tulog</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Naka-block (Pause/Tulog)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Panuntunan ng app (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Naka-block na App</string>
+    <string name="blocked_sites_app_rule_desc">Awtomatikong na-block mula sa Mga Paghihigpit sa App</string>
+    <string name="shield_downtime_bedtime_chip">Aktibo ang lock sa pagtulog</string>
+    <string name="shield_downtime_paused_chip">Naka-pause ang internet</string>
+    <string name="shield_app_rules_chip">Mga rule sa app: %1$d</string>
+    <string name="child_guard_bedtime_title">Aktibo ang Lock sa Pagtulog</string>
+    <string name="child_guard_bedtime_body">Oras na para magpahinga, %1$s. Naka-lock ang internet hanggang %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d Laging-Pinapayagang site sa pag-aaral ang nananatiling bukas.</string>
 </resources>

@@ -157,8 +157,9 @@ object DailyChoresEngine {
             status = ChoreStatus.PENDING,
             lastUpdatedDateKey = todayKey
         )
-        return rolloverForDate(store, todayKey).copy(
-            items = rolloverForDate(store, todayKey).items + newItem
+        val rolled = rolloverForDate(store, todayKey)
+        return rolled.copy(
+            items = rolled.items + newItem
         )
     }
 

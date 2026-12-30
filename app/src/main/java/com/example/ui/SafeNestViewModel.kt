@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Base64
 import android.util.Log
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.R
@@ -62,6 +63,8 @@ import com.example.engine.DailySchedulePlan
 import com.example.engine.DayScheduleKind
 import com.example.engine.DnsEvaluation
 import com.example.engine.DomainPatternMatch
+import com.example.engine.DowntimeEnforcementEngine
+import com.example.engine.DowntimeStatus
 import com.example.engine.FocusPreset
 import com.example.engine.FocusScheduleEngine
 import com.example.engine.FocusSessionState
@@ -90,6 +93,7 @@ import com.example.service.WeeklySummaryNotifier
 import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -98,6 +102,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -189,12 +194,27 @@ class SafeNestViewModel(
                 initialValue = UpstreamDnsProvider.CLOUDFLARE_FAMILY
             )
 
+    private val _currentMinuteOfDay = MutableStateFlow(DowntimeEnforcementEngine.currentMinuteOfDay())
+
+    val downtimeStatus: StateFlow<DowntimeStatus> =
+        combine(localFilterSnapshot, _currentMinuteOfDay) { snapshot, minuteOfDay ->
+            DowntimeEnforcementEngine.evaluate(
+                rules = snapshot,
+                minuteOfDay = minuteOfDay
+            )
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS),
+            initialValue = DowntimeEnforcementEngine.evaluate(LocalFilterSnapshot())
+        )
+
     val activeBlockedWebsites: StateFlow<List<BlockedWebsiteEntry>> =
         combine(localFilterSnapshot, vpnState) { snapshot, _ ->
             LocalDnsFilterEngine.getActiveBlockedWebsites(
                 rules = snapshot,
                 customBlocklist = SafeNestDnsVpnService.getCustomBlocklist(),
-                categoryLimitBlocklist = SafeNestDnsVpnService.getCategoryLimitBlocklist()
+                categoryLimitBlocklist = SafeNestDnsVpnService.getCategoryLimitBlocklist(),
+                blockedAppBlocklist = SafeNestDnsVpnService.getBlockedAppBlocklist()
             )
         }.stateIn(
             scope = viewModelScope,
@@ -470,6 +490,20 @@ class SafeNestViewModel(
                     active = focusActive,
                     patterns = focusPatterns
                 )
+                val downtime = DowntimeEnforcementEngine.evaluate(snapshot, _currentMinuteOfDay.value)
+                SafeNestDnsVpnService.updateDowntimeEnforcement(downtime)
+                SafeNestDnsVpnService.updateBlockedAppEnforcement(downtime.blockedAppPatterns)
+            }
+        }
+        viewModelScope.launch {
+            while (isActive) {
+                delay(30_000L)
+                val minuteNow = DowntimeEnforcementEngine.currentMinuteOfDay()
+                if (_currentMinuteOfDay.value != minuteNow) {
+                    _currentMinuteOfDay.value = minuteNow
+                    val status = DowntimeEnforcementEngine.evaluate(localFilterSnapshot.value, minuteNow)
+                    SafeNestDnsVpnService.updateDowntimeEnforcement(status)
+                }
             }
         }
         viewModelScope.launch {
@@ -560,6 +594,8 @@ class SafeNestViewModel(
                     com.example.engine.DnsVerdict.BLOCKED_CUSTOM -> R.string.dns_reason_custom
                     com.example.engine.DnsVerdict.BLOCKED_CATEGORY_LIMIT -> R.string.dns_reason_category_limit
                     com.example.engine.DnsVerdict.BLOCKED_FOCUS_MODE -> R.string.dns_reason_focus_mode
+                    com.example.engine.DnsVerdict.BLOCKED_BLOCKED_APP -> R.string.dns_reason_blocked_app
+                    com.example.engine.DnsVerdict.BLOCKED_DOWNTIME -> R.string.dns_reason_downtime
                     com.example.engine.DnsVerdict.BLOCKED_ADULT -> R.string.dns_reason_adult
                     com.example.engine.DnsVerdict.BLOCKED_GAMBLING -> R.string.dns_reason_gambling
                     com.example.engine.DnsVerdict.BLOCKED_MALWARE -> R.string.dns_reason_malware
@@ -955,7 +991,7 @@ class SafeNestViewModel(
                     contextFlags = currentPromptContextFlags()
                 )
             }.onFailure { err ->
-                _bannerMessage.value = err.message ?: appContext.getString(R.string.banner_child_add_failed)
+                _bannerMessage.value = localizedErrorMessage(err, R.string.banner_child_add_failed)
                 trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "add_child")
             }
         }
@@ -997,7 +1033,7 @@ class SafeNestViewModel(
                     }
                 }
                 .onFailure { err ->
-                    _bannerMessage.value = err.message ?: appContext.getString(R.string.banner_child_profile_update_failed)
+                    _bannerMessage.value = localizedErrorMessage(err, R.string.banner_child_profile_update_failed)
                     trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "update_child_profile")
                 }
         }
@@ -1015,7 +1051,7 @@ class SafeNestViewModel(
                     )
                 }
                 .onFailure { err ->
-                    _bannerMessage.value = err.message ?: appContext.getString(R.string.banner_rule_update_failed)
+                    _bannerMessage.value = localizedErrorMessage(err, R.string.banner_rule_update_failed)
                     trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "apply_age_preset")
                 }
         }
@@ -1042,23 +1078,39 @@ class SafeNestViewModel(
                     _bannerMessage.value = appContext.getString(R.string.banner_child_removed, child.name)
                 }
                 .onFailure {
-                    _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_child_remove_failed)
+                    _bannerMessage.value = localizedErrorMessage(it, R.string.banner_child_remove_failed)
                 }
         }
     }
 
     fun updateRuleField(child: ChildProfile, key: String, value: Any) {
+        if (key == "downtimePaused" && value is Boolean) {
+            val status = DowntimeEnforcementEngine.evaluate(
+                rules = localFilterSnapshot.value.copy(downtimePaused = value),
+                minuteOfDay = _currentMinuteOfDay.value
+            )
+            SafeNestDnsVpnService.updateDowntimeEnforcement(status)
+            viewModelScope.launch {
+                localPinStore.setDowntimePaused(value)
+            }
+        }
         viewModelScope.launch {
             repository.updateChildRules(currentUserId, child.id, mapOf(key to value))
                 .onFailure {
-                    _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_rule_update_failed)
+                    _bannerMessage.value = localizedErrorMessage(it, R.string.banner_rule_update_failed)
                     trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "rule_$key")
                 }
         }
     }
 
     fun updateBedtime(child: ChildProfile, start: String, end: String) {
+        val status = DowntimeEnforcementEngine.evaluate(
+            rules = localFilterSnapshot.value.copy(bedtimeStart = start, bedtimeEnd = end),
+            minuteOfDay = _currentMinuteOfDay.value
+        )
+        SafeNestDnsVpnService.updateDowntimeEnforcement(status)
         viewModelScope.launch {
+            localPinStore.setBedtimeWindow(start, end)
             repository.updateChildRules(
                 currentUserId,
                 child.id,
@@ -1070,9 +1122,20 @@ class SafeNestViewModel(
                     contextFlags = currentPromptContextFlags()
                 )
             }.onFailure {
-                _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_bedtime_failed)
+                _bannerMessage.value = localizedErrorMessage(it, R.string.banner_bedtime_failed)
                 trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "update_bedtime")
             }
+        }
+    }
+
+    fun setBedtimeEnforcementEnabled(enabled: Boolean) {
+        val status = DowntimeEnforcementEngine.evaluate(
+            rules = localFilterSnapshot.value.copy(bedtimeEnforcementEnabled = enabled),
+            minuteOfDay = _currentMinuteOfDay.value
+        )
+        SafeNestDnsVpnService.updateDowntimeEnforcement(status)
+        viewModelScope.launch {
+            localPinStore.setBedtimeEnforcementEnabled(enabled)
         }
     }
 
@@ -1135,7 +1198,7 @@ class SafeNestViewModel(
                     child.name
                 )
             }.onFailure {
-                _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_rule_update_failed)
+                _bannerMessage.value = localizedErrorMessage(it, R.string.banner_rule_update_failed)
             }
         }
     }
@@ -1210,7 +1273,7 @@ class SafeNestViewModel(
                     child.name
                 )
             }.onFailure {
-                _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_rule_update_failed)
+                _bannerMessage.value = localizedErrorMessage(it, R.string.banner_rule_update_failed)
             }
         }
     }
@@ -1308,7 +1371,7 @@ class SafeNestViewModel(
                             child.name
                         )
                     }.onFailure {
-                        _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_rule_update_failed)
+                        _bannerMessage.value = localizedErrorMessage(it, R.string.banner_rule_update_failed)
                     }
                 }
                 ParentRequestType.SITE_UNBLOCK -> {
@@ -1416,7 +1479,7 @@ class SafeNestViewModel(
                     contextFlags = currentPromptContextFlags()
                 )
             }.onFailure {
-                _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_bedtime_failed)
+                _bannerMessage.value = localizedErrorMessage(it, R.string.banner_bedtime_failed)
             }
         }
     }
@@ -1532,13 +1595,17 @@ class SafeNestViewModel(
         SafeNestDnsVpnService.testDomainAgainstInMemoryBlocklist(rawDomain)
 
     fun evaluateWebsiteWithLocalDns(rawDomain: String): DnsEvaluation {
+        val activeStatus = downtimeStatus.value
         val result = LocalDnsFilterEngine.evaluateDomain(
             rawDomain = rawDomain,
             rules = localFilterSnapshot.value,
             customBlocklist = SafeNestDnsVpnService.getCustomBlocklist(),
             categoryLimitBlocklist = SafeNestDnsVpnService.getCategoryLimitBlocklist(),
             focusBlocklist = SafeNestDnsVpnService.getFocusBlocklist(),
-            allowlist = SafeNestDnsVpnService.getAllowlist()
+            allowlist = SafeNestDnsVpnService.getAllowlist(),
+            blockedAppBlocklist = SafeNestDnsVpnService.getBlockedAppBlocklist(),
+            downtimeActive = activeStatus.isDowntimeActive,
+            downtimeReason = activeStatus.reason
         )
         if (rawDomain.trim().isNotEmpty()) {
             eventTracker.trackEvent(
@@ -1705,6 +1772,11 @@ class SafeNestViewModel(
             }
             current + packageName
         }
+        val patterns = DowntimeEnforcementEngine.patternsForBlockedPackages(updated)
+        SafeNestDnsVpnService.updateBlockedAppEnforcement(patterns)
+        viewModelScope.launch {
+            localPinStore.saveBlockedAppPackages(updated.toSet())
+        }
         updateRuleField(child, "blockedAppPackages", updated)
     }
 
@@ -1720,7 +1792,7 @@ class SafeNestViewModel(
                     }
                 }
                 .onFailure {
-                    _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_alert_update_failed)
+                    _bannerMessage.value = localizedErrorMessage(it, R.string.banner_alert_update_failed)
                     trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "ack_alert")
                 }
         }
@@ -1746,7 +1818,7 @@ class SafeNestViewModel(
                     )
                 }
                 .onFailure {
-                    _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_alerts_update_failed)
+                    _bannerMessage.value = localizedErrorMessage(it, R.string.banner_alerts_update_failed)
                     trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "ack_all_alerts")
                 }
         }
@@ -1756,7 +1828,7 @@ class SafeNestViewModel(
         viewModelScope.launch {
             repository.deleteAlert(currentUserId, alert.id)
                 .onFailure {
-                    _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_alert_delete_failed)
+                    _bannerMessage.value = localizedErrorMessage(it, R.string.banner_alert_delete_failed)
                 }
         }
     }
@@ -1773,7 +1845,7 @@ class SafeNestViewModel(
                     _bannerMessage.value = appContext.getString(R.string.banner_alerts_cleared_reviewed, deleted)
                 }
                 .onFailure {
-                    _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_alert_delete_failed)
+                    _bannerMessage.value = localizedErrorMessage(it, R.string.banner_alert_delete_failed)
                 }
         }
     }
@@ -1871,7 +1943,7 @@ class SafeNestViewModel(
 
                 val syncError = summaryResult.exceptionOrNull() ?: telemetryResult.exceptionOrNull()
                 if (syncError != null) {
-                    _bannerMessage.value = syncError.message ?: appContext.getString(R.string.banner_usage_sync_failed)
+                    _bannerMessage.value = localizedErrorMessage(syncError, R.string.banner_usage_sync_failed)
                     trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "usage_sync")
                     return@launch
                 }
@@ -1936,7 +2008,7 @@ class SafeNestViewModel(
             ).onSuccess {
                 _bannerMessage.value = appContext.getString(R.string.banner_lab_alert_saved, child.name)
             }.onFailure {
-                _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_lab_alert_failed)
+                _bannerMessage.value = localizedErrorMessage(it, R.string.banner_lab_alert_failed)
             }
         }
     }
@@ -1958,12 +2030,16 @@ class SafeNestViewModel(
                 customBlockedDomains = customBlockedDomains.value.toSet()
             )
         }
+        val activeStatus = downtimeStatus.value
         _labDnsResult.value = LocalDnsFilterEngine.evaluateDomain(
             rawDomain = domainInput,
             rules = rules,
             categoryLimitBlocklist = SafeNestDnsVpnService.getCategoryLimitBlocklist(),
             focusBlocklist = SafeNestDnsVpnService.getFocusBlocklist(),
-            allowlist = SafeNestDnsVpnService.getAllowlist()
+            allowlist = SafeNestDnsVpnService.getAllowlist(),
+            blockedAppBlocklist = SafeNestDnsVpnService.getBlockedAppBlocklist(),
+            downtimeActive = activeStatus.isDowntimeActive,
+            downtimeReason = activeStatus.reason
         )
         eventTracker.trackEvent(
             event = AppEventName.DNS_LAB_TEST_RUN,
@@ -1993,7 +2069,7 @@ class SafeNestViewModel(
                     )
                 }
                 .onFailure {
-                    _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_pin_save_failed)
+                    _bannerMessage.value = localizedErrorMessage(it, R.string.banner_pin_save_failed)
                     trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "save_pin")
                 }
         }
@@ -2028,7 +2104,7 @@ class SafeNestViewModel(
                     )
                 }
             }.onFailure {
-                _bannerMessage.value = it.message ?: appContext.getString(R.string.banner_child_mode_failed)
+                _bannerMessage.value = localizedErrorMessage(it, R.string.banner_child_mode_failed)
                 trackFrictionEvent(AppEventName.ACTION_ERROR_OCCURRED, "child_mode")
             }
         }
@@ -2045,6 +2121,10 @@ class SafeNestViewModel(
         SafeNestDnsVpnService.updateUpstreamProvider(UpstreamDnsProvider.CLOUDFLARE_FAMILY)
         SafeNestDnsVpnService.updateCategoryLimitEnforcement(emptySet(), emptySet())
         SafeNestDnsVpnService.updateFocusModeEnforcement(false, emptySet())
+        SafeNestDnsVpnService.updateDowntimeEnforcement(DowntimeStatus())
+        SafeNestDnsVpnService.updateBlockedAppEnforcement(emptySet())
+        _alertedExceededCategories.clear()
+        _selectedChildId.value = null
         localPinStore.clearSessionState()
     }
 
@@ -2296,7 +2376,7 @@ class SafeNestViewModel(
         val childAlerts = if (child != null) allAlerts.filter { it.childId == child.id } else allAlerts
         val unreviewed = childAlerts.filter { !it.acknowledged }
         return AiChildContext(
-            childName = child?.name?.ifBlank { null } ?: appContext.getString(R.string.default_child_name),
+            childName = child?.name?.ifBlank { null } ?: appContext.getString(R.string.child_default_name),
             childAge = (child?.age ?: 10L).toInt().coerceIn(4, 18),
             dailyLimitMinutes = (child?.dailyLimitMin ?: 120L).toInt().coerceAtLeast(15),
             todayScreenMinutes = (child?.todayScreenTimeMin ?: 0L).toInt().coerceAtLeast(0),
@@ -2352,7 +2432,25 @@ class SafeNestViewModel(
         if (firestoreError == null && error is CancellationException) throw error
         val rootError = firestoreError ?: error
         Log.w(TAG, "Error observing $label", rootError)
-        return UiState.Error(rootError.message ?: appContext.getString(R.string.error_load_failed, label))
+        val fallback = appContext.getString(R.string.error_load_failed, label)
+        return UiState.Error(mapKnownErrorMessage(rootError) ?: fallback)
+    }
+
+    private fun localizedErrorMessage(error: Throwable, @StringRes fallbackRes: Int): String {
+        Log.w(TAG, "Action error", error)
+        return mapKnownErrorMessage(error) ?: appContext.getString(fallbackRes)
+    }
+
+    private fun mapKnownErrorMessage(error: Throwable): String? {
+        val raw = error.message.orEmpty()
+        return when {
+            raw.contains("signed in", ignoreCase = true) ||
+                raw.contains("cross-user", ignoreCase = true) ->
+                appContext.getString(R.string.error_auth_required)
+            raw.contains("Cloud Firestore is disabled", ignoreCase = true) ->
+                appContext.getString(R.string.error_firestore_unavailable)
+            else -> null
+        }
     }
 
     override fun onCleared() {

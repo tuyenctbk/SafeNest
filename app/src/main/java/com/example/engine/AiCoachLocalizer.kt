@@ -25,7 +25,7 @@ enum class RiskCatalogCategory {
 
 /**
  * Pure-Kotlin localization abstraction for [ParentAiCoachEngine] so that:
- * - Android runtime uses [AndroidAiCoachLocalizer] backed by `R.string.*` across all 21 supported locales.
+ * - Android runtime uses [AndroidAiCoachLocalizer] backed by `R.string.*` across all 30 supported locales.
  * - Pure-JVM unit tests use [DefaultEnglishAiCoachLocalizer] without requiring an Android Context.
  */
 interface AiCoachLocalizer {
@@ -420,6 +420,8 @@ class AndroidAiCoachLocalizer(
         DnsVerdict.BLOCKED_CUSTOM -> context.getString(R.string.dns_reason_custom)
         DnsVerdict.BLOCKED_CATEGORY_LIMIT -> context.getString(R.string.dns_reason_category_limit)
         DnsVerdict.BLOCKED_FOCUS_MODE -> context.getString(R.string.dns_reason_focus_mode)
+        DnsVerdict.BLOCKED_BLOCKED_APP -> context.getString(R.string.dns_reason_blocked_app)
+        DnsVerdict.BLOCKED_DOWNTIME -> context.getString(R.string.dns_reason_downtime)
         DnsVerdict.BLOCKED_ADULT -> context.getString(R.string.dns_reason_adult)
         DnsVerdict.BLOCKED_GAMBLING -> context.getString(R.string.dns_reason_gambling)
         DnsVerdict.BLOCKED_MALWARE -> context.getString(R.string.dns_reason_malware)

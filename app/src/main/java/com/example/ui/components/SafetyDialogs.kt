@@ -40,8 +40,10 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PauseCircle
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LockOpen
@@ -85,11 +87,14 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.AvatarTone
 import com.example.data.ChildProfile
+import com.example.engine.DowntimeStatus
 import com.example.ui.theme.AvatarAmber
 import com.example.ui.theme.AvatarCoral
 import com.example.ui.theme.AvatarIndigo
 import com.example.ui.theme.AvatarSage
 import com.example.ui.theme.AvatarTeal
+import com.example.ui.theme.HeroBedtimeEnd
+import com.example.ui.theme.HeroBedtimeStart
 import com.example.ui.theme.HeroCrimsonEnd
 import com.example.ui.theme.HeroCrimsonStart
 import com.example.ui.theme.HeroEmeraldEnd
@@ -269,7 +274,7 @@ fun AddChildDialog(
                         value = bedtimeStart,
                         onValueChange = { bedtimeStart = it.take(5) },
                         label = { Text(stringResource(R.string.dialog_bedtime_label)) },
-                        placeholder = { Text("21:30") },
+                        placeholder = { Text(stringResource(R.string.default_bedtime_start)) },
                         isError = !startValid,
                         supportingText = if (!startValid) {
                             { Text(stringResource(R.string.dialog_time_format_error)) }
@@ -282,7 +287,7 @@ fun AddChildDialog(
                         value = bedtimeEnd,
                         onValueChange = { bedtimeEnd = it.take(5) },
                         label = { Text(stringResource(R.string.dialog_wakeup_label)) },
-                        placeholder = { Text("06:30") },
+                        placeholder = { Text(stringResource(R.string.default_bedtime_end)) },
                         isError = !endValid,
                         supportingText = if (!endValid) {
                             { Text(stringResource(R.string.dialog_time_format_error)) }
@@ -536,6 +541,7 @@ fun ParentPinDialog(
 fun ChildGuardModeScreen(
     activeChild: ChildProfile?,
     vpnRunning: Boolean,
+    downtimeStatus: DowntimeStatus = DowntimeStatus(),
     choresSnapshot: com.example.engine.ChildChoresSnapshot? = null,
     onMarkChoreDone: (com.example.engine.DailyChoreItem) -> Unit = {},
     requestsSnapshot: com.example.engine.ChildRequestsSnapshot? = null,
@@ -549,7 +555,9 @@ fun ChildGuardModeScreen(
         onRequestParentUnlock()
     }
 
-    val paused = activeChild?.downtimePaused == true
+    val isManualPaused = activeChild?.downtimePaused == true || downtimeStatus.manualPaused
+    val isBedtimeLocked = !isManualPaused && downtimeStatus.bedtimeEnabled && downtimeStatus.bedtimeActive
+    val isLocked = isManualPaused || isBedtimeLocked
     val childName = activeChild?.name ?: stringResource(R.string.child_default_name)
     val limitMin = activeChild?.dailyLimitMin ?: 120L
     val usedMin = activeChild?.todayScreenTimeMin ?: 0L
@@ -568,14 +576,18 @@ fun ChildGuardModeScreen(
 
     val remainingFraction = (remaining.toFloat() / limitMin.coerceAtLeast(1L).toFloat()).coerceIn(0f, 1f)
     val animatedRing by animateFloatAsState(
-        targetValue = if (paused) 0f else remainingFraction,
+        targetValue = if (isLocked) 0f else remainingFraction,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioLowBouncy,
             stiffness = Spring.StiffnessLow
         ),
         label = "guardAllowanceRing"
     )
-    val ringColor = if (paused) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+    val ringColor = when {
+        isManualPaused -> MaterialTheme.colorScheme.error
+        isBedtimeLocked -> AvatarIndigo
+        else -> MaterialTheme.colorScheme.primary
+    }
     val ringTrackColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
 
     Box(
@@ -583,10 +595,10 @@ fun ChildGuardModeScreen(
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    colors = if (paused) {
-                        listOf(HeroCrimsonStart, HeroCrimsonEnd, MaterialTheme.colorScheme.background)
-                    } else {
-                        listOf(HeroEmeraldStart, HeroEmeraldEnd, MaterialTheme.colorScheme.background)
+                    colors = when {
+                        isManualPaused -> listOf(HeroCrimsonStart, HeroCrimsonEnd, MaterialTheme.colorScheme.background)
+                        isBedtimeLocked -> listOf(HeroBedtimeStart, HeroBedtimeEnd, MaterialTheme.colorScheme.background)
+                        else -> listOf(HeroEmeraldStart, HeroEmeraldEnd, MaterialTheme.colorScheme.background)
                     }
                 )
             )
@@ -637,13 +649,20 @@ fun ChildGuardModeScreen(
                             .size(74.dp)
                             .clip(CircleShape)
                             .background(
-                                if (paused) MaterialTheme.colorScheme.errorContainer
-                                else MaterialTheme.colorScheme.primaryContainer
+                                when {
+                                    isManualPaused -> MaterialTheme.colorScheme.errorContainer
+                                    isBedtimeLocked -> AvatarIndigo.copy(alpha = 0.16f)
+                                    else -> MaterialTheme.colorScheme.primaryContainer
+                                }
                             ),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Shield,
+                            imageVector = when {
+                                isManualPaused -> Icons.Filled.PauseCircle
+                                isBedtimeLocked -> Icons.Filled.Bedtime
+                                else -> Icons.Filled.Shield
+                            },
                             contentDescription = stringResource(R.string.child_guard_active_cd),
                             tint = ringColor,
                             modifier = Modifier.size(38.dp)
@@ -652,21 +671,50 @@ fun ChildGuardModeScreen(
                 }
 
                 Text(
-                    text = stringResource(if (paused) R.string.child_guard_paused_title else R.string.child_guard_active_title),
+                    text = stringResource(
+                        when {
+                            isManualPaused -> R.string.child_guard_paused_title
+                            isBedtimeLocked -> R.string.child_guard_bedtime_title
+                            else -> R.string.child_guard_active_title
+                        }
+                    ),
                     style = MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center
                 )
 
                 Text(
-                    text = if (paused) {
-                        stringResource(R.string.child_guard_paused_body, childName)
-                    } else {
-                        stringResource(R.string.child_guard_active_body, childName)
+                    text = when {
+                        isManualPaused -> stringResource(R.string.child_guard_paused_body, childName)
+                        isBedtimeLocked -> stringResource(
+                            R.string.child_guard_bedtime_body,
+                            childName,
+                            downtimeStatus.bedtimeEnd
+                        )
+                        else -> stringResource(R.string.child_guard_active_body, childName)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
+
+                if (isLocked && vpnRunning && downtimeStatus.allowlistCount > 0) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = stringResource(
+                                R.string.child_guard_allowlist_open_note,
+                                downtimeStatus.allowlistCount
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        )
+                    }
+                }
 
                 Surface(
                     shape = RoundedCornerShape(16.dp),

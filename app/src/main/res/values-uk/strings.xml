@@ -37,7 +37,6 @@
     <string name="auth_err_generic">Помилка входу. Перевірте з\'єднання та спробуйте знову.</string>
     <string name="parent_default_name">Батько/Мати</string>
     <string name="child_default_name">Дитина</string>
-    <string name="default_device_model">Пристрій Android</string>
     <string name="default_phone_model">Телефон Android</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">Відновити</string>
     <string name="status_paused">На паузі</string>
     <string name="status_active">Активно</string>
+    <string name="status_bedtime">Час сну</string>
     <string name="battery_cd">Батарея</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d хв</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">Перевірено</string>
     <string name="dns_metric_blocked">Блок 0.0.0.0</string>
     <string name="dns_metric_custom_rules">Власні правила</string>
-    <string name="dns_add_domain_title">Додати власний домен до списку блокування</string>
     <string name="dns_add_domain_synced">Миттєво в пам\'яті та синхронізовано з %1$s</string>
     <string name="dns_add_domain_local">Миттєво застосовано до списку блокування порту 53 у пам\'яті</string>
-    <string name="dns_domain_input_label">Домен (напр. ads.example.com)</string>
     <string name="dns_clear_input_cd">Очистити поле домену</string>
     <string name="dns_block_button">Блок</string>
     <string name="dns_block_cd">Заблокувати домен</string>
     <string name="dns_quick_add">Швидке додавання</string>
     <string name="dns_blocklist_title">Список блокування в пам\'яті (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Автоматично включає всі піддомени</string>
     <string name="dns_clear_all">Очистити</string>
     <string name="dns_clear_all_cd">Очистити всі домени</string>
     <string name="dns_filter_blocklist_label">Фільтр списку</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">Заблоковано</string>
     <string name="dns_status_allowed">Дозволено</string>
     <string name="dns_log_sinkholed">%1$s • Заблоковано</string>
-    <string name="dns_log_forwarded">%1$s • Переслано на 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Переслано (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Правила та розклади</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">Локальний щит і лабораторія</string>
     <string name="shield_vpn_title">Локальний DNS VPN-щит</string>
-    <string name="shield_vpn_active_sub">Активний • Лише DNS-тунель 10.0.0.1 (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Активний • Локальний DNS-тунель 10.0.0.1</string>
     <string name="shield_vpn_stopped_sub">Зупинено • Нульові витрати на сервер</string>
     <string name="action_start">Старт</string>
     <string name="action_stop">Стоп</string>
@@ -263,9 +260,9 @@
     <string name="vpn_disclosure_title">Повідомлення про локальний DNS VPN</string>
     <string name="vpn_disclosure_body">SafeNest використовує Android VpnService локально на цьому пристрої для перевірки DNS-запитів (порт 53) і блокування сайтів 18+, азартних ігор, шкідливих або заблокованих батьками ресурсів.
 
-• Безпечне розв\'язання: Дозволені запити пересилаються до Cloudflare Family DNS (1.1.1.3 / 1.0.0.3).
-• Журнали безпеки: Заблоковані домени та мітки часу записуються в журнал безпеки батьків і синхронізуються з обліковим записом SafeNest.
-• Без переспрямування веб-трафіку: SafeNest ніколи не перехоплює та не переспрямовує ваш інтернет-трафік через віддалений VPN-сервер.</string>
+• Безпечні запити: Дозволені запити надсилаються на обраний сімейний DNS (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield або Quad9).
+• Журнали безпеки: Заблоковані домени зберігаються у батьківському журналі та синхронізуються з обліковим записом.
+• Без перенаправлення веб-трафіку: SafeNest ніколи не передає ваш веб-трафік через віддалений VPN-тунель.</string>
     <string name="vpn_disclosure_confirm">Увімкнути DNS-щит</string>
     <string name="usage_disclosure_title">Повідомлення про доступ до статистики</string>
     <string name="usage_disclosure_body">SafeNest використовує доступ до статистики для підрахунку денного часу в застосунках і локального виявлення аномалій звичок. Зведення синхронізуються лише з вашим батьківським акаунтом.</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">Введіть 4-значний батьківський PIN, щоб повернутися до панелі керування.</string>
     <string name="pin_unlock_confirm">Розблокувати</string>
     <string name="pin_incorrect_error">Неправильний 4-значний PIN. Спробуйте ще раз.</string>
-    <string name="child_guard_mode">Режим захисту дитини</string>
     <string name="parent_mode">Режим батьків</string>
     <string name="child_guard_active_cd">Захист дитини активний</string>
     <string name="child_guard_paused_title">Пристрій призупинено батьками</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">Виберіть або додайте профіль дитини для перегляду аналітики екранного часу.</string>
     <string name="insights_range_today">Сьогодні</string>
     <string name="insights_range_7days">7 днів</string>
-    <string name="insights_duration_hm">%1$dг %2$dхв</string>
     <string name="insights_donut_chart_cd">Розподіл екранного часу за категоріями застосунків</string>
     <string name="insights_stacked_bar_cd">Щоденний екранний час за 7 днів за категоріями</string>
     <string name="insights_percent_of_total">%1$d%% від загального</string>
@@ -669,7 +664,6 @@
     <string name="banner_auto_prompts_paused">Автопідказки призупинено (критичні оновлення безпеки залишаються активними).</string>
     <string name="banner_event_log_cleared">Локальний журнал подій очищено.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Дитина</string>
     <string name="action_save">Зберегти</string>
     <string name="event_ai_coach_query">Поставлено запитання ШІ-наставнику для батьків</string>
     <string name="event_ai_risk_check">Виконано ШІ-перевірку ризиків безпеки</string>
@@ -684,7 +678,6 @@
     <string name="ai_coach_privacy_pii_note">Ел. пошта, телефони, OTP-коди та ніки приховуються локально</string>
     <string name="ai_coach_plan_button">План ШІ</string>
     <string name="ai_coach_daily_budget_counter">Хмарних запитів сьогодні: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Авторезерв УВІМК.</string>
     <string name="ai_coach_origin_on_device">Локально безкоштовно</string>
     <string name="ai_coach_origin_cloud_byok">Хмара BYOK</string>
     <string name="ai_coach_origin_fallback">Локальний резерв (%1$s)</string>
@@ -810,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Цей домен збігається з активним правилом блокування SafeNest (%1$s) і буде зупинений локально під час роботи DNS-щита.</string>
     <string name="ai_risk_dns_tip">Переконайтеся, що VPN локального DNS-щита увімкнено, і обговоріть, чому небезпечні сайти фільтруються.</string>
     <string name="ai_risk_catalog_headline">Помітний профіль ризику для %1$d років</string>
-    <string name="ai_risk_screenshot_explanation">У 100%% безкоштовному локальному режимі SafeNest аналізує вставлений текст, URL, сленг і назви застосунків на пристрої без завантаження зображень. Додайте BYOK Gemini у налаштуваннях ШІ для прямого читання скріншотів.</string>
+    <string name="ai_risk_screenshot_explanation">У 100% безкоштовному локальному режимі SafeNest аналізує вставлений текст, URL, сленг і назви застосунків на пристрої без завантаження зображень. Додайте BYOK Gemini у налаштуваннях ШІ для прямого читання скріншотів.</string>
     <string name="ai_risk_screenshot_tip">Введіть підозріле повідомлення, нік чи URL зі скріншота вище для миттєвої офлайн-оцінки ризику.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s не спрацював на сигнатури контенту для дорослих, азартних ігор, шкідливого ПЗ чи шахрайства в локальному рушії SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Локально не виявлено ключових слів булінгу, грумінгу, самопошкодження чи шахрайства.</string>
@@ -865,7 +858,6 @@
     <string name="vpn_session_name">Локальний DNS-проксі SafeNest</string>
     <string name="auth_continue_local_device">Продовжити приватно на пристрої</string>
     <string name="auth_local_device_hint" formatted="false">Без акаунта • 100% локальний DNS, правила та ШІ-захист</string>
-    <string name="auth_local_mode_badge">Локальний приватний режим</string>
     <string name="auth_switch_account_mode">Змінити акаунт / режим</string>
     <string name="shield_privacy_policy_button">Переглянути політику конфіденційності</string>
     <string name="banner_privacy_policy_note" formatted="false">100% локальний DNS і ШІ-захист • Без реклами • Без продажу даних.</string>
@@ -1103,4 +1095,37 @@
     <string name="chores_icon_school">Навчання</string>
     <string name="chores_icon_dining">Їжа</string>
     <string name="chores_icon_star">Загальне</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Увійдіть через Google або виберіть локальний режим, щоб продовжити.</string>
+    <string name="error_firestore_unavailable">Хмарна синхронізація зараз недоступна.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Правило домену заблокованого додатка</string>
+    <string name="dns_reason_downtime">Активна пауза або нічний режим</string>
+    <string name="downtime_banner_pause_badge">На паузі</string>
+    <string name="downtime_banner_pause_title">Інтернет на паузі</string>
+    <string name="downtime_banner_bedtime_title">Нічне блокування активне</string>
+    <string name="downtime_banner_enforced_body">Весь інтернет заблоковано, крім %1$d дозволеного сайту(ів).</string>
+    <string name="downtime_banner_bedtime_enforced_body">Лишилося %1$d хв. Відкрито лише %2$d дозволених сайтів.</string>
+    <string name="downtime_banner_vpn_needed_body">Увімкніть DNS-щит для блокування мережі зі збереженням дозволених сайтів.</string>
+    <string name="downtime_manage_bedtime">Час сну</string>
+    <string name="downtime_allowlist_cta">Дозволені (%1$d)</string>
+    <string name="dns_app_rules_active_title">DNS-правила заблокованих додатків</string>
+    <string name="dns_app_rules_active_body">%1$d заблок. додатк. застосовують %2$d DNS-правил</string>
+    <string name="dns_pause_bedtime_lock_btn">Вимкнути нічне блокування</string>
+    <string name="controls_bedtime_active_pill">Активно в DNS-щиті</string>
+    <string name="controls_bedtime_window_pill">У часі сну</string>
+    <string name="rule_bedtime_dns_title">Застосовувати час сну в DNS-щиті</string>
+    <string name="rule_bedtime_dns_sub">Блокує інтернет уночі, крім завжди дозволених сайтів</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Блок (Пауза/Сон)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Правило додатка (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Заблок. додаток</string>
+    <string name="blocked_sites_app_rule_desc">Автоматично заблоковано обмеженнями додатків</string>
+    <string name="shield_downtime_bedtime_chip">Нічний режим активний</string>
+    <string name="shield_downtime_paused_chip">Інтернет на паузі</string>
+    <string name="shield_app_rules_chip">Правила додатків: %1$d</string>
+    <string name="child_guard_bedtime_title">Нічний режим активний</string>
+    <string name="child_guard_bedtime_body">Час відпочивати, %1$s. Інтернет заблоковано до %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d навчальний сайт(и) зі списку дозволених відкрито.</string>
 </resources>

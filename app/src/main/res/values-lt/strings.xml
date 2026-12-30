@@ -23,7 +23,6 @@
     <string name="auth_signing_in">Prisijungiama su Google…</string>
     <string name="auth_continue_local_device">Tęsti privačiai įrenginyje</string>
     <string name="auth_local_device_hint" formatted="false">Paskyra nereikalinga • 100% DNS, taisyklės ir DI sauga įrenginyje</string>
-    <string name="auth_local_mode_badge">Privatus įrenginio režimas</string>
     <string name="auth_switch_account_mode">Keisti paskyrą / režimą</string>
     <string name="shield_privacy_policy_button">Žiūrėti privatumo politiką</string>
     <string name="banner_privacy_policy_note" formatted="false">100% DNS ir DI sauga įrenginyje • Be reklamų • Be duomenų pardavimo.</string>
@@ -43,7 +42,6 @@
     <string name="auth_err_generic">Prisijungti nepavyko. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="parent_default_name">Tėvai</string>
     <string name="child_default_name">Vaikas</string>
-    <string name="default_device_model">Android įrenginys</string>
     <string name="default_phone_model">Android telefonas</string>
 
     <!-- Navigation & Top Bar -->
@@ -81,6 +79,7 @@
     <string name="resume_device">Tęsti</string>
     <string name="status_paused">Pristabdyta</string>
     <string name="status_active">Aktyvus</string>
+    <string name="status_bedtime">Miego laikas</string>
     <string name="battery_cd">Baterija</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d min</string>
@@ -115,16 +114,13 @@
     <string name="dns_metric_inspected">Patikrinta</string>
     <string name="dns_metric_blocked">Užblokuota</string>
     <string name="dns_metric_custom_rules">Pasirinktinės taisyklės</string>
-    <string name="dns_add_domain_title">Pridėti domeną į blokavimo sąrašą</string>
     <string name="dns_add_domain_synced">Pritaikyta iškart atmintyje ir sinchronizuota su %1$s</string>
     <string name="dns_add_domain_local">Įsigalioja iš karto šiame įrenginyje</string>
-    <string name="dns_domain_input_label">Domenas (pvz., ads.example.com)</string>
     <string name="dns_clear_input_cd">Išvalyti domeno įvestį</string>
     <string name="dns_block_button">Blokuoti</string>
     <string name="dns_block_cd">Blokuoti domeną</string>
     <string name="dns_quick_add">Greitas pridėjimas</string>
     <string name="dns_blocklist_title">Atminties blokavimo sąrašas (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Automatiškai įtraukia visus subdomenus</string>
     <string name="dns_clear_all">Išvalyti</string>
     <string name="dns_clear_all_cd">Išvalyti visus domenus</string>
     <string name="dns_filter_blocklist_label">Filtruoti sąrašą</string>
@@ -138,7 +134,7 @@
     <string name="dns_status_blocked">Užblokuota</string>
     <string name="dns_status_allowed">Leidžiama</string>
     <string name="dns_log_sinkholed">%1$s • Užblokuota</string>
-    <string name="dns_log_forwarded">%1$s • Persiųsta 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Nukreipta (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Taisyklės ir grafikai</string>
@@ -197,7 +193,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">Įrenginio skydas ir laboratorija</string>
     <string name="shield_vpn_title">Vietinis DNS VPN skydas</string>
-    <string name="shield_vpn_active_sub">Aktyvus • Tik 10.0.0.1 DNS tunelis (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Aktyvus • Vietinis 10.0.0.1 DNS tunelis</string>
     <string name="shield_vpn_stopped_sub">Sustabdytas • Be nuotolinių serverių išlaidų</string>
     <string name="action_start">Pradėti</string>
     <string name="action_stop">Stabdyti</string>
@@ -269,9 +265,9 @@
     <string name="vpn_disclosure_title">Vietinio DNS VPN pranešimas</string>
     <string name="vpn_disclosure_body">SafeNest naudoja Android VpnService lokaliai šiame įrenginyje, kad tikrintų DNS domenų užklausas (prievadas 53) ir blokuotų suaugusiųjų, lošimų, kenkėjiškas ar tėvų užblokuotas svetaines.
 
-• Saugios paieškos: leidžiamos užklausos nukreipiamos į Cloudflare Family DNS (1.1.1.3 / 1.0.0.3).
-• Saugos žurnalai: užblokuoti domenai ir laiko žymos įrašomi į tėvų žurnalą ir sinchronizuojami su SafeNest paskyra.
-• Jokio naršymo srauto nukreipimo: SafeNest niekada neperima ir nesiunčia jūsų naršymo srauto per nuotolinį VPN tunelį.</string>
+• Saugios užklausos: Leidžiamos užklausos nukreipiamos į jūsų pasirinktą šeimos DNS (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield arba Quad9).
+• Saugos žurnalai: Užblokuoti domenai įrašomi į tėvų saugos žurnalą ir sinchronizuojami su jūsų paskyra.
+• Jokio žiniatinklio srauto nukreipimo: SafeNest niekada nukreipia jūsų naršymo per nuotolinį VPN tunelį.</string>
     <string name="vpn_disclosure_confirm">Įjungti DNS skydą</string>
     <string name="usage_disclosure_title">Programėlių naudojimo prieigos pranešimas</string>
     <string name="usage_disclosure_body">SafeNest naudoja naudojimo prieigą dienos ekrano laikui matuoti ir įpročių anomalijoms skaičiuoti įrenginyje. Santraukos sinchronizuojamos tik su jūsų tėvų paskyra.</string>
@@ -293,7 +289,6 @@
     <string name="pin_unlock_subtitle">Įveskite 4 skaitmenų tėvų PIN, kad grįžtumėte į tėvų valdymo skydelį.</string>
     <string name="pin_unlock_confirm">Atrakinti</string>
     <string name="pin_incorrect_error">Neteisingas 4 skaitmenų PIN. Bandykite dar kartą.</string>
-    <string name="child_guard_mode">Vaiko apsaugos režimas</string>
     <string name="parent_mode">Tėvų režimas</string>
     <string name="child_guard_active_cd">Vaiko apsauga aktyvi</string>
     <string name="child_guard_paused_title">Įrenginį pristabdė tėvai</string>
@@ -432,7 +427,6 @@
     <string name="insights_no_child_selected">Pasirinkite arba pridėkite vaiko profilį, kad matytumėte ekrano laiko įžvalgas.</string>
     <string name="insights_range_today">Šiandien</string>
     <string name="insights_range_7days">7 dienos</string>
-    <string name="insights_duration_hm">%1$d val. %2$d min</string>
     <string name="insights_donut_chart_cd">Ekrano laiko pasiskirstymas pagal programėlių kategoriją</string>
     <string name="insights_stacked_bar_cd">7 dienų ekrano laikas pagal kategorijas</string>
     <string name="insights_percent_of_total">%1$d%% viso laiko</string>
@@ -677,7 +671,6 @@
     <string name="banner_auto_prompts_paused">Išmanūs pasiūlymai pristabdyti (svarbūs saugos atnaujinimai lieka aktyvūs).</string>
     <string name="banner_event_log_cleared">Vietinis įvykių žurnalas išvalytas.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Vaikas</string>
     <string name="action_save">Išsaugoti</string>
     <string name="event_ai_coach_query">Užduotas klausimas DI treneriui</string>
     <string name="event_ai_risk_check">Atlikta DI rizikos patikra</string>
@@ -692,7 +685,6 @@
     <string name="ai_coach_privacy_pii_note">El. paštai, telefonai, OTP ir vardai redaguojami lokaliai</string>
     <string name="ai_coach_plan_button">DI planas</string>
     <string name="ai_coach_daily_budget_counter">Debesijos užklausos šiandien: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Automatinis atsarginis ĮJ.</string>
     <string name="ai_coach_origin_on_device">Įrenginyje nemokamai</string>
     <string name="ai_coach_origin_cloud_byok">Debesijos BYOK</string>
     <string name="ai_coach_origin_fallback">Įrenginio atsarginis (%1$s)</string>
@@ -1107,4 +1099,37 @@
     <string name="chores_icon_school">Mokslai</string>
     <string name="chores_icon_dining">Valgis</string>
     <string name="chores_icon_star">Bendra</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Norėdami tęsti, prisijunkite per Google arba pasirinkite vietinį režimą.</string>
+    <string name="error_firestore_unavailable">Debesies sinchronizavimas šiuo metu nepasiekiamas.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Užblokuotos programos domeno taisyklė</string>
+    <string name="dns_reason_downtime">Pauzė arba miego užraktas aktyvus</string>
+    <string name="downtime_banner_pause_badge">Pristabdyta</string>
+    <string name="downtime_banner_pause_title">Internetas pristabdytas</string>
+    <string name="downtime_banner_bedtime_title">Miego užraktas aktyvus</string>
+    <string name="downtime_banner_enforced_body">Visas internetas užblokuotas, išskyrus %1$d visada leidžiamą svetainę.</string>
+    <string name="downtime_banner_bedtime_enforced_body">Liko %1$d min. Veikia tik %2$d leidžiamos svetainės.</string>
+    <string name="downtime_banner_vpn_needed_body">Įjunkite DNS skydą, kad užblokuotumėte internetą be leidžiamų svetainių.</string>
+    <string name="downtime_manage_bedtime">Miego laikas</string>
+    <string name="downtime_allowlist_cta">Leidžiamos (%1$d)</string>
+    <string name="dns_app_rules_active_title">Užblokuotų programų DNS taisyklės</string>
+    <string name="dns_app_rules_active_body">%1$d užblok. prog. taiko %2$d DNS domenų taisykles</string>
+    <string name="dns_pause_bedtime_lock_btn">Pristabdyti miego užraktą</string>
+    <string name="controls_bedtime_active_pill">Veikia per DNS skydą</string>
+    <string name="controls_bedtime_window_pill">Miego laiko lange</string>
+    <string name="rule_bedtime_dns_title">Taikyti miego laiką DNS skyde</string>
+    <string name="rule_bedtime_dns_sub">Miego metu blokuoja internetą, išskyrus leidžiamas svetaines</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Užblokuota (Pauzė/Miegas)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Programos taisyklė (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Užblokuota programa</string>
+    <string name="blocked_sites_app_rule_desc">Automatiškai užblokuota pagal programų ribojimus</string>
+    <string name="shield_downtime_bedtime_chip">Miego užraktas aktyvus</string>
+    <string name="shield_downtime_paused_chip">Internetas pristabdytas</string>
+    <string name="shield_app_rules_chip">Programų taisyklės: %1$d</string>
+    <string name="child_guard_bedtime_title">Miego užraktas aktyvus</string>
+    <string name="child_guard_bedtime_body">Laikas ilsėtis, %1$s. Internetas užrakintas iki %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d visada leidžiama mokymosi svetainė lieka atvira.</string>
 </resources>

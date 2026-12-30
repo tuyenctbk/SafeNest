@@ -20,6 +20,9 @@ import com.example.data.LocalPinStore
 import com.example.engine.CategoryTimeLimitEngine
 import com.example.engine.DnsVerdict
 import com.example.engine.DomainPatternMatch
+import com.example.engine.DowntimeEnforcementEngine
+import com.example.engine.DowntimeEnforcementReason
+import com.example.engine.DowntimeStatus
 import com.example.engine.FocusScheduleEngine
 import com.example.engine.InMemoryDomainBlocklist
 import com.example.engine.Ipv4UdpPacket
@@ -75,7 +78,12 @@ data class VpnRuntimeState(
     val categoryBlockedPatterns: List<String> = emptyList(),
     val lastCategoryCheckMs: Long = 0L,
     val focusModeEnforced: Boolean = false,
-    val focusBlockedPatterns: List<String> = emptyList()
+    val focusBlockedPatterns: List<String> = emptyList(),
+    val downtimeActive: Boolean = false,
+    val downtimeReason: DowntimeEnforcementReason = DowntimeEnforcementReason.NONE,
+    val downtimeBedtimeStart: String = "21:30",
+    val downtimeBedtimeEnd: String = "06:30",
+    val blockedAppDomainsCount: Int = 0
 )
 
 /**
@@ -119,8 +127,15 @@ class SafeNestDnsVpnService : VpnService() {
                 updateUpstreamProvider(snapshot.upstreamDnsProvider)
                 evaluateAndApplyCategoryLimits(usageChecker, snapshot)
                 applyFocusModeFromSnapshot(snapshot)
+                applyDowntimeAndBlockedApps(snapshot)
             }
         }
+    }
+
+    private fun applyDowntimeAndBlockedApps(rules: LocalFilterSnapshot) {
+        val status = DowntimeEnforcementEngine.evaluate(rules)
+        updateDowntimeEnforcement(status)
+        updateBlockedAppEnforcement(status.blockedAppPatterns)
     }
 
     private fun applyFocusModeFromSnapshot(rules: LocalFilterSnapshot) {
@@ -191,22 +206,20 @@ class SafeNestDnsVpnService : VpnService() {
                 val initial = runCatching { pinStore.getFilterSnapshot() }.getOrNull()
                 if (initial != null) {
                     applyFilterSnapshot(initial)
+                } else {
+                    evaluateAndApplyCategoryLimits(usageChecker, activeRules)
+                    applyFocusModeFromSnapshot(activeRules)
+                    applyDowntimeAndBlockedApps(activeRules)
                 }
                 runLocalDnsProxyLoop(established)
             }
             categoryMonitorJob?.cancel()
             categoryMonitorJob = serviceScope.launch {
-                val initial = runCatching { pinStore.getFilterSnapshot() }.getOrNull()
-                if (initial != null) {
-                    applyFilterSnapshot(initial)
-                } else {
-                    evaluateAndApplyCategoryLimits(usageChecker, activeRules)
-                    applyFocusModeFromSnapshot(activeRules)
-                }
                 while (isActive) {
                     delay(CATEGORY_LIMIT_POLL_MS)
                     evaluateAndApplyCategoryLimits(usageChecker, activeRules)
                     applyFocusModeFromSnapshot(activeRules)
+                    applyDowntimeAndBlockedApps(activeRules)
                 }
             }
         } catch (e: Exception) {
@@ -222,6 +235,7 @@ class SafeNestDnsVpnService : VpnService() {
         updateUpstreamProvider(snapshot.upstreamDnsProvider)
         evaluateAndApplyCategoryLimits(usageChecker, snapshot)
         applyFocusModeFromSnapshot(snapshot)
+        applyDowntimeAndBlockedApps(snapshot)
     }
 
     private fun shouldEmitBlockedAlert(domain: String, verdict: DnsVerdict, nowMs: Long): Boolean {
@@ -272,13 +286,22 @@ class SafeNestDnsVpnService : VpnService() {
                 if (focusBlocklist.size() > 0 && !activeRules.focusSession.isActiveAt(nowMs)) {
                     updateFocusModeEnforcement(active = false, patterns = emptySet())
                 }
+                val liveDowntime = DowntimeEnforcementEngine.evaluate(activeRules)
+                if (liveDowntime.isDowntimeActive != downtimeStatus.isDowntimeActive ||
+                    liveDowntime.reason != downtimeStatus.reason
+                ) {
+                    updateDowntimeEnforcement(liveDowntime)
+                }
                 val evaluation = LocalDnsFilterEngine.evaluateDomain(
                     rawDomain = question.domain,
                     rules = activeRules,
                     customBlocklist = runtimeBlocklist,
                     categoryLimitBlocklist = categoryLimitBlocklist,
                     focusBlocklist = focusBlocklist,
-                    allowlist = runtimeAllowlist
+                    allowlist = runtimeAllowlist,
+                    blockedAppBlocklist = blockedAppBlocklist,
+                    downtimeActive = liveDowntime.isDowntimeActive,
+                    downtimeReason = liveDowntime.reason
                 )
 
                 val logEntry = DnsLogEntry(
@@ -446,6 +469,10 @@ class SafeNestDnsVpnService : VpnService() {
         private val runtimeAllowlist = InMemoryDomainBlocklist()
         private val categoryLimitBlocklist = InMemoryDomainBlocklist()
         private val focusBlocklist = InMemoryDomainBlocklist()
+        private val blockedAppBlocklist = InMemoryDomainBlocklist()
+
+        @Volatile
+        private var downtimeStatus: DowntimeStatus = DowntimeStatus()
 
         @Volatile
         private var activeUpstreamProvider: UpstreamDnsProvider = UpstreamDnsProvider.CLOUDFLARE_FAMILY
@@ -526,6 +553,32 @@ class SafeNestDnsVpnService : VpnService() {
         }
 
         /**
+         * Atomically updates manual Pause & scheduled Bedtime Downtime enforcement in VpnService.
+         */
+        fun updateDowntimeEnforcement(status: DowntimeStatus) {
+            downtimeStatus = status
+            _runtimeState.update { state ->
+                state.copy(
+                    downtimeActive = status.isDowntimeActive,
+                    downtimeReason = status.reason,
+                    downtimeBedtimeStart = status.bedtimeStart,
+                    downtimeBedtimeEnd = status.bedtimeEnd
+                )
+            }
+        }
+
+        /**
+         * Atomically updates DNS domain patterns derived from toggled Blocked Apps.
+         */
+        fun updateBlockedAppEnforcement(patterns: Set<String>) {
+            blockedAppBlocklist.replaceAll(patterns)
+            val count = blockedAppBlocklist.size()
+            _runtimeState.update { state ->
+                state.copy(blockedAppDomainsCount = count)
+            }
+        }
+
+        /**
          * Adds a single domain pattern directly into the live in-memory blocklist.
          */
         fun addInMemoryPattern(rawPattern: String): String? {
@@ -547,7 +600,7 @@ class SafeNestDnsVpnService : VpnService() {
 
         /**
          * Evaluates a test domain directly against the running VpnService's live in-memory lists
-         * (Always-Allow exceptions first, then custom patterns, category-limit, and focus-mode auto-blocks).
+         * (Always-Allow exceptions first, then Pause/Bedtime downtime, custom, category-limit, focus-mode, and blocked-app auto-blocks).
          */
         fun testDomainAgainstInMemoryBlocklist(rawDomain: String): DomainPatternMatch {
             val allow = runtimeAllowlist.match(rawDomain)
@@ -559,11 +612,24 @@ class SafeNestDnsVpnService : VpnService() {
                     allowlisted = true
                 )
             }
+            if (downtimeStatus.isDowntimeActive) {
+                val patternLabel = if (downtimeStatus.reason == DowntimeEnforcementReason.BEDTIME) {
+                    "bedtime:${downtimeStatus.bedtimeStart}-${downtimeStatus.bedtimeEnd}"
+                } else {
+                    "pause:active"
+                }
+                return DomainPatternMatch(
+                    blocked = true,
+                    matchedPattern = patternLabel
+                )
+            }
             val custom = runtimeBlocklist.match(rawDomain)
             if (custom.blocked) return custom
             val category = categoryLimitBlocklist.match(rawDomain)
             if (category.blocked) return category
-            return focusBlocklist.match(rawDomain)
+            val focus = focusBlocklist.match(rawDomain)
+            if (focus.blocked) return focus
+            return blockedAppBlocklist.match(rawDomain)
         }
 
         fun getCustomBlocklist(): InMemoryDomainBlocklist = runtimeBlocklist
@@ -573,6 +639,8 @@ class SafeNestDnsVpnService : VpnService() {
         fun getCategoryLimitBlocklist(): InMemoryDomainBlocklist = categoryLimitBlocklist
 
         fun getFocusBlocklist(): InMemoryDomainBlocklist = focusBlocklist
+
+        fun getBlockedAppBlocklist(): InMemoryDomainBlocklist = blockedAppBlocklist
 
         private fun publishBlocklistSnapshot() {
             val snapshot = runtimeBlocklist.snapshotPatterns()

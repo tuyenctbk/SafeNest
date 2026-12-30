@@ -13,6 +13,8 @@ enum class DnsVerdict {
     BLOCKED_CUSTOM,
     BLOCKED_CATEGORY_LIMIT,
     BLOCKED_FOCUS_MODE,
+    BLOCKED_BLOCKED_APP,
+    BLOCKED_DOWNTIME,
     SAFESEARCH_ENFORCED
 }
 
@@ -49,7 +51,8 @@ enum class BlockedWebsiteSource {
     ADULT_SHIELD,
     GAMBLING_SHIELD,
     MALWARE_SHIELD,
-    SOCIAL_SHIELD
+    SOCIAL_SHIELD,
+    BLOCKED_APP
 }
 
 data class BlockedWebsiteEntry(
@@ -417,7 +420,8 @@ object LocalDnsFilterEngine {
     fun getActiveBlockedWebsites(
         rules: LocalFilterSnapshot,
         customBlocklist: InMemoryDomainBlocklist? = null,
-        categoryLimitBlocklist: InMemoryDomainBlocklist? = null
+        categoryLimitBlocklist: InMemoryDomainBlocklist? = null,
+        blockedAppBlocklist: InMemoryDomainBlocklist? = null
     ): List<BlockedWebsiteEntry> {
         val result = mutableListOf<BlockedWebsiteEntry>()
         val seenKeys = hashSetOf<String>()
@@ -444,6 +448,12 @@ object LocalDnsFilterEngine {
         val limitDomains = categoryLimitBlocklist?.snapshotPatterns().orEmpty()
         if (limitDomains.isNotEmpty()) {
             addEntries(limitDomains, BlockedWebsiteSource.CATEGORY_LIMIT, removable = false)
+        }
+
+        val appDomains = blockedAppBlocklist?.snapshotPatterns()?.ifEmpty { null }
+            ?: DowntimeEnforcementEngine.patternsForBlockedPackages(rules.blockedAppPackages)
+        if (appDomains.isNotEmpty()) {
+            addEntries(appDomains, BlockedWebsiteSource.BLOCKED_APP, removable = false)
         }
 
         if (rules.blockAdult) {
@@ -475,7 +485,14 @@ object LocalDnsFilterEngine {
         customBlocklist: InMemoryDomainBlocklist? = null,
         categoryLimitBlocklist: InMemoryDomainBlocklist? = null,
         focusBlocklist: InMemoryDomainBlocklist? = null,
-        allowlist: InMemoryDomainBlocklist? = null
+        allowlist: InMemoryDomainBlocklist? = null,
+        blockedAppBlocklist: InMemoryDomainBlocklist? = null,
+        downtimeActive: Boolean = rules.downtimePaused,
+        downtimeReason: DowntimeEnforcementReason = if (rules.downtimePaused) {
+            DowntimeEnforcementReason.MANUAL_PAUSE
+        } else {
+            DowntimeEnforcementReason.NONE
+        }
     ): DnsEvaluation {
         val startNs = System.nanoTime()
         val domain = InMemoryDomainBlocklist.normalizeQueryDomain(rawDomain)
@@ -484,7 +501,7 @@ object LocalDnsFilterEngine {
             return DnsEvaluation("", DnsVerdict.ALLOWED, "Empty query", 0.05)
         }
 
-        // 0. Always-Allow parent exception list (highest priority over shields, blocklist, limits, and Focus Mode)
+        // 0. Always-Allow parent exception list (highest priority over Pause, Bedtime, shields, blocklist, limits, and Focus Mode)
         val allowMatch = allowlist?.match(domain)
             ?: InMemoryDomainBlocklist(rules.allowedDomains).match(domain)
         if (allowMatch.blocked) {
@@ -494,6 +511,22 @@ object LocalDnsFilterEngine {
                 reason = "Allowed by Always-Allow exception (${allowMatch.matchedPattern ?: domain})",
                 latencyMs = elapsedMs(startNs),
                 matchedPattern = allowMatch.matchedPattern
+            )
+        }
+
+        // 0b. Manual Pause & Bedtime Downtime lock (blocks all non-Allowlisted internet domains)
+        if (downtimeActive) {
+            val reasonText = when (downtimeReason) {
+                DowntimeEnforcementReason.BEDTIME ->
+                    "Sinkholed to 0.0.0.0 — Bedtime Downtime active ($domain)"
+                DowntimeEnforcementReason.MANUAL_PAUSE, DowntimeEnforcementReason.NONE ->
+                    "Sinkholed to 0.0.0.0 — Device Pause active ($domain)"
+            }
+            return DnsEvaluation(
+                domain = domain,
+                verdict = DnsVerdict.BLOCKED_DOWNTIME,
+                reason = reasonText,
+                latencyMs = elapsedMs(startNs)
             )
         }
 
@@ -531,6 +564,20 @@ object LocalDnsFilterEngine {
                 reason = "Sinkholed to 0.0.0.0 — Focus Mode active (${focusMatch.matchedPattern ?: domain})",
                 latencyMs = elapsedMs(startNs),
                 matchedPattern = focusMatch.matchedPattern
+            )
+        }
+
+        // 1d. Toggled Blocked Apps DNS Pattern Enforcement
+        val appMatch = blockedAppBlocklist?.match(domain)
+            ?: InMemoryDomainBlocklist(DowntimeEnforcementEngine.patternsForBlockedPackages(rules.blockedAppPackages))
+                .match(domain)
+        if (appMatch.blocked) {
+            return DnsEvaluation(
+                domain = domain,
+                verdict = DnsVerdict.BLOCKED_BLOCKED_APP,
+                reason = "Sinkholed to 0.0.0.0 — Blocked App domain (${appMatch.matchedPattern ?: domain})",
+                latencyMs = elapsedMs(startNs),
+                matchedPattern = appMatch.matchedPattern
             )
         }
 

@@ -37,7 +37,6 @@
     <string name="auth_err_generic">登入失敗，請檢查網路連線後再試一次。</string>
     <string name="parent_default_name">家長</string>
     <string name="child_default_name">孩子</string>
-    <string name="default_device_model">Android 裝置</string>
     <string name="default_phone_model">Android 手機</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">恢復使用</string>
     <string name="status_paused">已暫停</string>
     <string name="status_active">運作中</string>
+    <string name="status_bedtime">就寢時間</string>
     <string name="battery_cd">電量</string>
     <string name="child_name_age">%1$s，%2$d 歲</string>
     <string name="minutes_short">%1$d 分鐘</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">已檢查</string>
     <string name="dns_metric_blocked">已封鎖 0.0.0.0</string>
     <string name="dns_metric_custom_rules">自訂規則</string>
-    <string name="dns_add_domain_title">新增自訂封鎖網域</string>
     <string name="dns_add_domain_synced">即時套用於記憶體並同步至 %1$s</string>
     <string name="dns_add_domain_local">即時套用於記憶體中的連接埠 53 封鎖清單</string>
-    <string name="dns_domain_input_label">網域（例如 ads.example.com）</string>
     <string name="dns_clear_input_cd">清除網域輸入</string>
     <string name="dns_block_button">封鎖</string>
     <string name="dns_block_cd">封鎖網域</string>
     <string name="dns_quick_add">快速新增</string>
     <string name="dns_blocklist_title">記憶體封鎖清單（%1$d）</string>
-    <string name="dns_blocklist_subtitle">自動包含所有子網域</string>
     <string name="dns_clear_all">清除</string>
     <string name="dns_clear_all_cd">清除所有網域</string>
     <string name="dns_filter_blocklist_label">篩選封鎖清單</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">已封鎖</string>
     <string name="dns_status_allowed">已允許</string>
     <string name="dns_log_sinkholed">%1$s • 已封鎖</string>
-    <string name="dns_log_forwarded">%1$s • 已轉發 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • 已轉送 (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">規則與排程</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">裝置端護盾與實驗室</string>
     <string name="shield_vpn_title">本機 DNS VPN 護盾</string>
-    <string name="shield_vpn_active_sub">運作中 • 僅 10.0.0.1 DNS 通道 (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">已啟用 • 本機 10.0.0.1 DNS 通道</string>
     <string name="shield_vpn_stopped_sub">已停止 • 零遠端伺服器成本</string>
     <string name="action_start">啟動</string>
     <string name="action_stop">停止</string>
@@ -263,9 +260,9 @@
     <string name="vpn_disclosure_title">本機 DNS VPN 說明</string>
     <string name="vpn_disclosure_body">SafeNest 在此裝置上本機使用 Android VpnService 檢查 DNS 網域請求（連接埠 53），以封鎖成人、賭博、惡意軟體或家長封鎖的網站。
 
-• 安全上游解析：允許的查詢會轉發至 Cloudflare Family DNS (1.1.1.3 / 1.0.0.3) 進行安全解析。
-• 安全日誌：封鎖的網域和時間戳記會記錄在自訂安全日誌中，並同步至您的 SafeNest 帳戶。
-• 零網頁流量路由：SafeNest 絕不會透過任何遠端 VPN 通道攔截或轉發您的網頁瀏覽流量。</string>
+• 安全查詢：允許的查詢會轉送至您選擇的家庭 DNS 解析器（Cloudflare Family、CleanBrowsing Family、OpenDNS FamilyShield 或 Quad9）。
+• 安全紀錄：封鎖的網域與時間會記在家長安全紀錄並同步至您的帳號。
+• 不轉送網頁流量：SafeNest 絕不透過任何遠端 VPN 通道擷取或轉送您的網頁瀏覽流量。</string>
     <string name="vpn_disclosure_confirm">啟用 DNS 護盾</string>
     <string name="usage_disclosure_title">應用程式使用存取權說明</string>
     <string name="usage_disclosure_body">SafeNest 使用「使用情況存取權」測量各應用程式的每日螢幕時間並於裝置端計算習慣異常。摘要僅會同步至您登入的家長帳戶。</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">輸入 4 位數家長 PIN 以返回家長儀表板。</string>
     <string name="pin_unlock_confirm">解鎖</string>
     <string name="pin_incorrect_error">4 位數 PIN 不正確，請再試一次。</string>
-    <string name="child_guard_mode">兒童守護模式</string>
     <string name="parent_mode">家長模式</string>
     <string name="child_guard_active_cd">兒童守護運作中</string>
     <string name="child_guard_paused_title">家長已暫停裝置</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">請選擇或新增孩子檔案以檢視螢幕時間洞察。</string>
     <string name="insights_range_today">今天</string>
     <string name="insights_range_7days">7 天</string>
-    <string name="insights_duration_hm">%1$d小時%2$d分</string>
     <string name="insights_donut_chart_cd">依應用程式分類的螢幕時間分佈圖</string>
     <string name="insights_stacked_bar_cd">近 7 天依應用程式分類堆疊的每日螢幕時間圖</string>
     <string name="insights_percent_of_total">佔比 %1$d%%</string>
@@ -669,7 +664,6 @@
     <string name="banner_auto_prompts_paused">已暫停自動建議（關鍵安全性更新仍會保持啟用）。</string>
     <string name="banner_event_log_cleared">本機事件日誌已清除。</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">孩子</string>
     <string name="action_save">儲存</string>
     <string name="event_ai_coach_query">向家長 AI 教練提問</string>
     <string name="event_ai_risk_check">已執行 AI 安全風險檢測</string>
@@ -684,7 +678,6 @@
     <string name="ai_coach_privacy_pii_note">電子郵件、電話、驗證碼與帳號名稱已於本機去識別化</string>
     <string name="ai_coach_plan_button">AI 方案</string>
     <string name="ai_coach_daily_budget_counter">今日雲端呼叫：%1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">自動備援已開啟</string>
     <string name="ai_coach_origin_on_device">本機免費</string>
     <string name="ai_coach_origin_cloud_byok">雲端 BYOK</string>
     <string name="ai_coach_origin_fallback">本機備援 (%1$s)</string>
@@ -810,7 +803,7 @@
     <string name="ai_risk_dns_explanation">此網域符合已啟用的 SafeNest 封鎖規則（%1$s），開啟 DNS 防護後會在本機立即阻擋。</string>
     <string name="ai_risk_dns_tip">確認本機 DNS 防護 VPN 已開啟，並討論為何要過濾不安全網站。</string>
     <string name="ai_risk_catalog_headline">%1$d歲年齡層顯著風險提醒</string>
-    <string name="ai_risk_screenshot_explanation">在 100%% 免費裝置端模式下，SafeNest 僅在本機分析貼上的文字、網址、流行語與 App 名稱，不上傳圖片。如需直接視覺判讀截圖，請於 AI 設定加入選用 BYOK Gemini。</string>
+    <string name="ai_risk_screenshot_explanation">在 100% 免費裝置端模式下，SafeNest 僅在本機分析貼上的文字、網址、流行語與 App 名稱，不上傳圖片。如需直接視覺判讀截圖，請於 AI 設定加入選用 BYOK Gemini。</string>
     <string name="ai_risk_screenshot_tip">輸入上方截圖中出現的可疑訊息、帳號或網址，即可立即離線評分風險。</string>
     <string name="ai_risk_safe_domain_explanation">%1$s 在 SafeNest 本機引擎中未觸發成人、賭博、惡意軟體或詐騙特徵。</string>
     <string name="ai_risk_safe_text_explanation">本機未偵測到霸凌、誘拐、自傷或詐騙關鍵字。</string>
@@ -865,7 +858,6 @@
     <string name="vpn_session_name">SafeNest 本機 DNS 代理</string>
     <string name="auth_continue_local_device">在裝置上私密繼續</string>
     <string name="auth_local_device_hint" formatted="false">無需帳號 • 100% 本機 DNS、規則與 AI 安全防護</string>
-    <string name="auth_local_mode_badge">裝置本機隱私模式</string>
     <string name="auth_switch_account_mode">切換帳號 / 模式</string>
     <string name="shield_privacy_policy_button">檢視隱私權政策</string>
     <string name="banner_privacy_policy_note" formatted="false">100% 裝置本機 DNS 與 AI 安全 • 零廣告 • 零資料販售。</string>
@@ -1103,4 +1095,37 @@
     <string name="chores_icon_school">學習</string>
     <string name="chores_icon_dining">餐點</string>
     <string name="chores_icon_star">一般</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">請使用 Google 登入或選擇本機模式以繼續。</string>
+    <string name="error_firestore_unavailable">雲端同步目前無法使用。</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">已封鎖應用程式網域規則</string>
+    <string name="dns_reason_downtime">暫停或就寢鎖定啟用中</string>
+    <string name="downtime_banner_pause_badge">已暫停</string>
+    <string name="downtime_banner_pause_title">網路已暫停</string>
+    <string name="downtime_banner_bedtime_title">就寢鎖定啟用中</string>
+    <string name="downtime_banner_enforced_body">除 %1$d 個一律允許的網站外，已封鎖所有網路。</string>
+    <string name="downtime_banner_bedtime_enforced_body">剩餘 %1$d 分鐘。僅保留 %2$d 個一律允許的網站。</string>
+    <string name="downtime_banner_vpn_needed_body">開啟 DNS 防護即可封鎖網路並保留一律允許的網站。</string>
+    <string name="downtime_manage_bedtime">就寢時間</string>
+    <string name="downtime_allowlist_cta">一律允許 (%1$d)</string>
+    <string name="dns_app_rules_active_title">已封鎖應用的 DNS 規則</string>
+    <string name="dns_app_rules_active_body">%1$d 個已封鎖應用正套用 %2$d 條網域規則</string>
+    <string name="dns_pause_bedtime_lock_btn">暫停就寢鎖定</string>
+    <string name="controls_bedtime_active_pill">DNS 防護執行中</string>
+    <string name="controls_bedtime_window_pill">位於就寢時段</string>
+    <string name="rule_bedtime_dns_title">在 DNS 防護中強制執行就寢時間</string>
+    <string name="rule_bedtime_dns_sub">就寢時段封鎖除一律允許網站外的所有網路</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · 已封鎖（暫停/就寢）</string>
+    <string name="dns_log_app_rule_blocked">%1$s · 應用規則（%2$s）</string>
+    <string name="blocked_sites_source_app_rule">已封鎖應用</string>
+    <string name="blocked_sites_app_rule_desc">由已開啟的應用限制自動封鎖</string>
+    <string name="shield_downtime_bedtime_chip">就寢鎖定啟用中</string>
+    <string name="shield_downtime_paused_chip">網路已暫停</string>
+    <string name="shield_app_rules_chip">應用規則: %1$d</string>
+    <string name="child_guard_bedtime_title">就寢鎖定啟用中</string>
+    <string name="child_guard_bedtime_body">%1$s，該休息了。網路將鎖定至 %2$s。</string>
+    <string name="child_guard_allowlist_open_note">%1$d 個一律允許的學習網站保持開放。</string>
 </resources>

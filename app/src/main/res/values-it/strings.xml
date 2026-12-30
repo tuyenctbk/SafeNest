@@ -37,7 +37,6 @@
     <string name="auth_err_generic">Accesso non riuscito. Controlla la connessione e riprova.</string>
     <string name="parent_default_name">Genitore</string>
     <string name="child_default_name">Bambino</string>
-    <string name="default_device_model">Dispositivo Android</string>
     <string name="default_phone_model">Telefono Android</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">Riprendi</string>
     <string name="status_paused">In pausa</string>
     <string name="status_active">Attivo</string>
+    <string name="status_bedtime">Ora di dormire</string>
     <string name="battery_cd">Batteria</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d min</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">Ispezionate</string>
     <string name="dns_metric_blocked">Bloccate 0.0.0.0</string>
     <string name="dns_metric_custom_rules">Regole pers.</string>
-    <string name="dns_add_domain_title">Aggiungi Dominio alla Lista Blocchi</string>
     <string name="dns_add_domain_synced">Applicato subito in memoria &amp; sincronizzato con %1$s</string>
     <string name="dns_add_domain_local">Applicato subito alla lista blocchi porta 53 in memoria</string>
-    <string name="dns_domain_input_label">Dominio (es. ads.example.com)</string>
     <string name="dns_clear_input_cd">Cancella dominio</string>
     <string name="dns_block_button">Blocca</string>
     <string name="dns_block_cd">Blocca dominio</string>
     <string name="dns_quick_add">Aggiunta rapida</string>
     <string name="dns_blocklist_title">Lista Blocchi in Memoria (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Include automaticamente tutti i sottodomini</string>
     <string name="dns_clear_all">Svuota</string>
     <string name="dns_clear_all_cd">Cancella tutti i domini</string>
     <string name="dns_filter_blocklist_label">Filtra lista blocchi</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">Bloccato</string>
     <string name="dns_status_allowed">Consentito</string>
     <string name="dns_log_sinkholed">%1$s • Bloccato</string>
-    <string name="dns_log_forwarded">%1$s • Inoltrato 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Inoltrato (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Regole &amp; Orari</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">Scudo Locale &amp; Lab</string>
     <string name="shield_vpn_title">Scudo VPN DNS Locale</string>
-    <string name="shield_vpn_active_sub">Attivo • Solo tunnel DNS 10.0.0.1 (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Attivo • Tunnel DNS locale 10.0.0.1</string>
     <string name="shield_vpn_stopped_sub">Fermo • Zero costi server remoti</string>
     <string name="action_start">Avvia</string>
     <string name="action_stop">Ferma</string>
@@ -263,9 +260,9 @@
     <string name="vpn_disclosure_title">Informativa VPN DNS Locale</string>
     <string name="vpn_disclosure_body">SafeNest usa Android VpnService localmente su questo dispositivo per ispezionare le richieste DNS (porta 53) e bloccare siti per adulti, gioco d\'azzardo, malware o bloccati dai genitori.
 
-• Risoluzione sicura: Le query consentite vengono inoltrate a Cloudflare Family DNS (1.1.1.3 / 1.0.0.3).
-• Registro di sicurezza: I domini bloccati e i timestamp vengono registrati nel registro di sicurezza genitori e sincronizzati con il tuo account SafeNest.
-• Nessun routing del traffico web: SafeNest non intercetta né reindirizza mai il traffico di navigazione web tramite tunnel VPN remoti.</string>
+• Ricerche sicure: Le query consentite vengono inoltrate al DNS per famiglie selezionato (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield o Quad9).
+• Registri di sicurezza: I domini bloccati vengono salvati nel registro genitori e sincronizzati con il tuo account.
+• Nessun routing del traffico web: SafeNest non instrada mai la tua navigazione web tramite tunnel VPN remoti.</string>
     <string name="vpn_disclosure_confirm">Attiva Scudo DNS</string>
     <string name="usage_disclosure_title">Informativa Accesso Utilizzo App</string>
     <string name="usage_disclosure_body">SafeNest usa l\'Accesso Utilizzo per misurare il tempo giornaliero per app e calcolare anomalie di abitudini sul dispositivo. I riepiloghi sono sincronizzati solo col tuo account genitore.</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">Inserisci il PIN genitore a 4 cifre per tornare alla Dashboard Genitore.</string>
     <string name="pin_unlock_confirm">Sblocca</string>
     <string name="pin_incorrect_error">PIN a 4 cifre errato. Riprova.</string>
-    <string name="child_guard_mode">Modalità Protezione Bambino</string>
     <string name="parent_mode">Modalità Genitore</string>
     <string name="child_guard_active_cd">Protezione Bambino Attiva</string>
     <string name="child_guard_paused_title">Dispositivo in Pausa dal Genitore</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">Seleziona o aggiungi un profilo bambino per vedere le analisi del tempo schermo.</string>
     <string name="insights_range_today">Oggi</string>
     <string name="insights_range_7days">7 giorni</string>
-    <string name="insights_duration_hm">%1$dh %2$dm</string>
     <string name="insights_donut_chart_cd">Distribuzione del tempo schermo per categoria di app</string>
     <string name="insights_stacked_bar_cd">Tempo schermo giornaliero di 7 giorni suddiviso per categoria</string>
     <string name="insights_percent_of_total">%1$d%% del totale</string>
@@ -504,7 +499,7 @@
     <string name="dns_clear_dialog_title">Cancellare tutti i pattern bloccati?</string>
     <string name="dns_clear_dialog_body">Rimuove immediatamente tutti i %1$d pattern personalizzati dalla blocklist in memoria del VpnService attivo.</string>
     <string name="dns_clear_dialog_confirm">Cancella tutto</string>
-    <string name="dns_log_matched_pattern">%1$s • Pattern: %2$s</string>
+    <string name="dns_log_matched_pattern">%1$s • Modello: %2$s</string>
     <string name="dns_block_wildcard_button">Blocca *</string>
 
     <!-- Hard Category Time Limits -->
@@ -529,7 +524,7 @@
     <string name="cat_limits_presets_subtitle">Applica un modello bilanciato con un tocco</string>
     <string name="cat_limits_preset_school">Sera scolastica</string>
     <string name="cat_limits_preset_balanced">Bilanciato</string>
-    <string name="cat_limits_preset_weekend">Weekend</string>
+    <string name="cat_limits_preset_weekend">Fine settimana</string>
     <string name="cat_limits_reset_all">Ripristina tutto</string>
     <string name="cat_limits_status_locked">LIMITE RAGGIUNTO</string>
     <string name="cat_limits_status_remaining">%1$dm rimasti</string>
@@ -670,7 +665,6 @@
     <string name="banner_auto_prompts_paused">Suggerimenti automatici in pausa (gli aggiornamenti critici restano attivi).</string>
     <string name="banner_event_log_cleared">Registro eventi locale cancellato.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Figlio/a</string>
     <string name="action_save">Salva</string>
     <string name="event_ai_coach_query">Domanda al coach IA per genitori</string>
     <string name="event_ai_risk_check">Controllo rischi IA eseguito</string>
@@ -685,7 +679,6 @@
     <string name="ai_coach_privacy_pii_note">Email, telefoni, OTP e handle oscurati localmente</string>
     <string name="ai_coach_plan_button">Piano IA</string>
     <string name="ai_coach_daily_budget_counter">Richieste cloud oggi: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Fallback auto ATTIVO</string>
     <string name="ai_coach_origin_on_device">Locale Gratis</string>
     <string name="ai_coach_origin_cloud_byok">Cloud BYOK</string>
     <string name="ai_coach_origin_fallback">Fallback Locale (%1$s)</string>
@@ -811,7 +804,7 @@
     <string name="ai_risk_dns_explanation">Questo dominio corrisponde a una regola di blocco attiva (%1$s) e verrà fermato localmente quando lo Scudo DNS è attivo.</string>
     <string name="ai_risk_dns_tip">Assicurati che la VPN dello Scudo DNS locale sia attiva e spiega perché i siti non sicuri vengono filtrati.</string>
     <string name="ai_risk_catalog_headline">Profilo di rischio rilevante per %1$d anni</string>
-    <string name="ai_risk_screenshot_explanation">In modalità 100%% gratuita sul dispositivo, SafeNest analizza testo incollato, URL, slang e nomi app localmente senza caricare immagini. Aggiungi BYOK Gemini opzionale nelle Impostazioni IA per leggere gli screenshot.</string>
+    <string name="ai_risk_screenshot_explanation">In modalità 100% gratuita sul dispositivo, SafeNest analizza testo incollato, URL, slang e nomi app localmente senza caricare immagini. Aggiungi BYOK Gemini opzionale nelle Impostazioni IA per leggere gli screenshot.</string>
     <string name="ai_risk_screenshot_tip">Digita qualsiasi messaggio, handle o URL sospetto visto nello screenshot sopra per una valutazione offline immediata.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s non ha attivato firme per adulti, gioco d\'azzardo, malware o truffe nel motore locale SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Nessuna parola chiave di bullismo, adescamento, autolesionismo o truffa rilevata localmente.</string>
@@ -866,7 +859,6 @@
     <string name="vpn_session_name">Proxy DNS locale SafeNest</string>
     <string name="auth_continue_local_device">Continua in privato sul dispositivo</string>
     <string name="auth_local_device_hint" formatted="false">Nessun account richiesto • DNS, regole e sicurezza IA 100% sul dispositivo</string>
-    <string name="auth_local_mode_badge">Modalità privata sul dispositivo</string>
     <string name="auth_switch_account_mode">Cambia account / modalità</string>
     <string name="shield_privacy_policy_button">Visualizza informativa sulla privacy</string>
     <string name="banner_privacy_policy_note" formatted="false">DNS e sicurezza IA 100% sul dispositivo • Zero pubblicità • Zero vendita dati.</string>
@@ -1104,4 +1096,37 @@
     <string name="chores_icon_school">Studio</string>
     <string name="chores_icon_dining">Pasti</string>
     <string name="chores_icon_star">Generale</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Accedi con Google o scegli la modalità locale per continuare.</string>
+    <string name="error_firestore_unavailable">La sincronizzazione cloud non è al momento disponibile.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Regola dominio app bloccata</string>
+    <string name="dns_reason_downtime">Pausa o riposo notturno attivo</string>
+    <string name="downtime_banner_pause_badge">In pausa</string>
+    <string name="downtime_banner_pause_title">Internet in pausa</string>
+    <string name="downtime_banner_bedtime_title">Riposo notturno attivo</string>
+    <string name="downtime_banner_enforced_body">Internet bloccato tranne %1$d sito/i Sempre consentiti.</string>
+    <string name="downtime_banner_bedtime_enforced_body">Mancano %1$d min. Solo %2$d sito/i consentiti restano aperti.</string>
+    <string name="downtime_banner_vpn_needed_body">Attiva Scudo DNS per bloccare internet mantenendo i siti consentiti.</string>
+    <string name="downtime_manage_bedtime">Riposo</string>
+    <string name="downtime_allowlist_cta">Consentiti (%1$d)</string>
+    <string name="dns_app_rules_active_title">Regole DNS app bloccate</string>
+    <string name="dns_app_rules_active_body">%1$d app bloccate applicano %2$d regole DNS</string>
+    <string name="dns_pause_bedtime_lock_btn">Sospendi blocco notturno</string>
+    <string name="controls_bedtime_active_pill">Attivo su Scudo DNS</string>
+    <string name="controls_bedtime_window_pill">Nella fascia notturna</string>
+    <string name="rule_bedtime_dns_title">Applica riposo su Scudo DNS</string>
+    <string name="rule_bedtime_dns_sub">Blocca internet di notte tranne i siti consentiti</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Bloccato (Pausa/Notte)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Regola app (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">App bloccata</string>
+    <string name="blocked_sites_app_rule_desc">Bloccato automaticamente dalle restrizioni app</string>
+    <string name="shield_downtime_bedtime_chip">Blocco notte attivo</string>
+    <string name="shield_downtime_paused_chip">Internet in pausa</string>
+    <string name="shield_app_rules_chip">Regole app: %1$d</string>
+    <string name="child_guard_bedtime_title">Ora di dormire attiva</string>
+    <string name="child_guard_bedtime_body">Ora di riposare, %1$s. Internet bloccato fino alle %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d sito/i scolastico/i consentito/i resta aperto.</string>
 </resources>

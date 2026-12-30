@@ -96,7 +96,8 @@ private enum class WebsiteSourceFilter {
     GAMBLING,
     MALWARE,
     SOCIAL,
-    TIME_LIMIT
+    TIME_LIMIT,
+    BLOCKED_APP
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -132,13 +133,17 @@ fun BlockedWebsitesScreen(
     val timeLimitCount = remember(activeBlockedWebsites) {
         activeBlockedWebsites.count { it.source == BlockedWebsiteSource.CATEGORY_LIMIT }
     }
-    androidx.compose.runtime.LaunchedEffect(filterSnapshot, timeLimitCount) {
+    val blockedAppCount = remember(activeBlockedWebsites) {
+        activeBlockedWebsites.count { it.source == BlockedWebsiteSource.BLOCKED_APP }
+    }
+    androidx.compose.runtime.LaunchedEffect(filterSnapshot, timeLimitCount, blockedAppCount) {
         val selectedUnavailable = when (sourceFilter) {
             WebsiteSourceFilter.ADULT -> !filterSnapshot.blockAdult
             WebsiteSourceFilter.GAMBLING -> !filterSnapshot.blockGambling
             WebsiteSourceFilter.MALWARE -> !filterSnapshot.blockMalware
             WebsiteSourceFilter.SOCIAL -> !filterSnapshot.blockSocial
             WebsiteSourceFilter.TIME_LIMIT -> timeLimitCount == 0
+            WebsiteSourceFilter.BLOCKED_APP -> blockedAppCount == 0
             WebsiteSourceFilter.ALL, WebsiteSourceFilter.CUSTOM -> false
         }
         if (selectedUnavailable) {
@@ -172,6 +177,7 @@ fun BlockedWebsitesScreen(
                 WebsiteSourceFilter.MALWARE -> entry.source == BlockedWebsiteSource.MALWARE_SHIELD
                 WebsiteSourceFilter.SOCIAL -> entry.source == BlockedWebsiteSource.SOCIAL_SHIELD
                 WebsiteSourceFilter.TIME_LIMIT -> entry.source == BlockedWebsiteSource.CATEGORY_LIMIT
+                WebsiteSourceFilter.BLOCKED_APP -> entry.source == BlockedWebsiteSource.BLOCKED_APP
             }
             val matchesQuery = q.isEmpty() || entry.domain.contains(q)
             matchesSource && matchesQuery
@@ -187,7 +193,10 @@ fun BlockedWebsitesScreen(
         vpnState.lastBlocklistSyncMs,
         vpnState.lastCategoryCheckMs,
         vpnState.focusModeEnforced,
-        vpnState.focusBlockedPatterns
+        vpnState.focusBlockedPatterns,
+        vpnState.downtimeActive,
+        vpnState.downtimeReason,
+        vpnState.blockedAppDomainsCount
     ) {
         if (checkQuery.trim().isEmpty()) null else onEvaluateWebsite(checkQuery)
     }
@@ -662,7 +671,13 @@ fun BlockedWebsitesScreen(
                             selected = sourceFilter == WebsiteSourceFilter.ALL,
                             onClick = { sourceFilter = WebsiteSourceFilter.ALL },
                             label = {
-                                Text("${stringResource(R.string.dns_filter_all)} (${activeBlockedWebsites.size})")
+                                Text(
+                                    stringResource(
+                                        R.string.format_label_with_count,
+                                        stringResource(R.string.dns_filter_all),
+                                        activeBlockedWebsites.size
+                                    )
+                                )
                             },
                             modifier = Modifier.testTag("blocked_sites_filter_all")
                         )
@@ -670,7 +685,13 @@ fun BlockedWebsitesScreen(
                             selected = sourceFilter == WebsiteSourceFilter.CUSTOM,
                             onClick = { sourceFilter = WebsiteSourceFilter.CUSTOM },
                             label = {
-                                Text("${stringResource(R.string.blocked_sites_source_custom)} ($customCount)")
+                                Text(
+                                    stringResource(
+                                        R.string.format_label_with_count,
+                                        stringResource(R.string.blocked_sites_source_custom),
+                                        customCount
+                                    )
+                                )
                             },
                             modifier = Modifier.testTag("blocked_sites_filter_custom")
                         )
@@ -711,9 +732,31 @@ fun BlockedWebsitesScreen(
                                 selected = sourceFilter == WebsiteSourceFilter.TIME_LIMIT,
                                 onClick = { sourceFilter = WebsiteSourceFilter.TIME_LIMIT },
                                 label = {
-                                    Text("${stringResource(R.string.blocked_sites_source_time_limit)} ($timeLimitCount)")
+                                    Text(
+                                        stringResource(
+                                            R.string.format_label_with_count,
+                                            stringResource(R.string.blocked_sites_source_time_limit),
+                                            timeLimitCount
+                                        )
+                                    )
                                 },
                                 modifier = Modifier.testTag("blocked_sites_filter_limit")
+                            )
+                        }
+                        if (blockedAppCount > 0) {
+                            FilterChip(
+                                selected = sourceFilter == WebsiteSourceFilter.BLOCKED_APP,
+                                onClick = { sourceFilter = WebsiteSourceFilter.BLOCKED_APP },
+                                label = {
+                                    Text(
+                                        stringResource(
+                                            R.string.format_label_with_count,
+                                            stringResource(R.string.blocked_sites_source_app_rule),
+                                            blockedAppCount
+                                        )
+                                    )
+                                },
+                                modifier = Modifier.testTag("blocked_sites_filter_blocked_app")
                             )
                         }
                     }

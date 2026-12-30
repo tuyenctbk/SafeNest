@@ -389,6 +389,7 @@ private fun SafeNestMainShell(
     val aiIsTestingKey by viewModel.aiIsTestingKey.collectAsStateWithLifecycle()
     val aiKeyTestResult by viewModel.aiKeyTestResult.collectAsStateWithLifecycle()
     val focusSessionState by viewModel.focusSessionState.collectAsStateWithLifecycle()
+    val downtimeStatus by viewModel.downtimeStatus.collectAsStateWithLifecycle()
     val dailySchedulePlan by viewModel.dailySchedulePlan.collectAsStateWithLifecycle()
     val activeChildChores by viewModel.activeChildChores.collectAsStateWithLifecycle()
     val activeChildRequests by viewModel.activeChildRequests.collectAsStateWithLifecycle()
@@ -540,6 +541,7 @@ private fun SafeNestMainShell(
         ChildGuardModeScreen(
             activeChild = activeChild,
             vpnRunning = vpnState.running,
+            downtimeStatus = downtimeStatus,
             choresSnapshot = activeChildChores,
             onMarkChoreDone = viewModel::requestChoreApproval,
             requestsSnapshot = activeChildRequests,
@@ -769,7 +771,7 @@ private fun SafeNestMainShell(
 
                                     secondary == SecondaryScreen.AI_COACH -> AiCoachScreen(
                                         activeChildName = activeChild?.name?.ifBlank { null }
-                                            ?: stringResource(R.string.default_child_name),
+                                            ?: stringResource(R.string.child_default_name),
                                         prefs = aiCoachPrefs,
                                         messages = aiCoachMessages,
                                         riskResult = aiRiskResult,
@@ -812,6 +814,7 @@ private fun SafeNestMainShell(
                                         customBlockedWebsitesCount = customBlockedDomains.size,
                                         aiCoachPrefs = aiCoachPrefs,
                                         focusSession = focusSessionState,
+                                        downtimeStatus = downtimeStatus,
                                         hasParentPin = hasParentPin,
                                         choresSnapshot = activeChildChores,
                                         onAddChore = { showAddChoreDialog = true },
@@ -863,6 +866,8 @@ private fun SafeNestMainShell(
                                         onNavigateToShield = { currentTab = SafeNestTab.SHIELD },
                                         onOpenUsageInsights = { secondaryScreen = SecondaryScreen.USAGE_INSIGHTS },
                                         onOpenBlockedWebsites = { secondaryScreen = SecondaryScreen.BLOCKED_WEBSITES },
+                                        onOpenBedtimeControls = { currentTab = SafeNestTab.CONTROLS },
+                                        onOpenDnsAllowlist = { currentTab = SafeNestTab.DNS },
                                         onOpenAiCoach = { secondaryScreen = SecondaryScreen.AI_COACH },
                                         onRequestChildMode = {
                                             pinErrorText = null
@@ -876,6 +881,7 @@ private fun SafeNestMainShell(
                                         allowedDomains = allowedDomains,
                                         upstreamProvider = upstreamDnsProvider,
                                         totalBlockedWebsitesCount = activeBlockedWebsites.size,
+                                        downtimeStatus = downtimeStatus,
                                         activeChildName = activeChild?.name,
                                         onOpenBlockedWebsites = { secondaryScreen = SecondaryScreen.BLOCKED_WEBSITES },
                                         onToggleDnsVpn = { enable ->
@@ -885,6 +891,12 @@ private fun SafeNestMainShell(
                                                 SafeNestDnsVpnService.stopService(context)
                                                 viewModel.trackVpnToggled(started = false)
                                             }
+                                        },
+                                        onResumePause = {
+                                            activeChild?.let { viewModel.updateRuleField(it, "downtimePaused", false) }
+                                        },
+                                        onDisableBedtimeEnforcement = {
+                                            viewModel.setBedtimeEnforcementEnabled(false)
                                         },
                                         onAddDomain = viewModel::addRealtimeBlockedDomain,
                                         onAddPatternPack = viewModel::addRealtimePatternPack,
@@ -905,9 +917,11 @@ private fun SafeNestMainShell(
                                         customBlockedWebsitesCount = customBlockedDomains.size,
                                         vpnRunning = vpnState.running,
                                         focusSession = focusSessionState,
+                                        downtimeStatus = downtimeStatus,
                                         dailySchedulePlan = dailySchedulePlan,
                                         onOpenFocusSheet = { showFocusModeSheet = true },
                                         onStopFocus = viewModel::stopFocusSession,
+                                        onToggleBedtimeEnforcement = viewModel::setBedtimeEnforcementEnabled,
                                         onUpdateDailySchedule = { plan -> viewModel.updateDailySchedulePlan(plan) },
                                         onApplyTodaySchedule = viewModel::applyTodayScheduleToChild,
                                         onOpenCategoryLimits = { secondaryScreen = SecondaryScreen.CATEGORY_LIMITS },
@@ -945,6 +959,7 @@ private fun SafeNestMainShell(
                                         hasParentPin = hasParentPin,
                                         isLocalMode = isLocalMode,
                                         vpnState = vpnState,
+                                        downtimeStatus = downtimeStatus,
                                         deviceHealth = deviceHealth,
                                         labAiResult = labAiResult,
                                         labDnsResult = labDnsResult,
@@ -1304,7 +1319,7 @@ private fun TabIconWithBadge(
         BadgedBox(
             badge = {
                 Badge {
-                    Text(if (badgeCount > 9) "9+" else "$badgeCount")
+                    Text(if (badgeCount > 9) stringResource(R.string.badge_max_plus) else badgeCount.toString())
                 }
             }
         ) {

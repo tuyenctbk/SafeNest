@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -67,7 +68,7 @@ fun formatDurationLabel(minutes: Int): String {
     val rem = safe % 60
     return when {
         hrs > 0 && rem == 0 -> stringResource(R.string.insights_duration_h, hrs)
-        hrs > 0 -> stringResource(R.string.insights_duration_hm, hrs, rem)
+        hrs > 0 -> stringResource(R.string.hours_minutes_short, hrs, rem)
         else -> stringResource(R.string.minutes_short, rem)
     }
 }
@@ -452,6 +453,7 @@ fun DailyStackedBarChart(
                     color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
                     modifier = Modifier
                         .weight(1f)
+                        .minimumInteractiveComponentSize()
                         .clip(RoundedCornerShape(10.dp))
                         .clickable { onSelectDay(index) }
                         .testTag("day_bar_label_$index")

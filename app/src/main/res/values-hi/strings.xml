@@ -37,7 +37,6 @@
     <string name="auth_err_generic">साइन इन विफल रहा। कृपया अपना कनेक्शन जांचें और पुनः प्रयास करें।</string>
     <string name="parent_default_name">अभिभावक</string>
     <string name="child_default_name">बच्चा</string>
-    <string name="default_device_model">Android डिवाइस</string>
     <string name="default_phone_model">Android फ़ोन</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">फिर शुरू करें</string>
     <string name="status_paused">रोका गया</string>
     <string name="status_active">सक्रिय</string>
+    <string name="status_bedtime">सोने का समय</string>
     <string name="battery_cd">बैटरी</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d मि</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">जांचे गए</string>
     <string name="dns_metric_blocked">अवरुद्ध 0.0.0.0</string>
     <string name="dns_metric_custom_rules">कस्टम नियम</string>
-    <string name="dns_add_domain_title">ब्लॉकलिस्ट में कस्टम डोमेन जोड़ें</string>
     <string name="dns_add_domain_synced">मेमोरी में तुरंत लागू और %1$s से सिंक किया गया</string>
     <string name="dns_add_domain_local">इन-मेमोरी पोर्ट 53 ब्लॉकलिस्ट में तुरंत लागू</string>
-    <string name="dns_domain_input_label">डोमेन (जैसे ads.example.com)</string>
     <string name="dns_clear_input_cd">डोमेन इनपुट साफ़ करें</string>
     <string name="dns_block_button">ब्लॉक करें</string>
     <string name="dns_block_cd">डोमेन ब्लॉक करें</string>
     <string name="dns_quick_add">त्वरित जोड़ें</string>
     <string name="dns_blocklist_title">इन-मेमोरी ब्लॉकलिस्ट (%1$d)</string>
-    <string name="dns_blocklist_subtitle">सभी सबडोमेन स्वचालित रूप से शामिल हैं</string>
     <string name="dns_clear_all">साफ़ करें</string>
     <string name="dns_clear_all_cd">सभी डोमेन साफ़ करें</string>
     <string name="dns_filter_blocklist_label">ब्लॉकलिस्ट फ़िल्टर करें</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">अवरुद्ध</string>
     <string name="dns_status_allowed">अनुमत</string>
     <string name="dns_log_sinkholed">%1$s • अवरुद्ध</string>
-    <string name="dns_log_forwarded">%1$s • 1.1.1.3 पर अग्रेषित</string>
+    <string name="dns_log_forwarded">%1$s • अग्रेषित (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">नियम और शेड्यूल</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">ऑन-डिवाइस शील्ड और लैब</string>
     <string name="shield_vpn_title">लोकल DNS VPN शील्ड</string>
-    <string name="shield_vpn_active_sub">सक्रिय • केवल 10.0.0.1 DNS टनल (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">सक्रिय • 10.0.0.1 लोकल DNS टनल</string>
     <string name="shield_vpn_stopped_sub">बंद • शून्य रिमोट सर्वर लागत</string>
     <string name="action_start">शुरू करें</string>
     <string name="action_stop">रोकें</string>
@@ -263,9 +260,9 @@
     <string name="vpn_disclosure_title">लोकल DNS VPN प्रकटीकरण</string>
     <string name="vpn_disclosure_body">SafeNest केवल DNS डोमेन अनुरोधों (पोर्ट 53) का निरीक्षण करने और वयस्क, जुआ, मैलवेयर या अभिभावक द्वारा अवरुद्ध वेबसाइटों को रोकने के लिए इस डिवाइस पर स्थानीय रूप से Android VpnService का उपयोग करता है।
 
-• सुरक्षित रिज़ॉल्यूशन: अनुमत अनुरोध सुरक्षित समाधान के लिए Cloudflare Family DNS (1.1.1.3 / 1.0.0.3) पर अग्रेषित किए जाते हैं।
-• सुरक्षा लॉग: अवरुद्ध डोमेन और टाइमस्टैम्प आपके अभिभावक सुरक्षा लॉग में दर्ज होते हैं और आपके SafeNest खाते में सिंक होते हैं।
-• कोई वेब ट्रैफ़िक रूटिंग नहीं: SafeNest आपके वेब ब्राउज़िंग ट्रैफ़िक को कभी भी किसी दूरस्थ VPN सुरंग के माध्यम से रूट नहीं करता है।</string>
+• सुरक्षित लुकअप: अनुमत क्वेरी आपके चुने हुए पारिवारिक DNS रिजॉल्वर (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield, या Quad9) पर भेजी जाती हैं।
+• सुरक्षा लॉग: अवरुद्ध डोमेन और समय आपके अभिभावक सुरक्षा लॉग में सहेजे और सिंक किए जाते हैं।
+• वेब ट्रैफ़िक रूटिंग नहीं: SafeNest कभी भी आपके वेब ब्राउज़िंग ट्रैफ़िक को किसी रिमोट VPN टनल से नहीं गुजारता।</string>
     <string name="vpn_disclosure_confirm">DNS शील्ड सक्षम करें</string>
     <string name="usage_disclosure_title">ऐप उपयोग एक्सेस प्रकटीकरण</string>
     <string name="usage_disclosure_body">SafeNest प्रति ऐप दैनिक स्क्रीन समय मापने और डिवाइस पर आदत असामान्यताओं की गणना करने के लिए उपयोग एक्सेस का उपयोग करता है। उपयोग सारांश केवल आपके साइन-इन किए गए अभिभावक खाते से सिंक होते हैं।</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">अभिभावक डैशबोर्ड पर लौटने के लिए अपना 4-अंकीय अभिभावक PIN दर्ज करें।</string>
     <string name="pin_unlock_confirm">अनलॉक करें</string>
     <string name="pin_incorrect_error">गलत 4-अंकीय PIN। कृपया पुनः प्रयास करें।</string>
-    <string name="child_guard_mode">चाइल्ड गार्ड मोड</string>
     <string name="parent_mode">अभिभावक मोड</string>
     <string name="child_guard_active_cd">चाइल्ड गार्ड सक्रिय</string>
     <string name="child_guard_paused_title">अभिभावक द्वारा डिवाइस रोका गया</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">स्क्रीन-टाइम विश्लेषण देखने के लिए बच्चे की प्रोफ़ाइल चुनें या जोड़ें।</string>
     <string name="insights_range_today">आज</string>
     <string name="insights_range_7days">7 दिन</string>
-    <string name="insights_duration_hm">%1$d घं %2$d मि</string>
     <string name="insights_donut_chart_cd">ऐप श्रेणी के अनुसार स्क्रीन समय वितरण</string>
     <string name="insights_stacked_bar_cd">ऐप श्रेणी के अनुसार 7 दिनों का दैनिक स्क्रीन समय</string>
     <string name="insights_percent_of_total">कुल का %1$d%%</string>
@@ -670,7 +665,6 @@
     <string name="banner_auto_prompts_paused">स्मार्ट ऑटो-सुझाव रोके गए (महत्वपूर्ण सुरक्षा अपडेट सक्रिय रहेंगे)।</string>
     <string name="banner_event_log_cleared">स्थानीय इवेंट लॉग साफ़ किया गया।</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">बच्चा</string>
     <string name="action_save">सहेजें</string>
     <string name="event_ai_coach_query">पैरेंट AI कोच से प्रश्न पूछा गया</string>
     <string name="event_ai_risk_check">AI सुरक्षा जोखिम जांच चलाई गई</string>
@@ -685,7 +679,6 @@
     <string name="ai_coach_privacy_pii_note">ईमेल, फ़ोन, OTP और हैंडल स्थानीय रूप से छिपाए जाते हैं</string>
     <string name="ai_coach_plan_button">AI प्लान</string>
     <string name="ai_coach_daily_budget_counter">आज के क्लाउड अनुरोध: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">ऑटो-फ़ॉलबैक चालू</string>
     <string name="ai_coach_origin_on_device">ऑन-डिवाइस फ्री</string>
     <string name="ai_coach_origin_cloud_byok">क्लाउड BYOK</string>
     <string name="ai_coach_origin_fallback">ऑन-डिवाइस फ़ॉलबैक (%1$s)</string>
@@ -811,7 +804,7 @@
     <string name="ai_risk_dns_explanation">यह डोमेन सक्रिय SafeNest ब्लॉकलिस्ट नियम (%1$s) से मेल खाता है और DNS शील्ड चलने पर डिवाइस पर ही रोक दिया जाएगा।</string>
     <string name="ai_risk_dns_tip">सुनिश्चित करें कि स्थानीय DNS शील्ड VPN चालू है और चर्चा करें कि असुरक्षित साइटों को क्यों फ़िल्टर किया जाता है।</string>
     <string name="ai_risk_catalog_headline">उम्र %1$d के लिए उल्लेखनीय जोखिम प्रोफ़ाइल</string>
-    <string name="ai_risk_screenshot_explanation">100%% मुफ्त ऑन-डिवाइस मोड में SafeNest बिना चित्र अपलोड किए पेस्ट किए गए टेक्स्ट, URL, स्लैंग और ऐप नामों का स्थानीय विश्लेषण करता है। सीधे स्क्रीनशॉट पढ़ने के लिए AI सेटिंग्स में वैकल्पिक BYOK Gemini जोड़ें।</string>
+    <string name="ai_risk_screenshot_explanation">100% मुफ्त ऑन-डिवाइस मोड में SafeNest बिना चित्र अपलोड किए पेस्ट किए गए टेक्स्ट, URL, स्लैंग और ऐप नामों का स्थानीय विश्लेषण करता है। सीधे स्क्रीनशॉट पढ़ने के लिए AI सेटिंग्स में वैकल्पिक BYOK Gemini जोड़ें।</string>
     <string name="ai_risk_screenshot_tip">तुरंत ऑफ़लाइन जोखिम स्कोर के लिए ऊपर स्क्रीनशॉट में दिख रहा कोई संदिग्ध संदेश, हैंडल या URL टाइप करें।</string>
     <string name="ai_risk_safe_domain_explanation">SafeNest के स्थानीय इंजन में %1$s से कोई वयस्क, जुआ, मैलवेयर या घोटाला संकेत नहीं मिला।</string>
     <string name="ai_risk_safe_text_explanation">स्थानीय रूप से कोई बुलिंग, ग्रूमिंग, आत्म-नुकसान या घोटाला कीवर्ड नहीं मिला।</string>
@@ -866,7 +859,6 @@
     <string name="vpn_session_name">SafeNest लोकल DNS प्रॉक्सी</string>
     <string name="auth_continue_local_device">डिवाइस पर निजी रूप से जारी रखें</string>
     <string name="auth_local_device_hint" formatted="false">खाते की आवश्यकता नहीं • 100% ऑन-डिवाइस DNS, नियम और AI सुरक्षा</string>
-    <string name="auth_local_mode_badge">ऑन-डिवाइस प्राइवेट मोड</string>
     <string name="auth_switch_account_mode">खाता / मोड बदलें</string>
     <string name="shield_privacy_policy_button">गोपनीयता नीति देखें</string>
     <string name="banner_privacy_policy_note" formatted="false">100% ऑन-डिवाइस DNS और AI सुरक्षा • कोई विज्ञापन नहीं • कोई डेटा बिक्री नहीं।</string>
@@ -1104,4 +1096,37 @@
     <string name="chores_icon_school">पढ़ाई</string>
     <string name="chores_icon_dining">भोजन</string>
     <string name="chores_icon_star">सामान्य</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">जारी रखने के लिए Google से साइन इन करें या लोकल मोड चुनें।</string>
+    <string name="error_firestore_unavailable">क्लाउड सिंक अभी उपलब्ध नहीं है।</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">ब्लॉक किए गए ऐप का डोमेन नियम</string>
+    <string name="dns_reason_downtime">पॉज़ या सोने के समय का लॉक सक्रिय</string>
+    <string name="downtime_banner_pause_badge">रोका गया</string>
+    <string name="downtime_banner_pause_title">इंटरनेट रोका गया</string>
+    <string name="downtime_banner_bedtime_title">सोने के समय का लॉक सक्रिय</string>
+    <string name="downtime_banner_enforced_body">%1$d हमेशा-अनुमत साइटों को छोड़कर सारा इंटरनेट ब्लॉक है।</string>
+    <string name="downtime_banner_bedtime_enforced_body">%1$d मिनट शेष। केवल %2$d हमेशा-अनुमत साइटें खुली हैं।</string>
+    <string name="downtime_banner_vpn_needed_body">अनुमत साइटें खुली रखकर इंटरनेट ब्लॉक करने के लिए DNS शील्ड चालू करें।</string>
+    <string name="downtime_manage_bedtime">सोने का समय</string>
+    <string name="downtime_allowlist_cta">हमेशा अनुमत (%1$d)</string>
+    <string name="dns_app_rules_active_title">ब्लॉक किए गए ऐप DNS नियम</string>
+    <string name="dns_app_rules_active_body">%1$d ब्लॉक ऐप %2$d DNS डोमेन नियम लागू कर रहे हैं</string>
+    <string name="dns_pause_bedtime_lock_btn">बेडटाइम लॉक रोकें</string>
+    <string name="controls_bedtime_active_pill">DNS शील्ड पर सक्रिय</string>
+    <string name="controls_bedtime_window_pill">सोने के समय की अवधि में</string>
+    <string name="rule_bedtime_dns_title">DNS शील्ड पर सोने का समय लागू करें</string>
+    <string name="rule_bedtime_dns_sub">सोने के समय हमेशा-अनुमत साइटों को छोड़कर इंटरनेट ब्लॉक करता है</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · ब्लॉक (पॉज़/बेडटाइम)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · ऐप नियम (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">ब्लॉक ऐप</string>
+    <string name="blocked_sites_app_rule_desc">टॉगल किए गए ऐप प्रतिबंधों से स्वतः ब्लॉक</string>
+    <string name="shield_downtime_bedtime_chip">बेडटाइम लॉक सक्रिय</string>
+    <string name="shield_downtime_paused_chip">इंटरनेट रुका है</string>
+    <string name="shield_app_rules_chip">ऐप नियम: %1$d</string>
+    <string name="child_guard_bedtime_title">सोने के समय का लॉक सक्रिय</string>
+    <string name="child_guard_bedtime_body">आराम का समय हो गया है, %1$s। %2$s तक इंटरनेट लॉक है।</string>
+    <string name="child_guard_allowlist_open_note">%1$d हमेशा-अनुमत अध्ययन साइटें खुली हैं।</string>
 </resources>

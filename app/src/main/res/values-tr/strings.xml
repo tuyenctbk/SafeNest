@@ -37,7 +37,6 @@
     <string name="auth_err_generic">Oturum açılamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="parent_default_name">Ebeveyn</string>
     <string name="child_default_name">Çocuk</string>
-    <string name="default_device_model">Android Cihaz</string>
     <string name="default_phone_model">Android Telefon</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">Devam Et</string>
     <string name="status_paused">Duraklatıldı</string>
     <string name="status_active">Etkin</string>
+    <string name="status_bedtime">Uyku Zamanı</string>
     <string name="battery_cd">Pil</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$ddk</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">İncelenen</string>
     <string name="dns_metric_blocked">Engelli 0.0.0.0</string>
     <string name="dns_metric_custom_rules">Özel Kurallar</string>
-    <string name="dns_add_domain_title">Engelleme Listesine Özel Alan Adı Ekle</string>
     <string name="dns_add_domain_synced">Bellekte anında uygulanır &amp; %1$s ile senkronlanır</string>
     <string name="dns_add_domain_local">Bellekteki 53 numaralı port engelleme listesine anında uygulanır</string>
-    <string name="dns_domain_input_label">Alan adı (örn. ads.example.com)</string>
     <string name="dns_clear_input_cd">Alan Adı Girişini Temizle</string>
     <string name="dns_block_button">Engelle</string>
     <string name="dns_block_cd">Alan Adını Engelle</string>
     <string name="dns_quick_add">Hızlı Ekle</string>
     <string name="dns_blocklist_title">Bellekteki Engelleme Listesi (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Tüm alt alan adlarını otomatik olarak kapsar</string>
     <string name="dns_clear_all">Temizle</string>
     <string name="dns_clear_all_cd">Tüm Alan Adlarını Temizle</string>
     <string name="dns_filter_blocklist_label">Engelleme listesini filtrele</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">Engellendi</string>
     <string name="dns_status_allowed">İzin Verildi</string>
     <string name="dns_log_sinkholed">%1$s • Engellendi</string>
-    <string name="dns_log_forwarded">%1$s • 1.1.1.3 adresine iletildi</string>
+    <string name="dns_log_forwarded">%1$s • Yönlendirildi (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Kurallar &amp; Programlar</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">Cihaz İçi Kalkan &amp; Laboratuvar</string>
     <string name="shield_vpn_title">Yerel DNS VPN Kalkanı</string>
-    <string name="shield_vpn_active_sub">Etkin • Yalnızca 10.0.0.1 DNS tüneli (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Etkin • 10.0.0.1 yerel DNS tüneli</string>
     <string name="shield_vpn_stopped_sub">Durduruldu • Sıfır uzak sunucu maliyeti</string>
     <string name="action_start">Başlat</string>
     <string name="action_stop">Durdur</string>
@@ -263,9 +260,9 @@
     <string name="vpn_disclosure_title">Yerel DNS VPN Bildirimi</string>
     <string name="vpn_disclosure_body">SafeNest, yalnızca DNS alan adı isteklerini (port 53) incelemek ve yetişkin, kumar, zararlı yazılım veya ebeveyn tarafından engellenen siteleri engellemek için bu cihazda yerel olarak Android VpnService kullanır.
 
-• Güvenli çözümleme: İzin verilen sorgular güvenli çözümleme için Cloudflare Family DNS (1.1.1.3 / 1.0.0.3) sunucusuna iletilir.
-• Güvenlik günlükleri: Engellenen alan adları ve zaman damgaları ebeveyn güvenlik günlüğüne kaydedilir ve SafeNest hesabınızla senkronize edilir.
-• Web trafiği yönlendirilmez: SafeNest, internet gezinme trafiğinizi asla uzak bir VPN tüneli üzerinden yönlendirmez veya izlemez.</string>
+• Güvenli sorgular: İzin verilen sorgular seçtiğiniz aile DNS çözümleyicisine (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield veya Quad9) iletilir.
+• Güvenlik kayıtları: Engellenen alan adları ebeveyn günlüğüne kaydedilir ve hesabınızla eşitlenir.
+• Web trafiği yönlendirmesi yok: SafeNest, web gezinme trafiğinizi asla uzak bir VPN tüneli üzerinden geçirmez.</string>
     <string name="vpn_disclosure_confirm">DNS Kalkanını Etkinleştir</string>
     <string name="usage_disclosure_title">Uygulama Kullanım Erişimi Bildirimi</string>
     <string name="usage_disclosure_body">SafeNest, uygulama başına günlük ekran süresini ölçmek ve cihaz içi alışkanlık anomalilerini hesaplamak için Kullanım Erişimini kullanır. Kullanım özetleri yalnızca oturum açtığınız ebeveyn hesabıyla senkronlanır.</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">Ebeveyn Paneline dönmek için 4 haneli Ebeveyn PIN\'inizi girin.</string>
     <string name="pin_unlock_confirm">Kilidi Aç</string>
     <string name="pin_incorrect_error">Yanlış 4 haneli PIN. Lütfen tekrar deneyin.</string>
-    <string name="child_guard_mode">Çocuk Koruma Modu</string>
     <string name="parent_mode">Ebeveyn Modu</string>
     <string name="child_guard_active_cd">Çocuk Koruma Etkin</string>
     <string name="child_guard_paused_title">Cihaz Ebeveyn Tarafından Duraklatıldı</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">Ekran süresi içgörülerini görmek için bir çocuk profili seçin veya ekleyin.</string>
     <string name="insights_range_today">Bugün</string>
     <string name="insights_range_7days">7 Gün</string>
-    <string name="insights_duration_hm">%1$dsa %2$ddk</string>
     <string name="insights_donut_chart_cd">Uygulama kategorisine göre ekran süresi dağılımı</string>
     <string name="insights_stacked_bar_cd">Kategoriye göre yığılmış 7 günlük ekran süresi</string>
     <string name="insights_percent_of_total">Toplamın %%%1$d\'i</string>
@@ -669,7 +664,6 @@
     <string name="banner_auto_prompts_paused">Akıllı otomatik öneriler duraklatıldı (kritik güvenlik güncellemeleri etkin kalır).</string>
     <string name="banner_event_log_cleared">Yerel olay günlüğü temizlendi.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Çocuk</string>
     <string name="action_save">Kaydet</string>
     <string name="event_ai_coach_query">Ebeveyn yapay zeka koçuna soru soruldu</string>
     <string name="event_ai_risk_check">Yapay zeka güvenlik risk kontrolü çalıştırıldı</string>
@@ -684,7 +678,6 @@
     <string name="ai_coach_privacy_pii_note">E-postalar, telefonlar, OTP kodları ve kullanıcı adları cihazda gizlenir</string>
     <string name="ai_coach_plan_button">YZ Planı</string>
     <string name="ai_coach_daily_budget_counter">Bugünkü bulut çağrısı: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Otomatik yedek AÇIK</string>
     <string name="ai_coach_origin_on_device">Cihaz İçi Ücretsiz</string>
     <string name="ai_coach_origin_cloud_byok">Bulut BYOK</string>
     <string name="ai_coach_origin_fallback">Cihaz İçi Yedek (%1$s)</string>
@@ -810,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Bu alan adı etkin bir SafeNest engelleme kuralıyla (%1$s) eşleşiyor ve DNS Kalkanı çalışırken cihazda durdurulur.</string>
     <string name="ai_risk_dns_tip">Yerel DNS Kalkanı VPN\'inin AÇIK olduğundan emin olun ve güvensiz sitelerin neden filtrelendiğini konuşun.</string>
     <string name="ai_risk_catalog_headline">%1$d yaş için dikkat çekici risk profili</string>
-    <string name="ai_risk_screenshot_explanation">100%% Ücretsiz Cihaz İçi modda SafeNest yapıştırılan metni, URL\'leri, argoyu ve uygulama adlarını görsel yüklemeden yerel analiz eder. Görsel okuma için AI Ayarları\'ndan isteğe bağlı BYOK Gemini ekleyin.</string>
+    <string name="ai_risk_screenshot_explanation">100% Ücretsiz Cihaz İçi modda SafeNest yapıştırılan metni, URL\'leri, argoyu ve uygulama adlarını görsel yüklemeden yerel analiz eder. Görsel okuma için AI Ayarları\'ndan isteğe bağlı BYOK Gemini ekleyin.</string>
     <string name="ai_risk_screenshot_tip">Anında çevrimdışı risk puanı için yukarıdaki ekran görüntüsünde görülen şüpheli mesajı, kullanıcı adını veya URL\'yi yazın.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s, SafeNest yerel motorunda yetişkin, kumar, zararlı yazılım veya dolandırıcılık imzalarını tetiklemedi.</string>
     <string name="ai_risk_safe_text_explanation">Yerel olarak zorbalık, istismar, kendine zarar veya dolandırıcılık anahtar kelimesi algılanmadı.</string>
@@ -865,7 +858,6 @@
     <string name="vpn_session_name">SafeNest Yerel DNS Proxy</string>
     <string name="auth_continue_local_device">Cihazda Gizli Olarak Devam Et</string>
     <string name="auth_local_device_hint" formatted="false">Hesap gerekmez • Cihazda tam yerel DNS, kurallar ve AI güvenliği</string>
-    <string name="auth_local_mode_badge">Cihaz İçi Gizli Mod</string>
     <string name="auth_switch_account_mode">Hesap / Mod Değiştir</string>
     <string name="shield_privacy_policy_button">Gizlilik Politikasını Görüntüle</string>
     <string name="banner_privacy_policy_note" formatted="false">Cihaz içi tam yerel DNS ve AI güvenliği • Reklamsız • Veri satışı yok.</string>
@@ -1103,4 +1095,37 @@
     <string name="chores_icon_school">Ders</string>
     <string name="chores_icon_dining">Yemek</string>
     <string name="chores_icon_star">Genel</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Devam etmek için Google ile oturum açın veya Yerel Modu seçin.</string>
+    <string name="error_firestore_unavailable">Bulut senkronizasyonu şu anda kullanılamıyor.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Engelli uygulama alan adı kuralı</string>
+    <string name="dns_reason_downtime">Duraklatma veya uyku kilidi etkin</string>
+    <string name="downtime_banner_pause_badge">Duraklatıldı</string>
+    <string name="downtime_banner_pause_title">İnternet Duraklatıldı</string>
+    <string name="downtime_banner_bedtime_title">Uyku Kilidi Etkin</string>
+    <string name="downtime_banner_enforced_body">%1$d Her Zaman İzinli site dışında tüm internet engelli.</string>
+    <string name="downtime_banner_bedtime_enforced_body">%1$d dk kaldı. Yalnızca %2$d izinli site açık.</string>
+    <string name="downtime_banner_vpn_needed_body">İzinli siteleri açık tutup interneti engellemek için DNS Kalkanını açın.</string>
+    <string name="downtime_manage_bedtime">Uyku Saati</string>
+    <string name="downtime_allowlist_cta">İzinliler (%1$d)</string>
+    <string name="dns_app_rules_active_title">Engelli Uygulama DNS Kuralları</string>
+    <string name="dns_app_rules_active_body">%1$d engelli uygulama %2$d DNS kuralı uyguluyor</string>
+    <string name="dns_pause_bedtime_lock_btn">Uyku Kilidini Duraklat</string>
+    <string name="controls_bedtime_active_pill">DNS Kalkanında Etkin</string>
+    <string name="controls_bedtime_window_pill">Uyku saati aralığında</string>
+    <string name="rule_bedtime_dns_title">DNS Kalkanında Uyku Saatini Uygula</string>
+    <string name="rule_bedtime_dns_sub">Uyku saatinde izinli siteler dışında interneti engeller</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Engellendi (Duraklatma/Uyku)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Uygulama kuralı (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Engelli Uygulama</string>
+    <string name="blocked_sites_app_rule_desc">Uygulama kısıtlamalarından otomatik engellendi</string>
+    <string name="shield_downtime_bedtime_chip">Uyku kilidi etkin</string>
+    <string name="shield_downtime_paused_chip">İnternet duraklatıldı</string>
+    <string name="shield_app_rules_chip">Uygulama kuralı: %1$d</string>
+    <string name="child_guard_bedtime_title">Uyku Kilidi Etkin</string>
+    <string name="child_guard_bedtime_body">Dinlenme zamanı, %1$s. İnternet %2$s saatine kadar kilitli.</string>
+    <string name="child_guard_allowlist_open_note">%1$d izinli okul sitesi açık kalır.</string>
 </resources>

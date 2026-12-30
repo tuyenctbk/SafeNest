@@ -37,7 +37,6 @@
     <string name="auth_err_generic">Inloggen mislukt. Controleer uw verbinding en probeer het opnieuw.</string>
     <string name="parent_default_name">Ouder</string>
     <string name="child_default_name">Kind</string>
-    <string name="default_device_model">Android-apparaat</string>
     <string name="default_phone_model">Android-telefoon</string>
 
     <!-- Navigation & Top Bar -->
@@ -52,7 +51,7 @@
 
     <!-- Enums: Avatar Tones, Alert Types, Severity -->
     <string name="tone_teal">Bosgroen</string>
-    <string name="tone_amber">Warm Amber</string>
+    <string name="tone_amber">Warm amber</string>
     <string name="tone_coral">Zonsondergang Koraal</string>
     <string name="tone_indigo">Diep Indigo</string>
     <string name="tone_sage">Zacht Salie</string>
@@ -75,6 +74,7 @@
     <string name="resume_device">Hervatten</string>
     <string name="status_paused">Gepauzeerd</string>
     <string name="status_active">Actief</string>
+    <string name="status_bedtime">Bedtijd</string>
     <string name="battery_cd">Batterij</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$dm</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">Geïnspecteerd</string>
     <string name="dns_metric_blocked">Geblokkeerd 0.0.0.0</string>
     <string name="dns_metric_custom_rules">Eigen regels</string>
-    <string name="dns_add_domain_title">Aangepast domein toevoegen aan blokkeerlijst</string>
     <string name="dns_add_domain_synced">Direct actief in geheugen &amp; gesynchroniseerd met %1$s</string>
     <string name="dns_add_domain_local">Direct toegepast op de poort 53-blokkeerlijst in het geheugen</string>
-    <string name="dns_domain_input_label">Domein (bijv. ads.example.com)</string>
     <string name="dns_clear_input_cd">Domeinveld wissen</string>
     <string name="dns_block_button">Blokkeer</string>
     <string name="dns_block_cd">Domein blokkeren</string>
     <string name="dns_quick_add">Snel toevoegen</string>
     <string name="dns_blocklist_title">Blokkeerlijst in geheugen (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Omvat automatisch alle subdomeinen</string>
     <string name="dns_clear_all">Wissen</string>
     <string name="dns_clear_all_cd">Alle domeinen wissen</string>
     <string name="dns_filter_blocklist_label">Blokkeerlijst filteren</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">Geblokkeerd</string>
     <string name="dns_status_allowed">Toegestaan</string>
     <string name="dns_log_sinkholed">%1$s • Geblokkeerd</string>
-    <string name="dns_log_forwarded">%1$s • Doorgestuurd naar 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Doorgestuurd (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Regels &amp; Schema\'s</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">On-Device Schild &amp; Lab</string>
     <string name="shield_vpn_title">Lokaal DNS-VPN-schild</string>
-    <string name="shield_vpn_active_sub">Actief • Alleen 10.0.0.1 DNS-tunnel (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Actief • Lokale DNS-tunnel 10.0.0.1</string>
     <string name="shield_vpn_stopped_sub">Gestopt • Geen externe serverkosten</string>
     <string name="action_start">Start</string>
     <string name="action_stop">Stop</string>
@@ -263,9 +260,9 @@
     <string name="vpn_disclosure_title">Verklaring Lokale DNS-VPN</string>
     <string name="vpn_disclosure_body">SafeNest gebruikt Android VpnService lokaal op dit apparaat om DNS-domeinverzoeken (poort 53) te controleren en websites voor volwassenen, gokken, malware of door ouders geblokkeerde sites te blokkeren.
 
-• Veilige resolutie: Toegestane zoekopdrachten worden doorgestuurd naar Cloudflare Family DNS (1.1.1.3 / 1.0.0.3).
-• Veiligheidslogboeken: Geblokkeerde domeinen en tijdstempels worden vastgelegd in uw ouderlijk veiligheidslogboek en gesynchroniseerd met uw SafeNest-account.
-• Geen routering van webverkeer: SafeNest onderschept of routeert uw surfverkeer nooit via een externe VPN-server.</string>
+• Veilig opzoeken: Toegestane aanvragen worden doorgestuurd naar de gekozen gezins-DNS (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield of Quad9).
+• Veiligheidslogboeken: Geblokkeerde domeinen worden opgeslagen in het ouderlogboek en gesynchroniseerd met uw account.
+• Geen webverkeer-tunneling: SafeNest leidt uw webverkeer nooit via een externe VPN-tunnel.</string>
     <string name="vpn_disclosure_confirm">DNS-schild inschakelen</string>
     <string name="usage_disclosure_title">Verklaring App-gebruikstoegang</string>
     <string name="usage_disclosure_body">SafeNest gebruikt Gebruikstoegang om de dagelijkse schermtijd per app te meten en afwijkingen in gewoonten lokaal te berekenen. Gebruikssamenvattingen worden alleen gesynchroniseerd met uw ingelogde ouderaccount.</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">Voer uw 4-cijferige ouder-PIN in om terug te keren naar het ouderdashboard.</string>
     <string name="pin_unlock_confirm">Ontgrendelen</string>
     <string name="pin_incorrect_error">Onjuiste 4-cijferige PIN. Probeer het opnieuw.</string>
-    <string name="child_guard_mode">Kindbeveiliging</string>
     <string name="parent_mode">Oudermodus</string>
     <string name="child_guard_active_cd">Kindbeveiliging actief</string>
     <string name="child_guard_paused_title">Apparaat gepauzeerd door ouder</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">Selecteer of voeg een kindprofiel toe om schermtijdinzichten te bekijken.</string>
     <string name="insights_range_today">Vandaag</string>
     <string name="insights_range_7days">7 dagen</string>
-    <string name="insights_duration_hm">%1$du %2$dm</string>
     <string name="insights_donut_chart_cd">Verdeling van schermtijd per appcategorie</string>
     <string name="insights_stacked_bar_cd">Dagelijkse schermtijd van 7 dagen gestapeld per appcategorie</string>
     <string name="insights_percent_of_total">%1$d%% van totaal</string>
@@ -669,7 +664,6 @@
     <string name="banner_auto_prompts_paused">Automatische suggesties gepauzeerd (kritieke beveiligingsupdates blijven actief).</string>
     <string name="banner_event_log_cleared">Lokaal activiteitenlog gewist.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Kind</string>
     <string name="action_save">Opslaan</string>
     <string name="event_ai_coach_query">Vraag gesteld aan ouder-AI-coach</string>
     <string name="event_ai_risk_check">AI-veiligheidscheck uitgevoerd</string>
@@ -684,7 +678,6 @@
     <string name="ai_coach_privacy_pii_note">E-mails, telefoons, OTP\'s &amp; gebruikersnamen lokaal verborgen</string>
     <string name="ai_coach_plan_button">AI-Plan</string>
     <string name="ai_coach_daily_budget_counter">Cloud-aanvragen vandaag: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Auto-terugval AAN</string>
     <string name="ai_coach_origin_on_device">Lokaal Gratis</string>
     <string name="ai_coach_origin_cloud_byok">Cloud BYOK</string>
     <string name="ai_coach_origin_fallback">Lokale terugval (%1$s)</string>
@@ -810,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Dit domein komt overeen met een actieve SafeNest-blokkeerregel (%1$s) en wordt lokaal gestopt zodra DNS-schild draait.</string>
     <string name="ai_risk_dns_tip">Controleer of de Lokale DNS-schild VPN aan staat en bespreek waarom onveilige sites worden gefilterd.</string>
     <string name="ai_risk_catalog_headline">Opvallend risicoprofiel voor %1$d jaar</string>
-    <string name="ai_risk_screenshot_explanation">In de 100%% gratis apparaatmodus analyseert SafeNest geplakte tekst, URL\'s, straattaal en appnamen lokaal zonder afbeeldingen te uploaden. Voeg optioneel BYOK Gemini toe in AI-instellingen voor directe beeldanalyse.</string>
+    <string name="ai_risk_screenshot_explanation">In de 100% gratis apparaatmodus analyseert SafeNest geplakte tekst, URL\'s, straattaal en appnamen lokaal zonder afbeeldingen te uploaden. Voeg optioneel BYOK Gemini toe in AI-instellingen voor directe beeldanalyse.</string>
     <string name="ai_risk_screenshot_tip">Typ elk verdacht bericht, account of URL uit de screenshot hierboven voor directe offline risicoscore.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s activeerde geen signalen voor volwassenen, gokken, malware of oplichting in de lokale SafeNest-engine.</string>
     <string name="ai_risk_safe_text_explanation">Lokaal zijn geen trefwoorden voor pesten, grooming, zelfbeschadiging of oplichting gevonden.</string>
@@ -865,7 +858,6 @@
     <string name="vpn_session_name">SafeNest lokale DNS-proxy</string>
     <string name="auth_continue_local_device">Privé doorgaan op apparaat</string>
     <string name="auth_local_device_hint" formatted="false">Geen account nodig • 100% lokale DNS, regels &amp; AI-veiligheid</string>
-    <string name="auth_local_mode_badge">Lokale privémodus</string>
     <string name="auth_switch_account_mode">Account / modus wisselen</string>
     <string name="shield_privacy_policy_button">Privacybeleid bekijken</string>
     <string name="banner_privacy_policy_note" formatted="false">100% lokale DNS &amp; AI-veiligheid • Geen advertenties • Geen dataverkoop.</string>
@@ -967,7 +959,7 @@
     <string name="edit_child_apply_preset_title">Aanbevolen limieten &amp; filters toepassen</string>
     <string name="edit_child_apply_preset_summary">%1$s/dag • Bedtijd %2$s–%3$s • %4$s</string>
     <string name="age_preset_social_blocked">Social DNS geblokkeerd</string>
-    <string name="age_preset_social_allowed">Social DNS open</string>
+    <string name="age_preset_social_allowed">Sociale DNS open</string>
     <string name="save_changes">Opslaan</string>
     <string name="controls_age_preset_matched">Komt overeen met aanbeveling voor %1$d jaar</string>
     <string name="controls_age_preset_title">Veiligheidspreset voor %1$d jaar beschikbaar</string>
@@ -1103,4 +1095,37 @@
     <string name="chores_icon_school">Studie</string>
     <string name="chores_icon_dining">Maaltijden</string>
     <string name="chores_icon_star">Algemeen</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Log in met Google of kies Lokale modus om door te gaan.</string>
+    <string name="error_firestore_unavailable">Cloudsynchronisatie is momenteel niet beschikbaar.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Domeinregel geblokkeerde app</string>
+    <string name="dns_reason_downtime">Pauze of bedtijdvergrendeling actief</string>
+    <string name="downtime_banner_pause_badge">Gepauzeerd</string>
+    <string name="downtime_banner_pause_title">Internet gepauzeerd</string>
+    <string name="downtime_banner_bedtime_title">Bedtijdvergrendeling actief</string>
+    <string name="downtime_banner_enforced_body">Al het internet geblokkeerd behalve %1$d Altijd-toestaan-site(s).</string>
+    <string name="downtime_banner_bedtime_enforced_body">Nog %1$d min. Alleen %2$d toegestane site(s) blijven open.</string>
+    <string name="downtime_banner_vpn_needed_body">Schakel DNS-schild in om internet te blokkeren behalve toegestane sites.</string>
+    <string name="downtime_manage_bedtime">Bedtijd</string>
+    <string name="downtime_allowlist_cta">Toegestaan (%1$d)</string>
+    <string name="dns_app_rules_active_title">DNS-regels geblokkeerde apps</string>
+    <string name="dns_app_rules_active_body">%1$d geblokkeerde app(s) handhaven %2$d DNS-regel(s)</string>
+    <string name="dns_pause_bedtime_lock_btn">Bedtijdvergrendeling pauzeren</string>
+    <string name="controls_bedtime_active_pill">Actief op DNS-schild</string>
+    <string name="controls_bedtime_window_pill">In bedtijdvenster</string>
+    <string name="rule_bedtime_dns_title">Bedtijd afdwingen via DNS-schild</string>
+    <string name="rule_bedtime_dns_sub">Blokkeert internet tijdens bedtijd behalve toegestane sites</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Geblokkeerd (Pauze/Bedtijd)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · App-regel (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Geblokkeerde app</string>
+    <string name="blocked_sites_app_rule_desc">Automatisch geblokkeerd via app-beperkingen</string>
+    <string name="shield_downtime_bedtime_chip">Bedtijd actief</string>
+    <string name="shield_downtime_paused_chip">Internet gepauzeerd</string>
+    <string name="shield_app_rules_chip">App-regels: %1$d</string>
+    <string name="child_guard_bedtime_title">Bedtijdvergrendeling actief</string>
+    <string name="child_guard_bedtime_body">Tijd om te rusten, %1$s. Internet vergrendeld tot %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d toegestane schoolsite(s) blijven open.</string>
 </resources>

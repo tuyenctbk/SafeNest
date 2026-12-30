@@ -73,6 +73,7 @@ import com.example.R
 import com.example.engine.DnsVerdict
 import com.example.engine.DomainPatternMatch
 import com.example.engine.DomainPatternType
+import com.example.engine.DowntimeStatus
 import com.example.engine.InMemoryDomainBlocklist
 import com.example.engine.UpstreamDnsProvider
 import com.example.service.DnsLogEntry
@@ -81,6 +82,7 @@ import com.example.ui.components.AlwaysAllowExceptionsCard
 import com.example.ui.components.BlockedPatternRow
 import com.example.ui.components.BlockedWebsitesEntryCard
 import com.example.ui.components.ClearBlocklistConfirmationDialog
+import com.example.ui.components.DowntimeShieldStatusCard
 import com.example.ui.components.LivePatternTesterCard
 import com.example.ui.components.PatternComposerCard
 import com.example.ui.components.PatternComposerMode
@@ -106,9 +108,12 @@ fun DnsFilterScreen(
     allowedDomains: List<String> = emptyList(),
     upstreamProvider: UpstreamDnsProvider = UpstreamDnsProvider.CLOUDFLARE_FAMILY,
     totalBlockedWebsitesCount: Int = customBlockedDomains.size,
+    downtimeStatus: DowntimeStatus = DowntimeStatus(),
     activeChildName: String?,
     onOpenBlockedWebsites: () -> Unit = {},
     onToggleDnsVpn: (Boolean) -> Unit,
+    onResumePause: () -> Unit = {},
+    onDisableBedtimeEnforcement: () -> Unit = {},
     onAddDomain: (String) -> Boolean,
     onAddPatternPack: (List<String>) -> Unit,
     onRemoveDomain: (String) -> Unit,
@@ -126,18 +131,19 @@ fun DnsFilterScreen(
     var testQuery by remember { mutableStateOf("") }
     var showClearConfirmDialog by remember { mutableStateOf(false) }
 
-    // Prefer live in-memory snapshot from running VpnService when populated, keeping UI truthful
-    val effectivePatterns = remember(vpnState.activeInMemoryPatterns, customBlockedDomains) {
-        if (vpnState.activeInMemoryPatterns.isNotEmpty() || customBlockedDomains.isEmpty()) {
-            vpnState.activeInMemoryPatterns.ifEmpty { customBlockedDomains }
+    // Prefer live in-memory snapshot from running VpnService when active and non-empty,
+    // while keeping cleared/stopped states strictly synced with LocalPinStore.
+    val effectivePatterns = remember(vpnState.running, vpnState.activeInMemoryPatterns, customBlockedDomains) {
+        if (vpnState.running && customBlockedDomains.isNotEmpty() && vpnState.activeInMemoryPatterns.isNotEmpty()) {
+            vpnState.activeInMemoryPatterns
         } else {
             customBlockedDomains
         }
     }
 
-    val effectiveAllowedDomains = remember(vpnState.allowedInMemoryPatterns, allowedDomains) {
-        if (vpnState.allowedInMemoryPatterns.isNotEmpty() || allowedDomains.isEmpty()) {
-            vpnState.allowedInMemoryPatterns.ifEmpty { allowedDomains }
+    val effectiveAllowedDomains = remember(vpnState.running, vpnState.allowedInMemoryPatterns, allowedDomains) {
+        if (vpnState.running && allowedDomains.isNotEmpty() && vpnState.allowedInMemoryPatterns.isNotEmpty()) {
+            vpnState.allowedInMemoryPatterns
         } else {
             allowedDomains
         }
@@ -149,7 +155,10 @@ fun DnsFilterScreen(
         effectiveAllowedDomains,
         vpnState.lastBlocklistSyncMs,
         vpnState.categoryBlockedPatterns,
-        vpnState.focusBlockedPatterns
+        vpnState.focusBlockedPatterns,
+        vpnState.downtimeActive,
+        vpnState.downtimeReason,
+        vpnState.blockedAppDomainsCount
     ) {
         val cleaned = testQuery.trim()
         if (cleaned.isEmpty()) null else onTestDomainPattern(cleaned)
@@ -347,6 +356,16 @@ fun DnsFilterScreen(
                     }
                 }
             }
+        }
+
+        // 1a. Active Pause / Bedtime Downtime & App-Rule Enforcement Status
+        item(key = "dns_downtime_status") {
+            DowntimeShieldStatusCard(
+                downtimeStatus = downtimeStatus,
+                vpnRunning = vpnState.running,
+                onResumePause = onResumePause,
+                onDisableBedtimeEnforcement = onDisableBedtimeEnforcement
+            )
         }
 
         // 1b. Full Blocked Websites Directory Entry Card (Custom + Built-in DNS Shields)
@@ -631,6 +650,7 @@ fun DnsFilterScreen(
                                 LiveDnsLogRow(
                                     entry = entry,
                                     timeFormatter = logTimeFormatter,
+                                    upstreamPrimaryIp = upstreamProvider.primaryIp,
                                     alreadyCustomBlocked = alreadyBlocked,
                                     alreadyAllowlisted = alreadyAllowed,
                                     onQuickBlockWildcard = { onAddDomain("*.${entry.domain}") },
@@ -692,6 +712,7 @@ private fun HeroMetricPill(
 private fun LiveDnsLogRow(
     entry: DnsLogEntry,
     timeFormatter: SimpleDateFormat,
+    upstreamPrimaryIp: String,
     alreadyCustomBlocked: Boolean,
     alreadyAllowlisted: Boolean,
     onQuickBlockWildcard: () -> Unit,
@@ -734,12 +755,16 @@ private fun LiveDnsLogRow(
                 )
                 Text(
                     text = when {
+                        entry.verdict == DnsVerdict.BLOCKED_DOWNTIME ->
+                            stringResource(R.string.dns_log_downtime_blocked, timeText)
+                        entry.verdict == DnsVerdict.BLOCKED_BLOCKED_APP && !entry.matchedPattern.isNullOrBlank() ->
+                            stringResource(R.string.dns_log_app_rule_blocked, timeText, entry.matchedPattern)
                         isBlocked && !entry.matchedPattern.isNullOrBlank() ->
                             stringResource(R.string.dns_log_matched_pattern, timeText, entry.matchedPattern)
                         isBlocked -> stringResource(R.string.dns_log_sinkholed, timeText)
                         entry.verdict == DnsVerdict.ALLOWED_WHITELIST ->
                             stringResource(R.string.dns_log_allowlisted, timeText)
-                        else -> stringResource(R.string.dns_log_forwarded, timeText)
+                        else -> stringResource(R.string.dns_log_forwarded, timeText, upstreamPrimaryIp)
                     },
                     style = MaterialTheme.typography.labelSmall,
                     color = when {

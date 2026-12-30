@@ -992,7 +992,7 @@ fun SmartDailyScheduleCard(
                     val label = if (mins % 60 == 0) {
                         stringResource(R.string.insights_duration_h, mins / 60)
                     } else {
-                        stringResource(R.string.insights_duration_hm, mins / 60, mins % 60)
+                        stringResource(R.string.hours_minutes_short, mins / 60, mins % 60)
                     }
                     FilterChip(
                         selected = selectedLimit == mins,
@@ -1030,7 +1030,7 @@ fun SmartDailyScheduleCard(
                             }
                             onUpdatePlan(updated)
                         },
-                        label = { Text("$start–$end") },
+                        label = { Text(stringResource(R.string.format_time_range, start, end)) },
                         modifier = Modifier.testTag("schedule_bedtime_${editingKind.name.lowercase()}_${start.replace(":", "")}")
                     )
                 }

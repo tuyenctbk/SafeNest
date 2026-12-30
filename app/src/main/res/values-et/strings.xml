@@ -23,7 +23,6 @@
     <string name="auth_signing_in">Sisselogimine Google\'iga…</string>
     <string name="auth_continue_local_device">Jätka privaatselt seadmes</string>
     <string name="auth_local_device_hint" formatted="false">Kontot pole vaja • 100% DNS, reeglid ja AI-turvalisus seadmes</string>
-    <string name="auth_local_mode_badge">Privaatne seadmerežiim</string>
     <string name="auth_switch_account_mode">Vaheta kontot / režiimi</string>
     <string name="shield_privacy_policy_button">Vaata privaatsuspoliitikat</string>
     <string name="banner_privacy_policy_note" formatted="false">100% DNS ja AI-turvalisus seadmes • Reklaamideta • Andmete müügita.</string>
@@ -43,7 +42,6 @@
     <string name="auth_err_generic">Sisselogimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="parent_default_name">Lapsevanem</string>
     <string name="child_default_name">Laps</string>
-    <string name="default_device_model">Android seade</string>
     <string name="default_phone_model">Android telefon</string>
 
     <!-- Navigation & Top Bar -->
@@ -81,6 +79,7 @@
     <string name="resume_device">Jätka</string>
     <string name="status_paused">Peatatud</string>
     <string name="status_active">Aktiivne</string>
+    <string name="status_bedtime">Uneaeg</string>
     <string name="battery_cd">Aku</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d min</string>
@@ -115,16 +114,13 @@
     <string name="dns_metric_inspected">Kontrollitud</string>
     <string name="dns_metric_blocked">Blokeeritud</string>
     <string name="dns_metric_custom_rules">Kohandatud reeglid</string>
-    <string name="dns_add_domain_title">Lisa domeen blokeerimisloendisse</string>
     <string name="dns_add_domain_synced">Rakendatud mälus kohe ja sünkroonitud seadmega %1$s</string>
     <string name="dns_add_domain_local">Jõustub kohe selles seadmes</string>
-    <string name="dns_domain_input_label">Domeen (nt ads.example.com)</string>
     <string name="dns_clear_input_cd">Tühjenda domeeniväli</string>
     <string name="dns_block_button">Blokeeri</string>
     <string name="dns_block_cd">Blokeeri domeen</string>
     <string name="dns_quick_add">Kiirlisamine</string>
     <string name="dns_blocklist_title">Mälusisene blokeerimisloend (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Hõlmab automaatselt kõiki alamdomeene</string>
     <string name="dns_clear_all">Tühjenda</string>
     <string name="dns_clear_all_cd">Tühjenda kõik domeenid</string>
     <string name="dns_filter_blocklist_label">Filtreeri loendit</string>
@@ -138,7 +134,7 @@
     <string name="dns_status_blocked">Blokeeritud</string>
     <string name="dns_status_allowed">Lubatud</string>
     <string name="dns_log_sinkholed">%1$s • Blokeeritud</string>
-    <string name="dns_log_forwarded">%1$s • Edastatud 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Edastatud (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Reeglid ja graafikud</string>
@@ -197,7 +193,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">Seadme kilp ja labor</string>
     <string name="shield_vpn_title">Kohalik DNS VPN kilp</string>
-    <string name="shield_vpn_active_sub">Aktiivne • Ainult 10.0.0.1 DNS-tunnel (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Aktiivne • Kohalik 10.0.0.1 DNS-tunnel</string>
     <string name="shield_vpn_stopped_sub">Peatatud • Kaugserverite kuludeta</string>
     <string name="action_start">Alusta</string>
     <string name="action_stop">Peata</string>
@@ -269,9 +265,9 @@
     <string name="vpn_disclosure_title">Kohaliku DNS VPN teade</string>
     <string name="vpn_disclosure_body">SafeNest kasutab Androidi VpnService\'it kohalikult selles seadmes, et kontrollida DNS-päringuid (port 53) ja blokeerida täiskasvanute, hasartmängude, pahavara või vanema blokeeritud saite.
 
-• Turvalised päringud: lubatud päringud edastatakse Cloudflare Family DNS-i (1.1.1.3 / 1.0.0.3).
-• Turvalogid: blokeeritud domeenid ja ajatemplid salvestatakse vanema logisse ja sünkroonitakse SafeNest kontoga.
-• Veebiliikluse ümbersuunamiseta: SafeNest ei suuna kunagi sinu sirvimisliiklust läbi kaug-VPN tunneli.</string>
+• Turvalised päringud: Lubatud päringud edastatakse valitud peresõbralikule DNS-serverile (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield või Quad9).
+• Turvalogid: Blokeeritud domeenid ja ajad salvestatakse vanema turvalogisse ning sünkroonitakse sinu kontoga.
+• Veebiliiklust ei suunata: SafeNest ei suuna kunagi sinu veebisirvimist läbi ühegi kaug-VPN-tunneli.</string>
     <string name="vpn_disclosure_confirm">Luba DNS-kilp</string>
     <string name="usage_disclosure_title">Rakenduste kasutusjuurdepääsu teade</string>
     <string name="usage_disclosure_body">SafeNest kasutab kasutusjuurdepääsu, et mõõta päevast ekraaniaega ja arvutada seadmes harjumuste kõrvalekaldeid. Kokkuvõtted sünkroonitakse ainult sinu vanema kontoga.</string>
@@ -293,7 +289,6 @@
     <string name="pin_unlock_subtitle">Sisesta 4-kohaline vanema PIN, et naasta vanema juhtpaneelile.</string>
     <string name="pin_unlock_confirm">Ava lukust</string>
     <string name="pin_incorrect_error">Vale 4-kohaline PIN. Proovi uuesti.</string>
-    <string name="child_guard_mode">Lapse kaitse-režiim</string>
     <string name="parent_mode">Vanema režiim</string>
     <string name="child_guard_active_cd">Lapse kaitse aktiivne</string>
     <string name="child_guard_paused_title">Seade on vanema poolt peatatud</string>
@@ -432,7 +427,6 @@
     <string name="insights_no_child_selected">Vali või lisa lapse profiil, et näha ekraaniaja ülevaateid.</string>
     <string name="insights_range_today">Täna</string>
     <string name="insights_range_7days">7 päeva</string>
-    <string name="insights_duration_hm">%1$d t %2$d min</string>
     <string name="insights_donut_chart_cd">Ekraaniaja jaotus rakenduse kategooriate järgi</string>
     <string name="insights_stacked_bar_cd">7 päeva ekraaniaeg kategooriate järgi</string>
     <string name="insights_percent_of_total">%1$d%% kogumahust</string>
@@ -677,7 +671,6 @@
     <string name="banner_auto_prompts_paused">Nutisoovitused peatatud (olulised turvauuendused jäävad aktiivseks).</string>
     <string name="banner_event_log_cleared">Kohalik sündmuste logi tühjendatud.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Laps</string>
     <string name="action_save">Salvesta</string>
     <string name="event_ai_coach_query">Küsiti vanema AI-nõustajalt</string>
     <string name="event_ai_risk_check">Tehti AI riskikontroll</string>
@@ -692,7 +685,6 @@
     <string name="ai_coach_privacy_pii_note">E-postid, telefonid, OTP-d ja nimed peidetakse kohalikult</string>
     <string name="ai_coach_plan_button">AI plaan</string>
     <string name="ai_coach_daily_budget_counter">Pilvepäringud täna: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Automaatne varu SEES</string>
     <string name="ai_coach_origin_on_device">Seadmes tasuta</string>
     <string name="ai_coach_origin_cloud_byok">Pilve BYOK</string>
     <string name="ai_coach_origin_fallback">Seadme varu (%1$s)</string>
@@ -1107,4 +1099,37 @@
     <string name="chores_icon_school">Õppimine</string>
     <string name="chores_icon_dining">Söögid</string>
     <string name="chores_icon_star">Üldine</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Jätkamiseks logi sisse Google\'iga või vali kohalik režiim.</string>
+    <string name="error_firestore_unavailable">Pilvesünkroonimine pole praegu saadaval.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Blokeeritud rakenduse domeenireegel</string>
+    <string name="dns_reason_downtime">Paus või uneaja lukk aktiivne</string>
+    <string name="downtime_banner_pause_badge">Peatatud</string>
+    <string name="downtime_banner_pause_title">Internet peatatud</string>
+    <string name="downtime_banner_bedtime_title">Uneaja lukk aktiivne</string>
+    <string name="downtime_banner_enforced_body">Kogu internet blokeeritud, v.a %1$d alati lubatud saiti.</string>
+    <string name="downtime_banner_bedtime_enforced_body">Veel %1$d min. Avatud on vaid %2$d lubatud saiti.</string>
+    <string name="downtime_banner_vpn_needed_body">Lülita sisse DNS-kilp, et blokeerida internet peale lubatud saitide.</string>
+    <string name="downtime_manage_bedtime">Uneaeg</string>
+    <string name="downtime_allowlist_cta">Lubatud (%1$d)</string>
+    <string name="dns_app_rules_active_title">Blokeeritud rakenduste DNS-reeglid</string>
+    <string name="dns_app_rules_active_body">%1$d blokeeritud rakendust jõustavad %2$d DNS-reeglit</string>
+    <string name="dns_pause_bedtime_lock_btn">Peata uneaja lukk</string>
+    <string name="controls_bedtime_active_pill">Aktiivne DNS-kilbis</string>
+    <string name="controls_bedtime_window_pill">Uneaja vahemikus</string>
+    <string name="rule_bedtime_dns_title">Jõusta uneaeg DNS-kilbis</string>
+    <string name="rule_bedtime_dns_sub">Blokeerib uneajal interneti peale alati lubatud saitide</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Blokeeritud (Paus/Uneaeg)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Rakenduse reegel (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Blokeeritud rakendus</string>
+    <string name="blocked_sites_app_rule_desc">Automaatselt blokeeritud rakenduste piirangutest</string>
+    <string name="shield_downtime_bedtime_chip">Uneaja lukk aktiivne</string>
+    <string name="shield_downtime_paused_chip">Internet peatatud</string>
+    <string name="shield_app_rules_chip">Rakenduse reeglid: %1$d</string>
+    <string name="child_guard_bedtime_title">Uneaja lukk aktiivne</string>
+    <string name="child_guard_bedtime_body">Aeg puhata, %1$s. Internet on lukus kuni %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d alati lubatud õppesait jääb avatuks.</string>
 </resources>

@@ -40,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -66,6 +67,9 @@ import com.example.R
 import com.example.data.ChildProfile
 import com.example.engine.CategoryEnforcementSnapshot
 import com.example.engine.DailySchedulePlan
+import com.example.engine.DowntimeEnforcementEngine
+import com.example.engine.DowntimeEnforcementReason
+import com.example.engine.DowntimeStatus
 import com.example.engine.FocusSessionState
 import com.example.service.InstalledLauncherApp
 import com.example.ui.components.BlockedWebsitesEntryCard
@@ -75,6 +79,8 @@ import com.example.ui.components.ControlsChildProfileCard
 import com.example.ui.components.ControlsFocusEntryCard
 import com.example.ui.components.SmartDailyScheduleCard
 import com.example.ui.components.pressSpringScale
+import com.example.ui.theme.AvatarIndigo
+import com.example.ui.theme.StatusSafeGreen
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -87,9 +93,11 @@ fun ControlsScreen(
     customBlockedWebsitesCount: Int = 0,
     vpnRunning: Boolean = false,
     focusSession: FocusSessionState = FocusSessionState(),
+    downtimeStatus: DowntimeStatus = DowntimeStatus(),
     dailySchedulePlan: DailySchedulePlan = DailySchedulePlan(),
     onOpenFocusSheet: () -> Unit = {},
     onStopFocus: () -> Unit = {},
+    onToggleBedtimeEnforcement: (Boolean) -> Unit = {},
     onUpdateDailySchedule: (DailySchedulePlan) -> Unit = {},
     onApplyTodaySchedule: (ChildProfile, DailySchedulePlan) -> Unit = { _, _ -> },
     onOpenCategoryLimits: () -> Unit,
@@ -261,6 +269,22 @@ fun ControlsScreen(
                 title = stringResource(R.string.bedtime_title),
                 subtitle = stringResource(R.string.bedtime_window_subtitle, activeChild.bedtimeStart, activeChild.bedtimeEnd)
             ) {
+                if (downtimeStatus.bedtimeEnabled && downtimeStatus.bedtimeActive) {
+                    Surface(
+                        shape = RoundedCornerShape(10.dp),
+                        color = AvatarIndigo.copy(alpha = 0.13f)
+                    ) {
+                        Text(
+                            text = stringResource(
+                                if (vpnRunning) R.string.controls_bedtime_active_pill else R.string.controls_bedtime_window_pill
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = AvatarIndigo,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                        )
+                    }
+                }
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -277,6 +301,14 @@ fun ControlsScreen(
                         )
                     }
                 }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                RuleToggleRow(
+                    title = stringResource(R.string.rule_bedtime_dns_title),
+                    subtitle = stringResource(R.string.rule_bedtime_dns_sub),
+                    checked = downtimeStatus.bedtimeEnabled,
+                    tag = "toggle_bedtime_dns_enforcement",
+                    onCheckedChange = onToggleBedtimeEnforcement
+                )
             }
         }
 
@@ -423,6 +455,25 @@ fun ControlsScreen(
                 title = stringResource(R.string.app_restrictions_title, activeChild.blockedAppPackages.size),
                 subtitle = stringResource(R.string.app_restrictions_subtitle)
             ) {
+                if (downtimeStatus.blockedAppPatterns.isNotEmpty()) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = StatusSafeGreen.copy(alpha = 0.11f),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = stringResource(
+                                R.string.dns_app_rules_active_body,
+                                downtimeStatus.blockedAppPackages.size,
+                                downtimeStatus.blockedAppPatterns.size
+                            ),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = StatusSafeGreen,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                        )
+                    }
+                }
                 OutlinedTextField(
                     value = appSearchQuery,
                     onValueChange = { appSearchQuery = it },
@@ -455,6 +506,7 @@ fun ControlsScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         visibleApps.forEach { app ->
                             val isBlocked = activeChild.blockedAppPackages.contains(app.packageName)
+                            val hasDnsRule = DowntimeEnforcementEngine.hasDnsMappingForPackage(app.packageName)
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -463,12 +515,40 @@ fun ControlsScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = app.label,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                    ) {
+                                        Text(
+                                            text = app.label,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f, fill = false)
+                                        )
+                                        if (hasDnsRule) {
+                                            Surface(
+                                                shape = RoundedCornerShape(6.dp),
+                                                color = if (isBlocked) {
+                                                    MaterialTheme.colorScheme.errorContainer
+                                                } else {
+                                                    MaterialTheme.colorScheme.primaryContainer
+                                                }
+                                            ) {
+                                                Text(
+                                                    text = stringResource(R.string.controls_app_dns_badge),
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    fontWeight = FontWeight.Bold,
+                                                    color = if (isBlocked) {
+                                                        MaterialTheme.colorScheme.onErrorContainer
+                                                    } else {
+                                                        MaterialTheme.colorScheme.onPrimaryContainer
+                                                    },
+                                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                                                )
+                                            }
+                                        }
+                                    }
                                     Text(
                                         text = app.packageName,
                                         style = MaterialTheme.typography.labelSmall,

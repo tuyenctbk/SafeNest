@@ -23,7 +23,6 @@
     <string name="auth_signing_in">Kirjaudutaan Googlella…</string>
     <string name="auth_continue_local_device">Jatka yksityisesti laitteella</string>
     <string name="auth_local_device_hint" formatted="false">Ei tiliä tarvita • 100% DNS, säännöt ja AI-turva laitteella</string>
-    <string name="auth_local_mode_badge">Yksityinen laitetila</string>
     <string name="auth_switch_account_mode">Vaihda tiliä / tilaa</string>
     <string name="shield_privacy_policy_button">Näytä tietosuojakäytäntö</string>
     <string name="banner_privacy_policy_note" formatted="false">100% DNS- ja AI-turva laitteella • Ei mainoksia • Ei tietojen myyntiä.</string>
@@ -43,7 +42,6 @@
     <string name="auth_err_generic">Kirjautuminen epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="parent_default_name">Vanhempi</string>
     <string name="child_default_name">Lapsi</string>
-    <string name="default_device_model">Android-laite</string>
     <string name="default_phone_model">Android-puhelin</string>
 
     <!-- Navigation & Top Bar -->
@@ -81,6 +79,7 @@
     <string name="resume_device">Jatka</string>
     <string name="status_paused">Keskeytetty</string>
     <string name="status_active">Aktiivinen</string>
+    <string name="status_bedtime">Nukkumaanmenoaika</string>
     <string name="battery_cd">Akku</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d min</string>
@@ -115,16 +114,13 @@
     <string name="dns_metric_inspected">Tarkistettu</string>
     <string name="dns_metric_blocked">Estetty</string>
     <string name="dns_metric_custom_rules">Omat säännöt</string>
-    <string name="dns_add_domain_title">Lisää oma toimialue estolistalle</string>
     <string name="dns_add_domain_synced">Otetaan heti käyttöön muistissa ja synkronoidaan laitteeseen %1$s</string>
     <string name="dns_add_domain_local">Astuu voimaan välittömästi tällä laitteella</string>
-    <string name="dns_domain_input_label">Toimialue (esim. ads.example.com)</string>
     <string name="dns_clear_input_cd">Tyhjennä toimialuekenttä</string>
     <string name="dns_block_button">Estä</string>
     <string name="dns_block_cd">Estä toimialue</string>
     <string name="dns_quick_add">Pikalisäys</string>
     <string name="dns_blocklist_title">Muistin estolista (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Sisältää kaikki alitoimialueet automaattisesti</string>
     <string name="dns_clear_all">Tyhjennä</string>
     <string name="dns_clear_all_cd">Tyhjennä kaikki toimialueet</string>
     <string name="dns_filter_blocklist_label">Suodata estolistaa</string>
@@ -138,7 +134,7 @@
     <string name="dns_status_blocked">Estetty</string>
     <string name="dns_status_allowed">Sallittu</string>
     <string name="dns_log_sinkholed">%1$s • Estetty</string>
-    <string name="dns_log_forwarded">%1$s • Välitetty 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Ohjattu (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Säännöt ja aikataulut</string>
@@ -197,7 +193,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">Paikallinen kilpi ja laboratorio</string>
     <string name="shield_vpn_title">Paikallinen DNS VPN -kilpi</string>
-    <string name="shield_vpn_active_sub">Aktiivinen • Vain 10.0.0.1 DNS-tunneli (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Aktiivinen • Paikallinen 10.0.0.1 DNS-tunneli</string>
     <string name="shield_vpn_stopped_sub">Pysäytetty • Ei etäpalvelinkuluja</string>
     <string name="action_start">Aloita</string>
     <string name="action_stop">Pysäytä</string>
@@ -269,9 +265,9 @@
     <string name="vpn_disclosure_title">Paikallisen DNS-VPN:n ilmoitus</string>
     <string name="vpn_disclosure_body">SafeNest käyttää Android VpnServiceä paikallisesti tällä laitteella tarkistaakseen DNS-pyynnöt (portti 53) ja estääkseen aikuis-, uhkapeli-, haittaohjelma- tai vanhemman estämät sivustot.
 
-• Turvalliset haut: sallitut pyynnöt välitetään Cloudflare Family DNS:lle (1.1.1.3 / 1.0.0.3).
-• Turvalokit: estetyt toimialueet ja aikaleimat tallennetaan vanhemman lokiin ja synkronoidaan SafeNest-tilille.
-• Ei verkkoliikenteen reititystä: SafeNest ei koskaan reititä selailuliikennettäsi etä-VPN-tunnelin kautta.</string>
+• Turvalliset haut: Sallitut kyselyt ohjataan valitsemaasi perhe-DNS-palveluun (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield tai Quad9).
+• Turvalokit: Estetyt verkkotunnukset ja ajat tallennetaan vanhemman lokiin ja synkronoidaan tiliisi.
+• Ei verkkoliikenteen kierrätystä: SafeNest ei koskaan reititä selausliikennettäsi etä-VPN-tunnelin kautta.</string>
     <string name="vpn_disclosure_confirm">Ota DNS-kilpi käyttöön</string>
     <string name="usage_disclosure_title">Sovellusten käyttöoikeuden ilmoitus</string>
     <string name="usage_disclosure_body">SafeNest käyttää käyttöoikeutta päivittäisen ruutuajan mittaamiseen ja poikkeamien laskemiseen paikallisesti. Yhteenvedot synkronoidaan vain vanhemman tilille.</string>
@@ -293,7 +289,6 @@
     <string name="pin_unlock_subtitle">Anna 4-numeroinen vanhemman PIN palataksesi hallintapaneeliin.</string>
     <string name="pin_unlock_confirm">Avaa lukitus</string>
     <string name="pin_incorrect_error">Virheellinen 4-numeroinen PIN. Yritä uudelleen.</string>
-    <string name="child_guard_mode">Lapsisuojatila</string>
     <string name="parent_mode">Vanhempitila</string>
     <string name="child_guard_active_cd">Lapsisuoja aktiivinen</string>
     <string name="child_guard_paused_title">Vanhempi on keskeyttänyt laitteen</string>
@@ -432,7 +427,6 @@
     <string name="insights_no_child_selected">Valitse tai lisää lapsiprofiili nähdäksesi ruutuaikatiedot.</string>
     <string name="insights_range_today">Tänään</string>
     <string name="insights_range_7days">7 päivää</string>
-    <string name="insights_duration_hm">%1$d t %2$d min</string>
     <string name="insights_donut_chart_cd">Ruutuajan jakauma sovellusluokittain</string>
     <string name="insights_stacked_bar_cd">7 päivän ruutuaika luokittain</string>
     <string name="insights_percent_of_total">%1$d%% kokonaisajasta</string>
@@ -677,7 +671,6 @@
     <string name="banner_auto_prompts_paused">Älyehdotukset tauolla (tärkeät turvapäivitykset säilyvät).</string>
     <string name="banner_event_log_cleared">Paikallinen tapahtumaloki tyhjennetty.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Lapsi</string>
     <string name="action_save">Tallenna</string>
     <string name="event_ai_coach_query">Kysymys AI-valmentajalle</string>
     <string name="event_ai_risk_check">AI-riskitarkistus suoritettu</string>
@@ -692,7 +685,6 @@
     <string name="ai_coach_privacy_pii_note">Sähköpostit, puhelimet, OTP:t ja nimimerkit salataan paikallisesti</string>
     <string name="ai_coach_plan_button">AI-tila</string>
     <string name="ai_coach_daily_budget_counter">Pilvikutsut tänään: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Automaattinen vara PÄÄLLÄ</string>
     <string name="ai_coach_origin_on_device">Paikallinen ilmainen</string>
     <string name="ai_coach_origin_cloud_byok">Pilvi BYOK</string>
     <string name="ai_coach_origin_fallback">Paikallinen vara (%1$s)</string>
@@ -1107,4 +1099,37 @@
     <string name="chores_icon_school">Opiskelu</string>
     <string name="chores_icon_dining">Ateriat</string>
     <string name="chores_icon_star">Yleinen</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Jatka kirjautumalla Googlella tai valitsemalla paikallinen tila.</string>
+    <string name="error_firestore_unavailable">Pilvisynkronointi ei ole juuri nyt käytettävissä.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Estetyn sovelluksen verkkotunnussääntö</string>
+    <string name="dns_reason_downtime">Tauko tai nukkuma-ajan lukitus päällä</string>
+    <string name="downtime_banner_pause_badge">Keskeytetty</string>
+    <string name="downtime_banner_pause_title">Internet keskeytetty</string>
+    <string name="downtime_banner_bedtime_title">Nukkuma-ajan lukitus päällä</string>
+    <string name="downtime_banner_enforced_body">Kaikki netti estetty paitsi %1$d aina sallittu sivusto.</string>
+    <string name="downtime_banner_bedtime_enforced_body">%1$d min jäljellä. Vain %2$d sallittua sivustoa on auki.</string>
+    <string name="downtime_banner_vpn_needed_body">Ota DNS-suoja käyttöön estääksesi netin muita kuin sallittuja sivuja.</string>
+    <string name="downtime_manage_bedtime">Nukkuma-aika</string>
+    <string name="downtime_allowlist_cta">Sallitut (%1$d)</string>
+    <string name="dns_app_rules_active_title">Estettyjen sovellusten DNS-säännöt</string>
+    <string name="dns_app_rules_active_body">%1$d estettyä sovellusta valvoo %2$d DNS-sääntöä</string>
+    <string name="dns_pause_bedtime_lock_btn">Keskeytä nukkuma-ajan lukko</string>
+    <string name="controls_bedtime_active_pill">Käytössä DNS-suojassa</string>
+    <string name="controls_bedtime_window_pill">Nukkuma-aika menossa</string>
+    <string name="rule_bedtime_dns_title">Pakota nukkuma-aika DNS-suojassa</string>
+    <string name="rule_bedtime_dns_sub">Estää netin yöllä paitsi aina sallitut sivustot</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Estetty (Tauko/Yö)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Sovellussääntö (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Estetty sovellus</string>
+    <string name="blocked_sites_app_rule_desc">Estetty automaattisesti sovellusrajoituksista</string>
+    <string name="shield_downtime_bedtime_chip">Yölukitus päällä</string>
+    <string name="shield_downtime_paused_chip">Netti keskeytetty</string>
+    <string name="shield_app_rules_chip">Sovellussäännöt: %1$d</string>
+    <string name="child_guard_bedtime_title">Nukkuma-ajan lukitus päällä</string>
+    <string name="child_guard_bedtime_body">Aika levätä, %1$s. Internet on lukittu klo %2$s asti.</string>
+    <string name="child_guard_allowlist_open_note">%1$d sallittu koulusivusto pysyy auki.</string>
 </resources>

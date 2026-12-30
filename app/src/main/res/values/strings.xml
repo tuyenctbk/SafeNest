@@ -24,7 +24,6 @@
     <string name="auth_signing_in">Signing in with Google…</string>
     <string name="auth_continue_local_device">Continue Privately on Device</string>
     <string name="auth_local_device_hint" formatted="false">No account required • 100% on-device DNS, rules &amp; AI safety</string>
-    <string name="auth_local_mode_badge">On-Device Private Mode</string>
     <string name="auth_switch_account_mode">Switch Account / Mode</string>
     <string name="shield_privacy_policy_button">View Privacy Policy</string>
     <string name="banner_privacy_policy_note" formatted="false">100% on-device DNS &amp; AI safety • Zero ads • Zero data selling.</string>
@@ -44,7 +43,6 @@
     <string name="auth_err_generic">Sign in failed. Please check your connection and try again.</string>
     <string name="parent_default_name">Parent</string>
     <string name="child_default_name">Child</string>
-    <string name="default_device_model">Android Device</string>
     <string name="default_phone_model">Android Phone</string>
 
     <!-- Navigation & Top Bar -->
@@ -82,6 +80,7 @@
     <string name="resume_device">Resume</string>
     <string name="status_paused">Paused</string>
     <string name="status_active">Active</string>
+    <string name="status_bedtime">Bedtime</string>
     <string name="battery_cd">Battery</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$dm</string>
@@ -116,16 +115,13 @@
     <string name="dns_metric_inspected">Inspected</string>
     <string name="dns_metric_blocked">Blocked</string>
     <string name="dns_metric_custom_rules">Custom Rules</string>
-    <string name="dns_add_domain_title">Add Custom Domain to Blocklist</string>
     <string name="dns_add_domain_synced">Applied instantly in memory &amp; synced to %1$s</string>
     <string name="dns_add_domain_local">Takes effect right away on this device</string>
-    <string name="dns_domain_input_label">Domain (e.g. ads.example.com)</string>
     <string name="dns_clear_input_cd">Clear Domain Input</string>
     <string name="dns_block_button">Block</string>
     <string name="dns_block_cd">Block Domain</string>
     <string name="dns_quick_add">Quick Add</string>
     <string name="dns_blocklist_title">In-Memory Blocklist (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Includes all subdomains automatically</string>
     <string name="dns_clear_all">Clear</string>
     <string name="dns_clear_all_cd">Clear All Domains</string>
     <string name="dns_filter_blocklist_label">Filter blocklist</string>
@@ -139,7 +135,7 @@
     <string name="dns_status_blocked">Blocked</string>
     <string name="dns_status_allowed">Allowed</string>
     <string name="dns_log_sinkholed">%1$s • Blocked</string>
-    <string name="dns_log_forwarded">%1$s • Forwarded 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Forwarded (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Rules &amp; Schedules</string>
@@ -198,7 +194,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">On-Device Shield &amp; Lab</string>
     <string name="shield_vpn_title">Local DNS VPN Shield</string>
-    <string name="shield_vpn_active_sub">Active • 10.0.0.1 DNS tunnel only (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Active • 10.0.0.1 local DNS tunnel</string>
     <string name="shield_vpn_stopped_sub">Stopped • Zero remote server cost</string>
     <string name="action_start">Start</string>
     <string name="action_stop">Stop</string>
@@ -270,7 +266,7 @@
     <string name="vpn_disclosure_title">Local DNS VPN Disclosure</string>
     <string name="vpn_disclosure_body">SafeNest uses Android VpnService locally on this device to inspect DNS domain requests (port 53) and block adult, gambling, malware, or parent-blocked websites.
 
-• Safe upstream lookups: Allowed queries are forwarded to Cloudflare Family DNS (1.1.1.3 / 1.0.0.3) for safe resolution.
+• Safe upstream lookups: Allowed queries are forwarded to your selected family-safe DNS resolver (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield, or Quad9).
 • Safety logs: Blocked domains and timestamps are recorded in your parent safety log and synced to your SafeNest account.
 • Zero web traffic routing: SafeNest never intercepts or routes your web browsing traffic through any remote VPN tunnel.</string>
     <string name="vpn_disclosure_confirm">Enable DNS Shield</string>
@@ -294,7 +290,6 @@
     <string name="pin_unlock_subtitle">Enter your 4-digit Parent PIN to return to the Parent Dashboard.</string>
     <string name="pin_unlock_confirm">Unlock</string>
     <string name="pin_incorrect_error">Incorrect 4-digit PIN. Please try again.</string>
-    <string name="child_guard_mode">Child Guard Mode</string>
     <string name="parent_mode">Parent Mode</string>
     <string name="child_guard_active_cd">Child Guard Active</string>
     <string name="child_guard_paused_title">Device Paused by Parent</string>
@@ -433,7 +428,6 @@
     <string name="insights_no_child_selected">Select or add a child profile to view screen-time insights.</string>
     <string name="insights_range_today">Today</string>
     <string name="insights_range_7days">7 Days</string>
-    <string name="insights_duration_hm">%1$dh %2$dm</string>
     <string name="insights_donut_chart_cd">Screen time distribution by app category</string>
     <string name="insights_stacked_bar_cd">7-day daily screen time stacked by app category</string>
     <string name="insights_percent_of_total">%1$d%% of total</string>
@@ -678,7 +672,6 @@
     <string name="banner_auto_prompts_paused">Smart auto-suggestions paused (critical security updates remain active).</string>
     <string name="banner_event_log_cleared">Local event log cleared.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Child</string>
     <string name="action_save">Save</string>
     <string name="event_ai_coach_query">Parent AI coach question asked</string>
     <string name="event_ai_risk_check">AI safety risk check run</string>
@@ -693,7 +686,6 @@
     <string name="ai_coach_privacy_pii_note">Emails, phones, OTPs &amp; handles redacted locally</string>
     <string name="ai_coach_plan_button">AI Plan</string>
     <string name="ai_coach_daily_budget_counter">Cloud calls today: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Auto-fallback ON</string>
     <string name="ai_coach_origin_on_device">On-Device Free</string>
     <string name="ai_coach_origin_cloud_byok">Cloud BYOK</string>
     <string name="ai_coach_origin_fallback">On-Device Fallback (%1$s)</string>
@@ -1108,4 +1100,40 @@
     <string name="chores_icon_school">Study</string>
     <string name="chores_icon_dining">Meals</string>
     <string name="chores_icon_star">General</string>
+    <string name="badge_max_plus" translatable="false">9+</string>
+    <string name="default_bedtime_start" translatable="false">21:30</string>
+    <string name="default_bedtime_end" translatable="false">06:30</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Sign in with Google or choose Local Mode to continue.</string>
+    <string name="error_firestore_unavailable">Cloud sync is currently unavailable.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Blocked app domain rule</string>
+    <string name="dns_reason_downtime">Pause or bedtime lock active</string>
+    <string name="downtime_banner_pause_badge">Paused</string>
+    <string name="downtime_banner_pause_title">Internet Paused</string>
+    <string name="downtime_banner_bedtime_title">Bedtime Lock Active</string>
+    <string name="downtime_banner_enforced_body">All internet blocked except %1$d Always-Allow site(s).</string>
+    <string name="downtime_banner_bedtime_enforced_body">%1$d min left. Only %2$d Always-Allow site(s) stay open.</string>
+    <string name="downtime_banner_vpn_needed_body">Turn on DNS Shield to block internet while keeping Always-Allow sites open.</string>
+    <string name="downtime_manage_bedtime">Bedtime</string>
+    <string name="downtime_allowlist_cta">Always-Allow (%1$d)</string>
+    <string name="dns_app_rules_active_title">Blocked-App DNS Rules</string>
+    <string name="dns_app_rules_active_body">%1$d blocked app(s) enforcing %2$d DNS domain rule(s)</string>
+    <string name="dns_pause_bedtime_lock_btn">Pause Bedtime Lock</string>
+    <string name="controls_bedtime_active_pill">Enforcing on DNS Shield</string>
+    <string name="controls_bedtime_window_pill">In bedtime window</string>
+    <string name="rule_bedtime_dns_title">Enforce Bedtime on DNS Shield</string>
+    <string name="rule_bedtime_dns_sub">Blocks internet except Always-Allow sites during bedtime</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Blocked (Pause/Bedtime)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Blocked app rule (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Blocked App</string>
+    <string name="blocked_sites_app_rule_desc">Auto-blocked from toggled App Restrictions</string>
+    <string name="shield_downtime_bedtime_chip">Bedtime lock active</string>
+    <string name="shield_downtime_paused_chip">Internet paused</string>
+    <string name="shield_app_rules_chip">App rules: %1$d</string>
+    <string name="child_guard_bedtime_title">Bedtime Lock Active</string>
+    <string name="child_guard_bedtime_body">Time to rest, %1$s. Internet is locked until %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d Always-Allow school site(s) stay open.</string>
 </resources>

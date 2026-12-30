@@ -91,10 +91,13 @@ import com.example.data.SafetyAlert
 import com.example.data.UiState
 import com.example.engine.ChildChoresSnapshot
 import com.example.engine.DailyChoreItem
+import com.example.engine.DowntimeEnforcementReason
+import com.example.engine.DowntimeStatus
 import com.example.engine.FocusSessionState
 import com.example.engine.ProtectionReadinessEngine
 import com.example.engine.ProtectionSetupStepId
 import com.example.service.DeviceHealthStatus
+import com.example.ui.components.ActiveDowntimeBanner
 import com.example.ui.components.ActiveFocusModeBanner
 import com.example.ui.components.AiCoachEntryCard
 import com.example.ui.components.BlockedWebsitesEntryCard
@@ -106,8 +109,12 @@ import com.example.ui.components.ambientBreathScale
 import com.example.ui.components.avatarColorFor
 import com.example.ui.components.pressSpringScale
 import com.example.ui.components.shimmerPlaceholder
+import com.example.ui.theme.HeroBedtimeEnd
+import com.example.ui.theme.HeroBedtimeStart
 import com.example.ui.theme.HeroEmeraldEnd
 import com.example.ui.theme.HeroEmeraldStart
+import com.example.ui.theme.HeroSlateEnd
+import com.example.ui.theme.HeroSlateStart
 import com.example.engine.ChildRequestsSnapshot
 import com.example.engine.ParentRequestItem
 import com.example.ui.components.DashboardRequestsInboxCard
@@ -129,6 +136,7 @@ fun DashboardScreen(
     customBlockedWebsitesCount: Int = 0,
     aiCoachPrefs: AiCoachPreferences = AiCoachPreferences(),
     focusSession: FocusSessionState = FocusSessionState(),
+    downtimeStatus: DowntimeStatus = DowntimeStatus(),
     hasParentPin: Boolean = false,
     choresSnapshot: ChildChoresSnapshot = ChildChoresSnapshot(childId = ""),
     onAddChore: () -> Unit = {},
@@ -160,6 +168,8 @@ fun DashboardScreen(
     onNavigateToShield: () -> Unit,
     onOpenUsageInsights: () -> Unit,
     onOpenBlockedWebsites: () -> Unit = {},
+    onOpenBedtimeControls: () -> Unit = {},
+    onOpenDnsAllowlist: () -> Unit = {},
     onOpenAiCoach: () -> Unit = {},
     onRequestChildMode: () -> Unit
 ) {
@@ -327,6 +337,22 @@ fun DashboardScreen(
                     )
                 }
 
+                // Live Pause / Bedtime Downtime Lock Banner (visible when manual pause or bedtime window active)
+                item(key = "active_downtime_banner", contentType = "downtime_banner") {
+                    ActiveDowntimeBanner(
+                        downtimeStatus = downtimeStatus,
+                        vpnRunning = deviceHealth.vpnRunning,
+                        onResumePause = {
+                            if (activeChild.downtimePaused) {
+                                onTogglePause(activeChild)
+                            }
+                        },
+                        onOpenBedtimeControls = onOpenBedtimeControls,
+                        onOpenAllowlist = onOpenDnsAllowlist,
+                        onEnableVpn = { onToggleVpnRequest(true) }
+                    )
+                }
+
                 // Hero Protection Status Card with Animated Crossfade & Radial Screen Time Gauge
                 item(key = "hero_status", contentType = "hero") {
                     AnimatedContent(
@@ -341,6 +367,7 @@ fun DashboardScreen(
                     ) { targetChild ->
                         HeroChildStatusCard(
                             child = targetChild,
+                            downtimeStatus = downtimeStatus,
                             vpnRunning = deviceHealth.vpnRunning,
                             onEditChild = { onEditChild(targetChild) },
                             onTogglePause = {
@@ -727,12 +754,21 @@ fun DashboardScreen(
 @Composable
 private fun HeroChildStatusCard(
     child: ChildProfile,
+    downtimeStatus: DowntimeStatus,
     vpnRunning: Boolean,
     onEditChild: () -> Unit,
     onTogglePause: () -> Unit,
     onOpenUsageInsights: () -> Unit,
     onRequestChildMode: () -> Unit
 ) {
+    val isBedtimeLocked = !child.downtimePaused &&
+        downtimeStatus.isDowntimeActive &&
+        downtimeStatus.reason == DowntimeEnforcementReason.BEDTIME
+    val resolvedDeviceModel = if (child.deviceModel.isBlank() || child.deviceModel == "Android Device") {
+        stringResource(R.string.default_phone_model)
+    } else {
+        child.deviceModel
+    }
     val targetProgress = (child.todayScreenTimeMin.toFloat() / child.dailyLimitMin.coerceAtLeast(1L).toFloat())
         .coerceIn(0f, 1f)
     val animatedProgress by animateFloatAsState(
@@ -748,9 +784,28 @@ private fun HeroChildStatusCard(
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "heroUsedMinInt"
     )
+    val heroStart by animateColorAsState(
+        targetValue = when {
+            child.downtimePaused -> HeroSlateStart
+            isBedtimeLocked -> HeroBedtimeStart
+            else -> HeroEmeraldStart
+        },
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "heroCardStartColor"
+    )
+    val heroEnd by animateColorAsState(
+        targetValue = when {
+            child.downtimePaused -> HeroSlateEnd
+            isBedtimeLocked -> HeroBedtimeEnd
+            else -> HeroEmeraldEnd
+        },
+        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+        label = "heroCardEndColor"
+    )
     val gaugeColor by animateColorAsState(
         targetValue = when {
             child.downtimePaused -> Color(0xFFFFB4AB)
+            isBedtimeLocked -> Color(0xFFC4B5FD)
             targetProgress >= 0.9f -> Color(0xFFFFB68B)
             else -> Color(0xFF7BE8D7)
         },
@@ -769,8 +824,8 @@ private fun HeroChildStatusCard(
                 .background(
                     Brush.linearGradient(
                         colors = listOf(
-                            HeroEmeraldStart,
-                            HeroEmeraldEnd
+                            heroStart,
+                            heroEnd
                         )
                     )
                 )
@@ -811,15 +866,25 @@ private fun HeroChildStatusCard(
                             }
                         }
                         Text(
-                            text = child.deviceModel,
+                            text = resolvedDeviceModel,
                             style = MaterialTheme.typography.bodySmall,
                             color = Color.White.copy(alpha = 0.82f)
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             StatusPill(
-                                text = stringResource(if (child.downtimePaused) R.string.status_paused else R.string.status_active),
-                                bg = if (child.downtimePaused) Color(0xFF93000A) else Color.White.copy(alpha = 0.2f)
+                                text = stringResource(
+                                    when {
+                                        child.downtimePaused -> R.string.status_paused
+                                        isBedtimeLocked -> R.string.status_bedtime
+                                        else -> R.string.status_active
+                                    }
+                                ),
+                                bg = when {
+                                    child.downtimePaused -> Color(0xFF93000A)
+                                    isBedtimeLocked -> Color(0xFF312E81)
+                                    else -> Color.White.copy(alpha = 0.2f)
+                                }
                             )
                             StatusPill(
                                 text = "${child.batteryPercent}%",
@@ -845,12 +910,17 @@ private fun HeroChildStatusCard(
                         Box(
                             modifier = Modifier
                                 .size(94.dp)
-                                .ambientBreathScale(active = !child.downtimePaused, minScale = 0.94f, maxScale = 1.06f, durationMillis = 2200)
+                                .ambientBreathScale(
+                                    active = !child.downtimePaused && !isBedtimeLocked,
+                                    minScale = 0.94f,
+                                    maxScale = 1.06f,
+                                    durationMillis = 2200
+                                )
                                 .clip(CircleShape)
                                 .background(
                                     Brush.radialGradient(
                                         colors = listOf(
-                                            gaugeColor.copy(alpha = if (child.downtimePaused) 0.08f else 0.22f),
+                                            gaugeColor.copy(alpha = if (child.downtimePaused || isBedtimeLocked) 0.08f else 0.22f),
                                             Color.Transparent
                                         )
                                     )

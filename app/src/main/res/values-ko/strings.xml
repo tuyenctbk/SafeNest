@@ -37,7 +37,6 @@
     <string name="auth_err_generic">로그인에 실패했습니다. 네트워크 연결을 확인하고 다시 시도하세요.</string>
     <string name="parent_default_name">부모</string>
     <string name="child_default_name">자녀</string>
-    <string name="default_device_model">Android 기기</string>
     <string name="default_phone_model">Android 휴대전화</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">재개</string>
     <string name="status_paused">일시정지됨</string>
     <string name="status_active">활성</string>
+    <string name="status_bedtime">취침 시간</string>
     <string name="battery_cd">배터리</string>
     <string name="child_name_age">%1$s, %2$d세</string>
     <string name="minutes_short">%1$d분</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">검사됨</string>
     <string name="dns_metric_blocked">차단 0.0.0.0</string>
     <string name="dns_metric_custom_rules">사용자 규칙</string>
-    <string name="dns_add_domain_title">차단 목록에 도메인 추가</string>
     <string name="dns_add_domain_synced">메모리에 즉시 적용 &amp; %1$s에 동기화됨</string>
     <string name="dns_add_domain_local">메모리 내 포트 53 차단 목록에 즉시 적용</string>
-    <string name="dns_domain_input_label">도메인 (예: ads.example.com)</string>
     <string name="dns_clear_input_cd">도메인 입력 지우기</string>
     <string name="dns_block_button">차단</string>
     <string name="dns_block_cd">도메인 차단</string>
     <string name="dns_quick_add">빠른 추가</string>
     <string name="dns_blocklist_title">메모리 내 차단 목록 (%1$d)</string>
-    <string name="dns_blocklist_subtitle">모든 하위 도메인이 자동으로 포함됩니다</string>
     <string name="dns_clear_all">전체 삭제</string>
     <string name="dns_clear_all_cd">모든 도메인 삭제</string>
     <string name="dns_filter_blocklist_label">차단 목록 검색</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">차단됨</string>
     <string name="dns_status_allowed">허용됨</string>
     <string name="dns_log_sinkholed">%1$s • 차단됨</string>
-    <string name="dns_log_forwarded">%1$s • 1.1.1.3 전달됨</string>
+    <string name="dns_log_forwarded">%1$s • 전달됨 (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">규칙 및 일정</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">온디바이스 실드 &amp; 랩</string>
     <string name="shield_vpn_title">로컬 DNS VPN 실드</string>
-    <string name="shield_vpn_active_sub">활성 • 10.0.0.1 DNS 전용 터널 (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">활성 • 로컬 DNS 터널 10.0.0.1</string>
     <string name="shield_vpn_stopped_sub">중지됨 • 원격 서버 비용 없음</string>
     <string name="action_start">시작</string>
     <string name="action_stop">중지</string>
@@ -263,9 +260,9 @@
     <string name="vpn_disclosure_title">로컬 DNS VPN 안내</string>
     <string name="vpn_disclosure_body">SafeNest는 이 기기에서 Android VpnService를 로컬로 사용하여 DNS 요청(포트 53)을 검사하고 성인, 도박, 악성코드 또는 부모가 차단한 사이트를 차단합니다.
 
-• 안전한 업스트림 확인: 허용된 요청은 안전한 확인을 위해 Cloudflare Family DNS(1.1.1.3 / 1.0.0.3)로 전달됩니다.
-• 안전 로그: 차단된 도메인과 시간 기록은 부모 안전 로그에 기록되며 SafeNest 계정과 동기화됩니다.
-• 웹 트래픽 미경유: SafeNest는 인터넷 브라우징 트래픽을 원격 VPN 서버로 우회하거나 전송하지 않습니다.</string>
+• 안전한 조회: 허용된 쿼리는 선택한 가족용 DNS 리졸버(Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield 또는 Quad9)로 전달됩니다.
+• 안전 로그: 차단된 도메인과 시간은 부모 안전 로그에 기록되어 계정에 동기화됩니다.
+• 웹 트래픽 우회 없음: SafeNest는 웹 브라우징 트래픽을 원격 VPN 터널로 통과시키지 않습니다.</string>
     <string name="vpn_disclosure_confirm">DNS 실드 켜기</string>
     <string name="usage_disclosure_title">앱 사용 정보 접근 안내</string>
     <string name="usage_disclosure_body">SafeNest는 앱별 일일 화면 시간을 측정하고 온디바이스 행동 습관 이상을 계산하기 위해 사용 정보 접근을 사용합니다. 요약 정보만 부모 계정에 동기화됩니다.</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">부모 대시보드로 돌아가려면 4자리 부모 PIN을 입력하세요.</string>
     <string name="pin_unlock_confirm">잠금 해제</string>
     <string name="pin_incorrect_error">4자리 PIN이 올바르지 않습니다. 다시 시도하세요.</string>
-    <string name="child_guard_mode">자녀 보호 모드</string>
     <string name="parent_mode">부모 모드</string>
     <string name="child_guard_active_cd">자녀 보호 활성</string>
     <string name="child_guard_paused_title">부모가 기기를 일시정지함</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">화면 시간 인사이트를 보려면 자녀 프로필을 선택하거나 추가하세요.</string>
     <string name="insights_range_today">오늘</string>
     <string name="insights_range_7days">7일</string>
-    <string name="insights_duration_hm">%1$d시간 %2$d분</string>
     <string name="insights_donut_chart_cd">앱 카테고리별 화면 시간 분포</string>
     <string name="insights_stacked_bar_cd">최근 7일간 카테고리별 누적 일일 화면 시간</string>
     <string name="insights_percent_of_total">전체의 %1$d%%</string>
@@ -670,7 +665,6 @@
     <string name="banner_auto_prompts_paused">스마트 자동 제안을 일시 중지했습니다(중요 보안 업데이트는 유지됨).</string>
     <string name="banner_event_log_cleared">로컬 이벤트 로그를 지웠습니다.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">자녀</string>
     <string name="action_save">저장</string>
     <string name="event_ai_coach_query">부모 AI 코치 질문 전송</string>
     <string name="event_ai_risk_check">AI 안전 위험 검사 실행</string>
@@ -685,7 +679,6 @@
     <string name="ai_coach_privacy_pii_note">이메일, 전화번호, OTP 및 아이디는 기기에서 자동 마스킹</string>
     <string name="ai_coach_plan_button">AI 플랜</string>
     <string name="ai_coach_daily_budget_counter">오늘 클라우드 호출: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">자동 폴백 켜짐</string>
     <string name="ai_coach_origin_on_device">온디바이스 무료</string>
     <string name="ai_coach_origin_cloud_byok">클라우드 BYOK</string>
     <string name="ai_coach_origin_fallback">온디바이스 폴백 (%1$s)</string>
@@ -811,7 +804,7 @@
     <string name="ai_risk_dns_explanation">이 도메인은 활성 SafeNest 차단 규칙(%1$s)과 일치하며 DNS 보호 실행 시 기기에서 즉시 차단됩니다.</string>
     <string name="ai_risk_dns_tip">로컬 DNS 보호 VPN이 켜져 있는지 확인하고 위험한 사이트를 거르는 이유를 함께 이야기하세요.</string>
     <string name="ai_risk_catalog_headline">%1$d세 기준 주의가 필요한 위험 프로필</string>
-    <string name="ai_risk_screenshot_explanation">100%% 무료 기기 내 모드에서는 이미지를 업로드하지 않고 붙여넣은 텍스트, URL, 은어, 앱 이름만 로컬에서 분석합니다. 스크린샷을 직접 읽으려면 AI 설정에서 선택적 BYOK Gemini를 추가하세요.</string>
+    <string name="ai_risk_screenshot_explanation">100% 무료 기기 내 모드에서는 이미지를 업로드하지 않고 붙여넣은 텍스트, URL, 은어, 앱 이름만 로컬에서 분석합니다. 스크린샷을 직접 읽으려면 AI 설정에서 선택적 BYOK Gemini를 추가하세요.</string>
     <string name="ai_risk_screenshot_tip">위 스크린샷에 보이는 의심스러운 메시지, 아이디 또는 URL을 입력하면 오프라인에서 즉시 위험도를 계산합니다.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s은(는) SafeNest 로컬 엔진에서 성인·도박·악성코드·사기 시그니처에 걸리지 않았습니다.</string>
     <string name="ai_risk_safe_text_explanation">기기 내에서 괴롭힘, 그루밍, 자해 또는 사기 키워드가 감지되지 않았습니다.</string>
@@ -866,7 +859,6 @@
     <string name="vpn_session_name">SafeNest 로컬 DNS 프록시</string>
     <string name="auth_continue_local_device">기기에서 비공개로 계속하기</string>
     <string name="auth_local_device_hint" formatted="false">계정 불필요 • 100% 기기 내 DNS, 규칙 및 AI 안전 보호</string>
-    <string name="auth_local_mode_badge">기기 내 비공개 모드</string>
     <string name="auth_switch_account_mode">계정 / 모드 전환</string>
     <string name="shield_privacy_policy_button">개인정보처리방침 보기</string>
     <string name="banner_privacy_policy_note" formatted="false">100% 기기 내 DNS 및 AI 안전 • 광고 없음 • 데이터 판매 없음.</string>
@@ -1104,4 +1096,37 @@
     <string name="chores_icon_school">공부</string>
     <string name="chores_icon_dining">식사</string>
     <string name="chores_icon_star">일반</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">계속하려면 Google로 로그인하거나 로컬 모드를 선택하세요.</string>
+    <string name="error_firestore_unavailable">현재 클라우드 동기화를 사용할 수 없습니다.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">차단된 앱 도메인 규칙</string>
+    <string name="dns_reason_downtime">일시정지 또는 취침 잠금 활성</string>
+    <string name="downtime_banner_pause_badge">일시정지됨</string>
+    <string name="downtime_banner_pause_title">인터넷 일시정지됨</string>
+    <string name="downtime_banner_bedtime_title">취침 잠금 활성</string>
+    <string name="downtime_banner_enforced_body">항상 허용 사이트 %1$d개를 제외하고 모두 차단됩니다.</string>
+    <string name="downtime_banner_bedtime_enforced_body">%1$d분 남음. 항상 허용 사이트 %2$d개만 열려 있습니다.</string>
+    <string name="downtime_banner_vpn_needed_body">항상 허용 사이트만 남기고 차단하려면 DNS 보호를 켜세요.</string>
+    <string name="downtime_manage_bedtime">취침 시간</string>
+    <string name="downtime_allowlist_cta">항상 허용 (%1$d)</string>
+    <string name="dns_app_rules_active_title">차단 앱 DNS 규칙</string>
+    <string name="dns_app_rules_active_body">차단 앱 %1$d개에서 DNS 도메인 규칙 %2$d개 적용 중</string>
+    <string name="dns_pause_bedtime_lock_btn">취침 잠금 일시 끄기</string>
+    <string name="controls_bedtime_active_pill">DNS 보호에서 적용 중</string>
+    <string name="controls_bedtime_window_pill">취침 시간대</string>
+    <string name="rule_bedtime_dns_title">DNS 보호에 취침 시간 적용</string>
+    <string name="rule_bedtime_dns_sub">취침 중 항상 허용 사이트 외 인터넷 차단</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · 차단됨 (일시정지/취침)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · 앱 규칙 (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">차단 앱</string>
+    <string name="blocked_sites_app_rule_desc">앱 제한 설정에서 자동 차단됨</string>
+    <string name="shield_downtime_bedtime_chip">취침 잠금 활성</string>
+    <string name="shield_downtime_paused_chip">인터넷 일시정지</string>
+    <string name="shield_app_rules_chip">앱 규칙: %1$d</string>
+    <string name="child_guard_bedtime_title">취침 잠금 활성</string>
+    <string name="child_guard_bedtime_body">%1$s, 이제 쉴 시간이에요. %2$s까지 인터넷이 잠깁니다.</string>
+    <string name="child_guard_allowlist_open_note">항상 허용 학습 사이트 %1$d개는 열려 있습니다.</string>
 </resources>

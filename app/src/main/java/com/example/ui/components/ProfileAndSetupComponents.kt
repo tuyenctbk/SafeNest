@@ -110,11 +110,20 @@ fun EditChildProfileDialog(
         applyAgePreset: Boolean
     ) -> Unit
 ) {
+    val defaultPhoneModel = stringResource(R.string.default_phone_model)
     var name by remember(child.id) { mutableStateOf(child.name) }
     var ageFloat by remember(child.id) {
         mutableFloatStateOf(child.age.coerceIn(3L, 18L).toFloat())
     }
-    var deviceModel by remember(child.id) { mutableStateOf(child.deviceModel) }
+    var deviceModel by remember(child.id, defaultPhoneModel) {
+        mutableStateOf(
+            if (child.deviceModel.isBlank() || child.deviceModel == "Android Device") {
+                defaultPhoneModel
+            } else {
+                child.deviceModel
+            }
+        )
+    }
     var selectedTone by remember(child.id) { mutableStateOf(child.tone()) }
     var applyAgePreset by remember(child.id) { mutableStateOf(false) }
 
@@ -454,8 +463,13 @@ fun ControlsChildProfileCard(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
+                    val resolvedDeviceModel = if (child.deviceModel.isBlank() || child.deviceModel == "Android Device") {
+                        stringResource(R.string.default_phone_model)
+                    } else {
+                        child.deviceModel
+                    }
                     Text(
-                        text = "${child.deviceModel} • ${stringResource(ageTierLabelRes(preset.tier))}",
+                        text = "$resolvedDeviceModel • ${stringResource(ageTierLabelRes(preset.tier))}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,

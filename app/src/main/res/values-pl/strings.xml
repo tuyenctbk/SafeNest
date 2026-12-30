@@ -37,7 +37,6 @@
     <string name="auth_err_generic">Logowanie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="parent_default_name">Rodzic</string>
     <string name="child_default_name">Dziecko</string>
-    <string name="default_device_model">Urządzenie Android</string>
     <string name="default_phone_model">Telefon Android</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">Wznów</string>
     <string name="status_paused">Wstrzymano</string>
     <string name="status_active">Aktywny</string>
+    <string name="status_bedtime">Pora snu</string>
     <string name="battery_cd">Bateria</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d min</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">Sprawdzone</string>
     <string name="dns_metric_blocked">Zablok. 0.0.0.0</string>
     <string name="dns_metric_custom_rules">Własne reguły</string>
-    <string name="dns_add_domain_title">Dodaj własną domenę do blokowanych</string>
     <string name="dns_add_domain_synced">Aktywne od razu w pamięci i zsynchronizowane z %1$s</string>
     <string name="dns_add_domain_local">Aktywne od razu na liście blokowania portu 53 w pamięci</string>
-    <string name="dns_domain_input_label">Domena (np. ads.example.com)</string>
     <string name="dns_clear_input_cd">Wyczyść pole domeny</string>
     <string name="dns_block_button">Blokuj</string>
     <string name="dns_block_cd">Zablokuj domenę</string>
     <string name="dns_quick_add">Szybkie dodawanie</string>
     <string name="dns_blocklist_title">Lista blokowania w pamięci (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Automatycznie obejmuje wszystkie subdomeny</string>
     <string name="dns_clear_all">Wyczyść</string>
     <string name="dns_clear_all_cd">Wyczyść wszystkie domeny</string>
     <string name="dns_filter_blocklist_label">Filtruj listę blokowania</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">Zablokowano</string>
     <string name="dns_status_allowed">Dozwolono</string>
     <string name="dns_log_sinkholed">%1$s • Zablokowano</string>
-    <string name="dns_log_forwarded">%1$s • Przekazano do 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Przekazano (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Reguły i harmonogramy</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">Lokalna tarcza i laboratorium</string>
     <string name="shield_vpn_title">Lokalna tarcza VPN DNS</string>
-    <string name="shield_vpn_active_sub">Aktywna • Tylko tunel DNS 10.0.0.1 (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Aktywna • Lokalny tunel DNS 10.0.0.1</string>
     <string name="shield_vpn_stopped_sub">Zatrzymana • Zero kosztów zdalnego serwera</string>
     <string name="action_start">Start</string>
     <string name="action_stop">Stop</string>
@@ -261,11 +258,11 @@
     <string name="privacy_guarantee_note" formatted="false">Gwarancja prywatności: cała analiza tekstu AI i kontrola domen DNS działają w 100% lokalnie na tym urządzeniu.</string>
     <string name="action_not_now">Nie teraz</string>
     <string name="vpn_disclosure_title">Informacja o lokalnym VPN DNS</string>
-    <string name="vpn_disclosure_body">SafeNest używa Android VpnService lokalnie na tym urządzeniu do sprawdzania zapytań DNS (port 53) oraz blokowania stron dla dorosłych, hazardowych, złośliwych lub zablokowanych przez rodzica.
+    <string name="vpn_disclosure_body">SafeNest używa Android VpnService lokalnie na tym urządzeniu do sprawdzania zapytań DNS (port 53) i blokowania stron dla dorosłych, hazardowych, złośliwych oraz zablokowanych przez rodzica.
 
-• Bezpieczna rozdzielczość: Dozwolone zapytania są przekazywane do Cloudflare Family DNS (1.1.1.3 / 1.0.0.3).
-• Dzienniki bezpieczeństwa: Zablokowane domeny i znaczniki czasu są zapisywane w dzienniku rodzica i synchronizowane z kontem SafeNest.
-• Brak przekierowania ruchu www: SafeNest nigdy nie przechwytuje ani nie przesyła ruchu przeglądania przez zdalny tunel VPN.</string>
+• Bezpieczne zapytania: Dozwolone zapytania trafiają do wybranego rodzinnego serwera DNS (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield lub Quad9).
+• Dzienniki bezpieczeństwa: Zablokowane domeny zapisywane są w dzienniku rodzica i synchronizowane z Twoim kontem.
+• Brak tunelowania ruchu WWW: SafeNest nigdy nie kieruje ruchu przeglądania sieci przez zdalny tunel VPN.</string>
     <string name="vpn_disclosure_confirm">Włącz tarczę DNS</string>
     <string name="usage_disclosure_title">Informacja o dostępie do użycia</string>
     <string name="usage_disclosure_body">SafeNest korzysta z Dostępu do użycia, aby mierzyć dzienny czas ekranu w aplikacjach i lokalnie obliczać anomalie nawyków. Podsumowania są synchronizowane wyłącznie z kontem zalogowanego rodzica.</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">Wpisz 4-cyfrowy PIN rodzica, aby wrócić do panelu rodzica.</string>
     <string name="pin_unlock_confirm">Odblokuj</string>
     <string name="pin_incorrect_error">Nieprawidłowy 4-cyfrowy PIN. Spróbuj ponownie.</string>
-    <string name="child_guard_mode">Tryb Ochrony Dziecka</string>
     <string name="parent_mode">Tryb rodzica</string>
     <string name="child_guard_active_cd">Ochrona dziecka aktywna</string>
     <string name="child_guard_paused_title">Urządzenie wstrzymane przez rodzica</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">Wybierz lub dodaj profil dziecka, aby zobaczyć analizę czasu przed ekranem.</string>
     <string name="insights_range_today">Dziś</string>
     <string name="insights_range_7days">7 dni</string>
-    <string name="insights_duration_hm">%1$dg %2$dm</string>
     <string name="insights_donut_chart_cd">Rozkład czasu przed ekranem według kategorii aplikacji</string>
     <string name="insights_stacked_bar_cd">Dzienny czas ekranu z 7 dni według kategorii aplikacji</string>
     <string name="insights_percent_of_total">%1$d%% całości</string>
@@ -669,7 +664,6 @@
     <string name="banner_auto_prompts_paused">Wstrzymano autosugestie (krytyczne aktualizacje bezpieczeństwa pozostają aktywne).</string>
     <string name="banner_event_log_cleared">Wyczyszczono lokalny dziennik zdarzeń.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Dziecko</string>
     <string name="action_save">Zapisz</string>
     <string name="event_ai_coach_query">Zadano pytanie trenerowi AI dla rodziców</string>
     <string name="event_ai_risk_check">Uruchomiono analizę ryzyka AI</string>
@@ -684,7 +678,6 @@
     <string name="ai_coach_privacy_pii_note">E-maile, telefony, kody OTP i nicki ukrywane lokalnie</string>
     <string name="ai_coach_plan_button">Plan AI</string>
     <string name="ai_coach_daily_budget_counter">Wywołania w chmurze dziś: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Auto-powrót WŁ.</string>
     <string name="ai_coach_origin_on_device">Lokalnie Gratis</string>
     <string name="ai_coach_origin_cloud_byok">Chmura BYOK</string>
     <string name="ai_coach_origin_fallback">Powrót lokalny (%1$s)</string>
@@ -810,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Ta domena pasuje do aktywnej reguły blokady SafeNest (%1$s) i zostanie zatrzymana lokalnie przy włączonej Tarczy DNS.</string>
     <string name="ai_risk_dns_tip">Upewnij się, że VPN lokalnej Tarczy DNS jest włączony, i omówcie, dlaczego niebezpieczne strony są filtrowane.</string>
     <string name="ai_risk_catalog_headline">Wyraźny profil ryzyka dla wieku %1$d lat</string>
-    <string name="ai_risk_screenshot_explanation">W 100%% darmowym trybie lokalnym SafeNest analizuje wklejony tekst, URL-e, slang i nazwy aplikacji bez wysyłania zdjęć. Dodaj opcjonalny klucz BYOK Gemini w Ustawieniach AI, aby odczytywać zrzuty wizualnie.</string>
+    <string name="ai_risk_screenshot_explanation">W 100% darmowym trybie lokalnym SafeNest analizuje wklejony tekst, URL-e, slang i nazwy aplikacji bez wysyłania zdjęć. Dodaj opcjonalny klucz BYOK Gemini w Ustawieniach AI, aby odczytywać zrzuty wizualnie.</string>
     <string name="ai_risk_screenshot_tip">Wpisz podejrzaną wiadomość, login lub adres URL ze zrzutu powyżej, by uzyskać natychmiastową ocenę offline.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s nie uruchomiło sygnatur treści dla dorosłych, hazardu, malware ani oszustw w lokalnym silniku SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Lokalnie nie wykryto słów kluczowych związanych z przemocą, groomingiem, samookaleczeniem ani oszustwem.</string>
@@ -865,7 +858,6 @@
     <string name="vpn_session_name">Lokalne proxy DNS SafeNest</string>
     <string name="auth_continue_local_device">Kontynuuj prywatnie na urządzeniu</string>
     <string name="auth_local_device_hint" formatted="false">Bez konta • 100% lokalny DNS, reguły i ochrona AI na urządzeniu</string>
-    <string name="auth_local_mode_badge">Lokalny tryb prywatny</string>
     <string name="auth_switch_account_mode">Zmień konto / tryb</string>
     <string name="shield_privacy_policy_button">Zobacz politykę prywatności</string>
     <string name="banner_privacy_policy_note" formatted="false">100% lokalny DNS i ochrona AI • Zero reklam • Zero sprzedaży danych.</string>
@@ -1103,4 +1095,37 @@
     <string name="chores_icon_school">Nauka</string>
     <string name="chores_icon_dining">Posiłki</string>
     <string name="chores_icon_star">Ogólne</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Zaloguj się przez Google lub wybierz tryb lokalny, aby kontynuować.</string>
+    <string name="error_firestore_unavailable">Synchronizacja w chmurze jest obecnie niedostępna.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Reguła domeny zablokowanej aplikacji</string>
+    <string name="dns_reason_downtime">Aktywna pauza lub cisza nocna</string>
+    <string name="downtime_banner_pause_badge">Wstrzymano</string>
+    <string name="downtime_banner_pause_title">Internet wstrzymany</string>
+    <string name="downtime_banner_bedtime_title">Blokada nocna aktywna</string>
+    <string name="downtime_banner_enforced_body">Zablokowano cały internet poza %1$d zawsze dozwoloną stroną.</string>
+    <string name="downtime_banner_bedtime_enforced_body">Zostało %1$d min. Otwarte tylko %2$d dozwolone strony.</string>
+    <string name="downtime_banner_vpn_needed_body">Włącz Tarczę DNS, aby blokować internet poza dozwolonymi stronami.</string>
+    <string name="downtime_manage_bedtime">Cisza nocna</string>
+    <string name="downtime_allowlist_cta">Dozwolone (%1$d)</string>
+    <string name="dns_app_rules_active_title">Reguły DNS zablokowanych aplikacji</string>
+    <string name="dns_app_rules_active_body">%1$d zablok. aplik. wymusza %2$d reguł DNS</string>
+    <string name="dns_pause_bedtime_lock_btn">Wstrzymaj blokadę nocną</string>
+    <string name="controls_bedtime_active_pill">Aktywne w Tarczy DNS</string>
+    <string name="controls_bedtime_window_pill">W oknie ciszy nocnej</string>
+    <string name="rule_bedtime_dns_title">Wymuszaj ciszę nocną w Tarczy DNS</string>
+    <string name="rule_bedtime_dns_sub">Blokuje internet w nocy poza zawsze dozwolonymi stronami</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Zablokowano (Pauza/Noc)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Reguła aplikacji (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Zablokowana aplikacja</string>
+    <string name="blocked_sites_app_rule_desc">Zablokowano automatycznie z ograniczeń aplikacji</string>
+    <string name="shield_downtime_bedtime_chip">Cisza nocna aktywna</string>
+    <string name="shield_downtime_paused_chip">Internet wstrzymany</string>
+    <string name="shield_app_rules_chip">Reguły aplik.: %1$d</string>
+    <string name="child_guard_bedtime_title">Blokada nocna aktywna</string>
+    <string name="child_guard_bedtime_body">Czas odpocząć, %1$s. Internet zablokowany do %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d dozwolona strona szkolna pozostaje otwarta.</string>
 </resources>

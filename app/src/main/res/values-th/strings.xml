@@ -37,7 +37,6 @@
     <string name="auth_err_generic">ลงชื่อเข้าใช้ไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="parent_default_name">ผู้ปกครอง</string>
     <string name="child_default_name">บุตรหลาน</string>
-    <string name="default_device_model">อุปกรณ์ Android</string>
     <string name="default_phone_model">โทรศัพท์ Android</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">ใช้งานต่อ</string>
     <string name="status_paused">พักชั่วคราว</string>
     <string name="status_active">ใช้งานอยู่</string>
+    <string name="status_bedtime">เวลานอน</string>
     <string name="battery_cd">แบตเตอรี่</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d นาที</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">ตรวจสอบแล้ว</string>
     <string name="dns_metric_blocked">บล็อก 0.0.0.0</string>
     <string name="dns_metric_custom_rules">กฎที่กำหนดเอง</string>
-    <string name="dns_add_domain_title">เพิ่มโดเมนที่กำหนดเองลงในรายการบล็อก</string>
     <string name="dns_add_domain_synced">มีผลทันทีในหน่วยความจำและซิงค์กับ %1$s</string>
     <string name="dns_add_domain_local">มีผลทันทีในรายการบล็อกพอร์ต 53 บนหน่วยความจำ</string>
-    <string name="dns_domain_input_label">โดเมน (เช่น ads.example.com)</string>
     <string name="dns_clear_input_cd">ล้างช่องโดเมน</string>
     <string name="dns_block_button">บล็อก</string>
     <string name="dns_block_cd">บล็อกโดเมน</string>
     <string name="dns_quick_add">เพิ่มด่วน</string>
     <string name="dns_blocklist_title">รายการบล็อกในหน่วยความจำ (%1$d)</string>
-    <string name="dns_blocklist_subtitle">ครอบคลุมซับโดเมนทั้งหมดโดยอัตโนมัติ</string>
     <string name="dns_clear_all">ล้าง</string>
     <string name="dns_clear_all_cd">ล้างโดเมนทั้งหมด</string>
     <string name="dns_filter_blocklist_label">กรองรายการบล็อก</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">บล็อกแล้ว</string>
     <string name="dns_status_allowed">อนุญาต</string>
     <string name="dns_log_sinkholed">%1$s • บล็อกแล้ว</string>
-    <string name="dns_log_forwarded">%1$s • ส่งต่อไป 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • ส่งต่อ (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">กฎและตารางเวลา</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">เกราะและห้องแล็บบนอุปกรณ์</string>
     <string name="shield_vpn_title">เกราะ VPN DNS ท้องถิ่น</string>
-    <string name="shield_vpn_active_sub">ทำงานอยู่ • อุโมงค์ DNS 10.0.0.1 เท่านั้น (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">ทำงานอยู่ • อุโมงค์ DNS ในเครื่อง 10.0.0.1</string>
     <string name="shield_vpn_stopped_sub">หยุดทำงาน • ไม่มีค่าใช้จ่ายเซิร์ฟเวอร์ระยะไกล</string>
     <string name="action_start">เริ่ม</string>
     <string name="action_stop">หยุด</string>
@@ -263,9 +260,9 @@
     <string name="vpn_disclosure_title">คำชี้แจง VPN DNS ท้องถิ่น</string>
     <string name="vpn_disclosure_body">SafeNest ใช้ Android VpnService บนอุปกรณ์นี้เพื่อตรวจสอบคำขอโดเมน DNS (พอร์ต 53) และบล็อกเว็บไซต์สำหรับผู้ใหญ่ การพนัน มัลแวร์ หรือเว็บที่ผู้ปกครองบล็อก
 
-• การค้นหาที่ปลอดภัย: คำขอที่ได้รับอนุญาตจะถูกส่งต่อไปยัง Cloudflare Family DNS (1.1.1.3 / 1.0.0.3)
-• บันทึกความปลอดภัย: โดเมนที่ถูกบล็อกและเวลาจะถูกบันทึกไว้ในบันทึกความปลอดภัยของผู้ปกครองและซิงค์กับบัญชี SafeNest ของคุณ
-• ไม่มีการกำหนดเส้นทางการท่องเว็บ: SafeNest จะไม่สกัดกั้นหรือส่งต่อข้อมูลการท่องเว็บของคุณผ่านอุโมงค์ VPN ระยะไกลใดๆ</string>
+• การค้นหาที่ปลอดภัย: คำขอที่อนุญาตจะถูกส่งไปยังผู้ให้บริการ DNS สำหรับครอบครัวที่คุณเลือก (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield หรือ Quad9)
+• บันทึกความปลอดภัย: โดเมนที่ถูกบล็อกจะถูกบันทึกในประวัติของผู้ปกครองและซิงค์กับบัญชีของคุณ
+• ไม่ส่งผ่านทราฟฟิกเว็บ: SafeNest ไม่เคยส่งผ่านข้อมูลการท่องเว็บของคุณผ่านอุโมงค์ VPN ระยะไกล</string>
     <string name="vpn_disclosure_confirm">เปิดเกราะ DNS</string>
     <string name="usage_disclosure_title">คำชี้แจงการเข้าถึงการใช้งานแอป</string>
     <string name="usage_disclosure_body">SafeNest ใช้สิทธิ์การเข้าถึงการใช้งานเพื่อวัดเวลาหน้าจอรายวันของแต่ละแอปและคำนวณความผิดปกติของพฤติกรรมบนอุปกรณ์ สรุปการใช้งานจะซิงค์เฉพาะกับบัญชีผู้ปกครองที่ลงชื่อเข้าใช้</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">ป้อน PIN ผู้ปกครอง 4 หลักของคุณเพื่อกลับไปยังแดชบอร์ดผู้ปกครอง</string>
     <string name="pin_unlock_confirm">ปลดล็อก</string>
     <string name="pin_incorrect_error">PIN 4 หลักไม่ถูกต้อง โปรดลองอีกครั้ง</string>
-    <string name="child_guard_mode">โหมดปกป้องเด็ก</string>
     <string name="parent_mode">โหมดผู้ปกครอง</string>
     <string name="child_guard_active_cd">โหมดปกป้องเด็กทำงานอยู่</string>
     <string name="child_guard_paused_title">ผู้ปกครองพักการใช้งานอุปกรณ์</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">เลือกหรือเพิ่มโปรไฟล์เด็กเพื่อดูข้อมูลเชิงลึกเวลาหน้าจอ</string>
     <string name="insights_range_today">วันนี้</string>
     <string name="insights_range_7days">7 วัน</string>
-    <string name="insights_duration_hm">%1$d ชม. %2$d นาที</string>
     <string name="insights_donut_chart_cd">สัดส่วนเวลาหน้าจอตามหมวดหมู่แอป</string>
     <string name="insights_stacked_bar_cd">เวลาหน้าจอรายวัน 7 วันแบบซ้อนตามหมวดหมู่แอป</string>
     <string name="insights_percent_of_total">%1$d%% ของทั้งหมด</string>
@@ -669,7 +664,6 @@
     <string name="banner_auto_prompts_paused">หยุดคำแนะนำอัตโนมัติชั่วคราวแล้ว (การอัปเดตความปลอดภัยสำคัญยังคงทำงาน)</string>
     <string name="banner_event_log_cleared">ล้างบันทึกเหตุการณ์บนเครื่องแล้ว</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">บุตรหลาน</string>
     <string name="action_save">บันทึก</string>
     <string name="event_ai_coach_query">ส่งคำถามถึงโค้ช AI ผู้ปกครอง</string>
     <string name="event_ai_risk_check">เรียกใช้การตรวจความเสี่ยง AI</string>
@@ -684,7 +678,6 @@
     <string name="ai_coach_privacy_pii_note">ซ่อนอีเมล เบอร์โทร OTP และชื่อผู้ใช้บนเครื่องก่อนเสมอ</string>
     <string name="ai_coach_plan_button">แผน AI</string>
     <string name="ai_coach_daily_budget_counter">คำขอคลาวด์วันนี้: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">สำรองอัตโนมัติ เปิด</string>
     <string name="ai_coach_origin_on_device">บนเครื่องฟรี</string>
     <string name="ai_coach_origin_cloud_byok">คลาวด์ BYOK</string>
     <string name="ai_coach_origin_fallback">สำรองบนเครื่อง (%1$s)</string>
@@ -810,7 +803,7 @@
     <string name="ai_risk_dns_explanation">โดเมนนี้ตรงกับกฎการบล็อกของ SafeNest (%1$s) และจะถูกสกัดบนเครื่องทันทีเมื่อโล่ DNS ทำงานอยู่</string>
     <string name="ai_risk_dns_tip">ตรวจสอบว่า VPN โล่ DNS ในเครื่องเปิดอยู่ และพูดคุยว่าทำไมจึงต้องกรองเว็บไซต์ไม่ปลอดภัย</string>
     <string name="ai_risk_catalog_headline">ข้อมูลความเสี่ยงที่ควรสังเกตสำหรับวัย %1$d ปี</string>
-    <string name="ai_risk_screenshot_explanation">ในโหมดฟรีบนเครื่อง 100%% SafeNest จะวิเคราะห์ข้อความ ลิงก์ คำแสลง และชื่อแอปในเครื่องโดยไม่อัปโหลดภาพ หากต้องการให้อ่านภาพหน้าจอโดยตรง ให้เพิ่ม BYOK Gemini ในตั้งค่า AI</string>
+    <string name="ai_risk_screenshot_explanation">ในโหมดฟรีบนเครื่อง 100% SafeNest จะวิเคราะห์ข้อความ ลิงก์ คำแสลง และชื่อแอปในเครื่องโดยไม่อัปโหลดภาพ หากต้องการให้อ่านภาพหน้าจอโดยตรง ให้เพิ่ม BYOK Gemini ในตั้งค่า AI</string>
     <string name="ai_risk_screenshot_tip">พิมพ์ข้อความ ชื่อบัญชี หรือ URL ที่น่าสงสัยจากภาพหน้าจอด้านบนเพื่อประเมินความเสี่ยงแบบออฟไลน์ทันที</string>
     <string name="ai_risk_safe_domain_explanation">%1$s ไม่พบสัญญาณเนื้อหาผู้ใหญ่ การพนัน มัลแวร์ หรือกลโกงในฐานข้อมูลบนเครื่องของ SafeNest</string>
     <string name="ai_risk_safe_text_explanation">ไม่พบคำสำคัญเกี่ยวกับการกลั่นแกล้ง การล่อลวง การทำร้ายตัวเอง หรือกลโกงในเครื่อง</string>
@@ -865,7 +858,6 @@
     <string name="vpn_session_name">พร็อกซี DNS ในเครื่อง SafeNest</string>
     <string name="auth_continue_local_device">ใช้งานแบบส่วนตัวบนอุปกรณ์</string>
     <string name="auth_local_device_hint" formatted="false">ไม่ต้องใช้บัญชี • DNS กฎ และความปลอดภัย AI ในเครื่อง 100%</string>
-    <string name="auth_local_mode_badge">โหมดส่วนตัวบนอุปกรณ์</string>
     <string name="auth_switch_account_mode">สลับบัญชี / โหมด</string>
     <string name="shield_privacy_policy_button">ดูนโยบายความเป็นส่วนตัว</string>
     <string name="banner_privacy_policy_note" formatted="false">DNS และความปลอดภัย AI ในเครื่อง 100% • ไม่มีโฆษณา • ไม่ขายข้อมูล</string>
@@ -1103,4 +1095,37 @@
     <string name="chores_icon_school">การเรียน</string>
     <string name="chores_icon_dining">อาหาร</string>
     <string name="chores_icon_star">ทั่วไป</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">ลงชื่อเข้าใช้ด้วย Google หรือเลือกโหมดในเครื่องเพื่อดำเนินการต่อ</string>
+    <string name="error_firestore_unavailable">ไม่สามารถซิงค์ข้อมูลบนคลาวด์ได้ในขณะนี้</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">กฎโดเมนของแอปที่ถูกบล็อก</string>
+    <string name="dns_reason_downtime">กำลังพักหรือล็อกเวลานอน</string>
+    <string name="downtime_banner_pause_badge">หยุดชั่วคราว</string>
+    <string name="downtime_banner_pause_title">หยุดอินเทอร์เน็ตชั่วคราว</string>
+    <string name="downtime_banner_bedtime_title">ล็อกเวลานอนทำงานอยู่</string>
+    <string name="downtime_banner_enforced_body">บล็อกอินเทอร์เน็ตทั้งหมด ยกเว้น %1$d เว็บที่อนุญาตเสมอ</string>
+    <string name="downtime_banner_bedtime_enforced_body">เหลือ %1$d นาที เปิดเฉพาะ %2$d เว็บที่อนุญาตเสมอ</string>
+    <string name="downtime_banner_vpn_needed_body">เปิดโล่ DNS เพื่อบล็อกเน็ตและคงเว็บที่อนุญาตเสมอไว้</string>
+    <string name="downtime_manage_bedtime">เวลานอน</string>
+    <string name="downtime_allowlist_cta">อนุญาตเสมอ (%1$d)</string>
+    <string name="dns_app_rules_active_title">กฎ DNS ของแอปที่บล็อก</string>
+    <string name="dns_app_rules_active_body">%1$d แอปที่บล็อกกำลังใช้ %2$d กฎโดเมน DNS</string>
+    <string name="dns_pause_bedtime_lock_btn">หยุดล็อกเวลานอนชั่วคราว</string>
+    <string name="controls_bedtime_active_pill">บังคับใช้บนโล่ DNS</string>
+    <string name="controls_bedtime_window_pill">อยู่ในช่วงเวลานอน</string>
+    <string name="rule_bedtime_dns_title">บังคับเวลานอนบนโล่ DNS</string>
+    <string name="rule_bedtime_dns_sub">บล็อกอินเทอร์เน็ตยกเว้นเว็บที่อนุญาตเสมอในช่วงนอน</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · บล็อก (พัก/เวลานอน)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · กฎแอป (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">แอปที่บล็อก</string>
+    <string name="blocked_sites_app_rule_desc">บล็อกอัตโนมัติจากการจำกัดแอป</string>
+    <string name="shield_downtime_bedtime_chip">ล็อกเวลานอนเปิดอยู่</string>
+    <string name="shield_downtime_paused_chip">หยุดเน็ตชั่วคราว</string>
+    <string name="shield_app_rules_chip">กฎแอป: %1$d</string>
+    <string name="child_guard_bedtime_title">ล็อกเวลานอนทำงานอยู่</string>
+    <string name="child_guard_bedtime_body">ได้เวลาพักผ่อนแล้ว %1$s อินเทอร์เน็ตถูกล็อกถึง %2$s</string>
+    <string name="child_guard_allowlist_open_note">เว็บเรียนที่อนุญาตเสมอ %1$d เว็บยังใช้งานได้</string>
 </resources>

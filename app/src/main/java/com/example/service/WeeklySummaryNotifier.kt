@@ -153,7 +153,7 @@ object WeeklySummaryNotifier {
         val rem = safe % 60
         return when {
             hrs > 0 && rem == 0 -> context.getString(R.string.insights_duration_h, hrs)
-            hrs > 0 -> context.getString(R.string.insights_duration_hm, hrs, rem)
+            hrs > 0 -> context.getString(R.string.hours_minutes_short, hrs, rem)
             else -> context.getString(R.string.minutes_short, rem)
         }
     }

@@ -37,7 +37,6 @@
     <string name="auth_err_generic">Log masuk gagal. Sila semak sambungan anda dan cuba lagi.</string>
     <string name="parent_default_name">Ibu Bapa</string>
     <string name="child_default_name">Anak</string>
-    <string name="default_device_model">Peranti Android</string>
     <string name="default_phone_model">Telefon Android</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">Sambung</string>
     <string name="status_paused">Dijeda</string>
     <string name="status_active">Aktif</string>
+    <string name="status_bedtime">Waktu Tidur</string>
     <string name="battery_cd">Bateri</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$dm</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">Diperiksa</string>
     <string name="dns_metric_blocked">Disekat 0.0.0.0</string>
     <string name="dns_metric_custom_rules">Peraturan Tersuai</string>
-    <string name="dns_add_domain_title">Tambah Domain Tersuai ke Senarai Sekat</string>
     <string name="dns_add_domain_synced">Digunakan serta-merta dalam memori &amp; disegerakkan ke %1$s</string>
     <string name="dns_add_domain_local">Digunakan serta-merta ke senarai sekat port 53 dalam memori</string>
-    <string name="dns_domain_input_label">Domain (cth. ads.example.com)</string>
     <string name="dns_clear_input_cd">Kosongkan Input Domain</string>
     <string name="dns_block_button">Sekat</string>
     <string name="dns_block_cd">Sekat Domain</string>
     <string name="dns_quick_add">Tambah Pantas</string>
     <string name="dns_blocklist_title">Senarai Sekat Dalam Memori (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Merangkumi semua subdomain secara automatik</string>
     <string name="dns_clear_all">Kosongkan</string>
     <string name="dns_clear_all_cd">Kosongkan Semua Domain</string>
     <string name="dns_filter_blocklist_label">Tapis senarai sekat</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">Disekat</string>
     <string name="dns_status_allowed">Dibenarkan</string>
     <string name="dns_log_sinkholed">%1$s • Disekat</string>
-    <string name="dns_log_forwarded">%1$s • Dimajukan ke 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Dimajukan (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Peraturan &amp; Jadual</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">Perisai &amp; Makmal Pada Peranti</string>
     <string name="shield_vpn_title">Perisai VPN DNS Tempatan</string>
-    <string name="shield_vpn_active_sub">Aktif • Terowong DNS 10.0.0.1 sahaja (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Aktif • Terowong DNS setempat 10.0.0.1</string>
     <string name="shield_vpn_stopped_sub">Dihentikan • Sifar kos pelayan jauh</string>
     <string name="action_start">Mula</string>
     <string name="action_stop">Henti</string>
@@ -263,9 +260,9 @@
     <string name="vpn_disclosure_title">Pendedahan VPN DNS Tempatan</string>
     <string name="vpn_disclosure_body">SafeNest menggunakan Android VpnService secara setempat pada peranti ini untuk memeriksa permintaan domain DNS (port 53) dan menyekat laman dewasa, perjudian, perisian hasad atau disekat ibu bapa.
 
-• Resolusi selamat: Pertanyaan yang dibenarkan dimajukan ke Cloudflare Family DNS (1.1.1.3 / 1.0.0.3).
-• Log keselamatan: Domain yang disekat dan cap masa direkodkan dalam log keselamatan ibu bapa dan disegerakkan ke akaun SafeNest anda.
-• Tiada penghalaan trafik web: SafeNest tidak pernah memintas atau menghalakan trafik pelayaran web anda melalui mana-mana pelayan VPN jauh.</string>
+• Carian selamat: Pertanyaan yang dibenarkan dimajukan kepada penyelesai DNS keluarga pilihan anda (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield atau Quad9).
+• Log keselamatan: Domain yang disekat direkodkan dalam log keselamatan ibu bapa dan disegerakkan ke akaun anda.
+• Tiada penghalaan trafik web: SafeNest tidak pernah memintas atau menghalakan pelayaran web anda melalui terowong VPN jauh.</string>
     <string name="vpn_disclosure_confirm">Dayakan Perisai DNS</string>
     <string name="usage_disclosure_title">Pendedahan Akses Penggunaan Aplikasi</string>
     <string name="usage_disclosure_body">SafeNest menggunakan Akses Penggunaan untuk mengukur masa skrin harian bagi setiap aplikasi dan mengira anomali tabiat pada peranti. Ringkasan penggunaan hanya disegerakkan ke akaun ibu bapa anda yang log masuk.</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">Masukkan PIN Ibu Bapa 4 digit anda untuk kembali ke Papan Pemuka Ibu Bapa.</string>
     <string name="pin_unlock_confirm">Buka Kunci</string>
     <string name="pin_incorrect_error">PIN 4 digit tidak sah. Sila cuba lagi.</string>
-    <string name="child_guard_mode">Mod Kawalan Anak</string>
     <string name="parent_mode">Mod Ibu Bapa</string>
     <string name="child_guard_active_cd">Kawalan Anak Aktif</string>
     <string name="child_guard_paused_title">Peranti Dijeda oleh Ibu Bapa</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">Pilih atau tambah profil anak untuk melihat wawasan masa skrin.</string>
     <string name="insights_range_today">Hari Ini</string>
     <string name="insights_range_7days">7 Hari</string>
-    <string name="insights_duration_hm">%1$dj %2$dm</string>
     <string name="insights_donut_chart_cd">Taburan masa skrin mengikut kategori aplikasi</string>
     <string name="insights_stacked_bar_cd">Masa skrin harian 7 hari bertindan mengikut kategori aplikasi</string>
     <string name="insights_percent_of_total">%1$d%% daripada jumlah</string>
@@ -669,7 +664,6 @@
     <string name="banner_auto_prompts_paused">Cadangan automatik pintar dijeda (kemas kini keselamatan kritikal kekal aktif).</string>
     <string name="banner_event_log_cleared">Log peristiwa tempatan dikosongkan.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Anak</string>
     <string name="action_save">Simpan</string>
     <string name="event_ai_coach_query">Soalan dihantar ke jurulatih AI ibu bapa</string>
     <string name="event_ai_risk_check">Semakan risiko keselamatan AI dijalankan</string>
@@ -684,7 +678,6 @@
     <string name="ai_coach_privacy_pii_note">E-mel, telefon, OTP &amp; nama pengguna disembunyikan secara tempatan</string>
     <string name="ai_coach_plan_button">Pelan AI</string>
     <string name="ai_coach_daily_budget_counter">Panggilan awan hari ini: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Sandaran auto AKTIF</string>
     <string name="ai_coach_origin_on_device">Peranti Percuma</string>
     <string name="ai_coach_origin_cloud_byok">Awan BYOK</string>
     <string name="ai_coach_origin_fallback">Sandaran Peranti (%1$s)</string>
@@ -810,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Domain ini sepadan dengan peraturan senarai sekat aktif SafeNest (%1$s) dan akan dihentikan secara tempatan apabila Perisai DNS berjalan.</string>
     <string name="ai_risk_dns_tip">Pastikan VPN Perisai DNS Tempatan dihidupkan dan bincangkan sebab laman tidak selamat ditapis.</string>
     <string name="ai_risk_catalog_headline">Profil risiko ketara bagi umur %1$d</string>
-    <string name="ai_risk_screenshot_explanation">Dalam mod 100%% Percuma Pada Peranti, SafeNest menganalisis teks ditampal, URL, slanga dan nama aplikasi secara tempatan tanpa memuat naik imej. Tambah BYOK Gemini pilihan dalam Tetapan AI untuk bacaan tangkapan skrin visual terus.</string>
+    <string name="ai_risk_screenshot_explanation">Dalam mod 100% Percuma Pada Peranti, SafeNest menganalisis teks ditampal, URL, slanga dan nama aplikasi secara tempatan tanpa memuat naik imej. Tambah BYOK Gemini pilihan dalam Tetapan AI untuk bacaan tangkapan skrin visual terus.</string>
     <string name="ai_risk_screenshot_tip">Taip mana-mana mesej, nama pengguna atau URL mencurigakan dalam tangkapan skrin di atas untuk pemarkahan risiko luar talian segera.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s tidak mencetuskan tanda dewasa, perjudian, perisian hasad atau penipuan dalam enjin tempatan SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Tiada kata kunci buli, pengantunan, mencederakan diri atau penipuan dikesan secara tempatan.</string>
@@ -865,7 +858,6 @@
     <string name="vpn_session_name">Proksi DNS Tempatan SafeNest</string>
     <string name="auth_continue_local_device">Teruskan Secara Peribadi di Peranti</string>
     <string name="auth_local_device_hint" formatted="false">Tiada akaun diperlukan • DNS, peraturan &amp; keselamatan AI 100% di peranti</string>
-    <string name="auth_local_mode_badge">Mod Peribadi Di Peranti</string>
     <string name="auth_switch_account_mode">Tukar Akaun / Mod</string>
     <string name="shield_privacy_policy_button">Lihat Dasar Privasi</string>
     <string name="banner_privacy_policy_note" formatted="false">DNS &amp; keselamatan AI 100% di peranti • Tiada iklan • Tiada jualan data.</string>
@@ -1103,4 +1095,37 @@
     <string name="chores_icon_school">Belajar</string>
     <string name="chores_icon_dining">Makan</string>
     <string name="chores_icon_star">Umum</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Log masuk dengan Google atau pilih Mod Setempat untuk meneruskan.</string>
+    <string name="error_firestore_unavailable">Segerak awan tidak tersedia buat masa ini.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Peraturan domain apl disekat</string>
+    <string name="dns_reason_downtime">Jeda atau kunci waktu tidur aktif</string>
+    <string name="downtime_banner_pause_badge">Dijeda</string>
+    <string name="downtime_banner_pause_title">Internet Dijeda</string>
+    <string name="downtime_banner_bedtime_title">Kunci Waktu Tidur Aktif</string>
+    <string name="downtime_banner_enforced_body">Semua internet disekat kecuali %1$d laman Sentiasa Benarkan.</string>
+    <string name="downtime_banner_bedtime_enforced_body">Baki %1$d min. Hanya %2$d laman dibenarkan kekal dibuka.</string>
+    <string name="downtime_banner_vpn_needed_body">Hidupkan Perisai DNS untuk sekat internet sambil kekalkan laman dibenarkan.</string>
+    <string name="downtime_manage_bedtime">Waktu Tidur</string>
+    <string name="downtime_allowlist_cta">Sentiasa Benar (%1$d)</string>
+    <string name="dns_app_rules_active_title">Peraturan DNS Apl Disekat</string>
+    <string name="dns_app_rules_active_body">%1$d apl disekat menguatkuasakan %2$d peraturan DNS</string>
+    <string name="dns_pause_bedtime_lock_btn">Jeda Kunci Tidur</string>
+    <string name="controls_bedtime_active_pill">Aktif di Perisai DNS</string>
+    <string name="controls_bedtime_window_pill">Dalam waktu tidur</string>
+    <string name="rule_bedtime_dns_title">Kuatkuasa Waktu Tidur di Perisai DNS</string>
+    <string name="rule_bedtime_dns_sub">Sekat internet kecuali laman dibenarkan semasa waktu tidur</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Disekat (Jeda/Tidur)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Peraturan apl (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Apl Disekat</string>
+    <string name="blocked_sites_app_rule_desc">Disekat automatik daripada sekatan aplikasi</string>
+    <string name="shield_downtime_bedtime_chip">Kunci tidur aktif</string>
+    <string name="shield_downtime_paused_chip">Internet dijeda</string>
+    <string name="shield_app_rules_chip">Peraturan apl: %1$d</string>
+    <string name="child_guard_bedtime_title">Kunci Waktu Tidur Aktif</string>
+    <string name="child_guard_bedtime_body">Masa untuk berehat, %1$s. Internet dikunci hingga %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d laman belajar dibenarkan kekal dibuka.</string>
 </resources>

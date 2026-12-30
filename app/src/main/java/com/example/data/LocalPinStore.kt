@@ -44,10 +44,15 @@ data class LocalFilterSnapshot(
     val dailyChoresStore: DailyChoresStore = DailyChoresStore(),
     val parentRequestsStore: ParentRequestStore = ParentRequestStore(),
     val activeChildId: String = "",
-    val activeChildName: String = "Child",
+    val activeChildName: String = "",
     val weeklySummaryNotifyEnabled: Boolean = true,
     val lastWeeklySummaryWeekKey: String = "",
-    val lastAutoAppliedScheduleKey: String = ""
+    val lastAutoAppliedScheduleKey: String = "",
+    val downtimePaused: Boolean = false,
+    val bedtimeStart: String = "21:30",
+    val bedtimeEnd: String = "06:30",
+    val bedtimeEnforcementEnabled: Boolean = true,
+    val blockedAppPackages: Set<String> = emptySet()
 )
 
 class LocalPinStore(private val context: Context) {
@@ -74,6 +79,11 @@ class LocalPinStore(private val context: Context) {
     private val lastAutoAppliedScheduleKey = stringPreferencesKey("last_auto_applied_schedule_key")
     private val localPrivateModeKey = booleanPreferencesKey("local_private_mode_enabled")
     private val onboardingCompletedKey = booleanPreferencesKey("onboarding_completed_v1")
+    private val downtimePausedKey = booleanPreferencesKey("downtime_paused_v1")
+    private val bedtimeStartKey = stringPreferencesKey("bedtime_start_v1")
+    private val bedtimeEndKey = stringPreferencesKey("bedtime_end_v1")
+    private val bedtimeEnforcementEnabledKey = booleanPreferencesKey("bedtime_enforcement_enabled_v1")
+    private val blockedAppPackagesKey = stringSetPreferencesKey("blocked_app_packages_v1")
 
     val localPrivateModeFlow: Flow<Boolean> = context.safeNestDataStore.data.map { prefs ->
         prefs[localPrivateModeKey] ?: false
@@ -116,10 +126,15 @@ class LocalPinStore(private val context: Context) {
             dailyChoresStore = DailyChoresEngine.decodeStore(prefs[dailyChoresKey]),
             parentRequestsStore = ParentRequestEngine.decodeStore(prefs[parentRequestsKey]),
             activeChildId = prefs[activeChildIdKey] ?: "",
-            activeChildName = prefs[activeChildNameKey] ?: "Child",
+            activeChildName = prefs[activeChildNameKey] ?: "",
             weeklySummaryNotifyEnabled = prefs[weeklySummaryNotifyEnabledKey] ?: true,
             lastWeeklySummaryWeekKey = prefs[weeklySummaryLastSentWeekKey] ?: "",
-            lastAutoAppliedScheduleKey = prefs[lastAutoAppliedScheduleKey] ?: ""
+            lastAutoAppliedScheduleKey = prefs[lastAutoAppliedScheduleKey] ?: "",
+            downtimePaused = prefs[downtimePausedKey] ?: false,
+            bedtimeStart = prefs[bedtimeStartKey] ?: "21:30",
+            bedtimeEnd = prefs[bedtimeEndKey] ?: "06:30",
+            bedtimeEnforcementEnabled = prefs[bedtimeEnforcementEnabledKey] ?: true,
+            blockedAppPackages = prefs[blockedAppPackagesKey] ?: emptySet()
         )
     }
 
@@ -225,6 +240,34 @@ class LocalPinStore(private val context: Context) {
         }
     }
 
+    suspend fun setDowntimePaused(paused: Boolean) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[downtimePausedKey] = paused
+        }
+    }
+
+    suspend fun setBedtimeWindow(start: String, end: String) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[bedtimeStartKey] = start
+            prefs[bedtimeEndKey] = end
+        }
+    }
+
+    suspend fun setBedtimeEnforcementEnabled(enabled: Boolean) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[bedtimeEnforcementEnabledKey] = enabled
+        }
+    }
+
+    suspend fun saveBlockedAppPackages(packages: Set<String>) {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[blockedAppPackagesKey] = packages
+                .map { it.trim().lowercase() }
+                .filter { it.isNotEmpty() }
+                .toSet()
+        }
+    }
+
     suspend fun syncLocalRulesFromChild(child: ChildProfile) {
         context.safeNestDataStore.edit { prefs ->
             prefs[blockAdultKey] = child.blockAdult
@@ -234,6 +277,13 @@ class LocalPinStore(private val context: Context) {
             prefs[safeSearchKey] = child.safeSearchEnabled
             prefs[aiProtectionKey] = child.aiProtectionEnabled
             prefs[customDomainsKey] = child.customBlockedDomains
+                .map { it.trim().lowercase() }
+                .filter { it.isNotEmpty() }
+                .toSet()
+            prefs[downtimePausedKey] = child.downtimePaused
+            prefs[bedtimeStartKey] = child.bedtimeStart
+            prefs[bedtimeEndKey] = child.bedtimeEnd
+            prefs[blockedAppPackagesKey] = child.blockedAppPackages
                 .map { it.trim().lowercase() }
                 .filter { it.isNotEmpty() }
                 .toSet()
@@ -257,6 +307,11 @@ class LocalPinStore(private val context: Context) {
             prefs.remove(activeChildNameKey)
             prefs.remove(weeklySummaryLastSentWeekKey)
             prefs.remove(lastAutoAppliedScheduleKey)
+            prefs.remove(downtimePausedKey)
+            prefs.remove(bedtimeStartKey)
+            prefs.remove(bedtimeEndKey)
+            prefs.remove(bedtimeEnforcementEnabledKey)
+            prefs.remove(blockedAppPackagesKey)
             prefs[localPrivateModeKey] = false
         }
     }

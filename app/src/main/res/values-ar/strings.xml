@@ -37,7 +37,6 @@
     <string name="auth_err_generic">فشل تسجيل الدخول. يرجى التحقق من الاتصال والمحاولة مجددًا.</string>
     <string name="parent_default_name">ولي الأمر</string>
     <string name="child_default_name">الطفل</string>
-    <string name="default_device_model">جهاز Android</string>
     <string name="default_phone_model">هاتف Android</string>
 
     <!-- Navigation & Top Bar -->
@@ -75,6 +74,7 @@
     <string name="resume_device">استئناف</string>
     <string name="status_paused">متوقف مؤقتًا</string>
     <string name="status_active">نشط</string>
+    <string name="status_bedtime">وقت النوم</string>
     <string name="battery_cd">البطارية</string>
     <string name="child_name_age">%1$s، %2$d</string>
     <string name="minutes_short">%1$d د</string>
@@ -109,16 +109,13 @@
     <string name="dns_metric_inspected">تم فحصها</string>
     <string name="dns_metric_blocked">محظور 0.0.0.0</string>
     <string name="dns_metric_custom_rules">قواعد مخصصة</string>
-    <string name="dns_add_domain_title">إضافة نطاق مخصص إلى قائمة الحظر</string>
     <string name="dns_add_domain_synced">يُطبق فورًا في الذاكرة ويُزامن مع %1$s</string>
     <string name="dns_add_domain_local">يُطبق فورًا على قائمة حظر المنفذ 53 في الذاكرة</string>
-    <string name="dns_domain_input_label">النطاق (مثال: ads.example.com)</string>
     <string name="dns_clear_input_cd">مسح حقل النطاق</string>
     <string name="dns_block_button">حظر</string>
     <string name="dns_block_cd">حظر النطاق</string>
     <string name="dns_quick_add">إضافة سريعة</string>
     <string name="dns_blocklist_title">قائمة الحظر في الذاكرة (%1$d)</string>
-    <string name="dns_blocklist_subtitle">تشمل جميع النطاقات الفرعية تلقائيًا</string>
     <string name="dns_clear_all">مسح</string>
     <string name="dns_clear_all_cd">مسح جميع النطاقات</string>
     <string name="dns_filter_blocklist_label">تصفية قائمة الحظر</string>
@@ -132,7 +129,7 @@
     <string name="dns_status_blocked">محظور</string>
     <string name="dns_status_allowed">مسموح</string>
     <string name="dns_log_sinkholed">%1$s • محظور</string>
-    <string name="dns_log_forwarded">%1$s • مُمرر إلى 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • مُوجَّه (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">القواعد والجداول</string>
@@ -191,7 +188,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">الدرع والمختبر المحلي</string>
     <string name="shield_vpn_title">درع VPN لـ DNS المحلي</string>
-    <string name="shield_vpn_active_sub">نشط • نفق DNS 10.0.0.1 فقط (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">نشط • نفق DNS محلي 10.0.0.1</string>
     <string name="shield_vpn_stopped_sub">متوقف • بدون تكلفة خادم بعيد</string>
     <string name="action_start">تشغيل</string>
     <string name="action_stop">إيقاف</string>
@@ -261,11 +258,11 @@
     <string name="privacy_guarantee_note" formatted="false">ضمان الخصوصية: يعمل تحليل النصوص بالذكاء الاصطناعي وفحص نطاقات DNS محليًا بنسبة 100% على هذا الجهاز.</string>
     <string name="action_not_now">ليس الآن</string>
     <string name="vpn_disclosure_title">إفصاح VPN لـ DNS المحلي</string>
-    <string name="vpn_disclosure_body">يستخدم SafeNest خدمة Android VpnService محليًا على هذا الجهاز لفحص طلبات نطاقات DNS (المنفذ 53) وحظر مواقع البالغين أو المقامرة أو البرمجيات الخبيثة أو المواقع المحظورة من قِبل الوالدين.
+    <string name="vpn_disclosure_body">تستخدم SafeNest خدمة Android VpnService محليًا على هذا الجهاز لفحص طلبات نطاقات DNS (المنفذ 53) وحظر مواقع البالغين أو المقامرة أو البرمجيات الخبيثة أو المواقع المحظورة من قِبل الوالدين.
 
-• دقة المنبع الآمن: يتم توجيه الاستعلامات المسموح بها إلى Cloudflare Family DNS (1.1.1.3 / 1.0.0.3) لحلها بأمان.
-• سجلات الأمان: يتم تسجيل النطاقات المحظورة والطوابع الزمنية في سجل أمان الوالدين ومزامنتها مع حساب SafeNest الخاص بك.
-• عدم توجيه حركة المرور: لا يقوم SafeNest مطلقًا باعتراض أو توجيه حركة تصفح الويب عبر أي نفق VPN بعيد.</string>
+• عمليات بحث آمنة: تُوجَّه الاستعلامات المسموح بها إلى مزود DNS العائلي الذي تختاره (Cloudflare Family أو CleanBrowsing Family أو OpenDNS FamilyShield أو Quad9).
+• سجلات الأمان: تُسجَّل النطاقات المحظورة والطوابع الزمنية في سجل أمان الوالدين وتُزامن مع حسابك.
+• بدون توجيه لحركة الويب: لا تعترض SafeNest حركة تصفح الويب أو تمررها عبر أي نفق VPN بعيد.</string>
     <string name="vpn_disclosure_confirm">تفعيل درع DNS</string>
     <string name="usage_disclosure_title">إفصاح الوصول إلى استخدام التطبيقات</string>
     <string name="usage_disclosure_body">يستخدم SafeNest إذن الوصول إلى الاستخدام لقياس وقت الشاشة اليومي لكل تطبيق وحساب شذوذ العادات السلوكية على الجهاز. تتم مزامنة ملخصات الاستخدام فقط مع حساب ولي الأمر المسجل.</string>
@@ -287,7 +284,6 @@
     <string name="pin_unlock_subtitle">أدخل رمز PIN للوالدين المكون من 4 أرقام للعودة إلى لوحة تحكم الوالدين.</string>
     <string name="pin_unlock_confirm">فتح</string>
     <string name="pin_incorrect_error">رمز PIN غير صحيح. يرجى المحاولة مجددًا.</string>
-    <string name="child_guard_mode">وضع حماية الطفل</string>
     <string name="parent_mode">وضع الوالدين</string>
     <string name="child_guard_active_cd">وضع حماية الطفل نشط</string>
     <string name="child_guard_paused_title">تم إيقاف الجهاز من قِبل ولي الأمر</string>
@@ -425,7 +421,6 @@
     <string name="insights_no_child_selected">اختر أو أضف ملف طفل لعرض تحليلات وقت الشاشة.</string>
     <string name="insights_range_today">اليوم</string>
     <string name="insights_range_7days">7 أيام</string>
-    <string name="insights_duration_hm">%1$d س %2$d د</string>
     <string name="insights_donut_chart_cd">توزيع وقت الشاشة حسب فئة التطبيق</string>
     <string name="insights_stacked_bar_cd">وقت الشاشة اليومي لآخر 7 أيام مكدّسًا حسب فئة التطبيق</string>
     <string name="insights_percent_of_total">%1$d%% من الإجمالي</string>
@@ -670,7 +665,6 @@
     <string name="banner_auto_prompts_paused">تم إيقاف الاقتراحات التلقائية مؤقتًا (تبقى تحديثات الأمان الحرجة نشطة).</string>
     <string name="banner_event_log_cleared">تم مسح سجل الأحداث المحلي.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">الطفل</string>
     <string name="action_save">حفظ</string>
     <string name="event_ai_coach_query">تم طرح سؤال على مدرب الأمان الذكي</string>
     <string name="event_ai_risk_check">تم تشغيل فحص مخاطر الأمان الذكي</string>
@@ -685,7 +679,6 @@
     <string name="ai_coach_privacy_pii_note">يتم إخفاء البريد والهواتف ورموز التحقق محلياً</string>
     <string name="ai_coach_plan_button">خطة AI</string>
     <string name="ai_coach_daily_budget_counter">طلبات السحابة اليوم: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">الرجوع التلقائي مفعل</string>
     <string name="ai_coach_origin_on_device">على الجهاز مجاناً</string>
     <string name="ai_coach_origin_cloud_byok">سحابي BYOK</string>
     <string name="ai_coach_origin_fallback">رجوع على الجهاز (%1$s)</string>
@@ -811,7 +804,7 @@
     <string name="ai_risk_dns_explanation">يطابق هذا النطاق قاعدة حظر نشطة في SafeNest (%1$s) وسيتم إيقافه محلياً على الجهاز عند تشغيل درع DNS.</string>
     <string name="ai_risk_dns_tip">تأكد من تشغيل VPN درع DNS المحلي وناقش سبب تصفية المواقع غير الآمنة.</string>
     <string name="ai_risk_catalog_headline">ملف مخاطر ملحوظ لعمر %1$d</string>
-    <string name="ai_risk_screenshot_explanation">في الوضع المجاني 100%% على الجهاز، يحلل SafeNest النصوص والروابط والعبارات العامية وأسماء التطبيقات محلياً دون رفع الصور. أضف مفتاح Gemini اختيارياً في إعدادات الذكاء الاصطناعي لقراءة لقطات الشاشة بصرياً.</string>
+    <string name="ai_risk_screenshot_explanation">في الوضع المجاني 100% على الجهاز، يحلل SafeNest النصوص والروابط والعبارات العامية وأسماء التطبيقات محلياً دون رفع الصور. أضف مفتاح Gemini اختيارياً في إعدادات الذكاء الاصطناعي لقراءة لقطات الشاشة بصرياً.</string>
     <string name="ai_risk_screenshot_tip">اكتب أي رسالة مريبة أو معرّف أو رابط تراه في لقطة الشاشة أعلاه لتقييم المخاطر فوراً دون إنترنت.</string>
     <string name="ai_risk_safe_domain_explanation">لم يثر %1$s أي إشارات لمحتوى البالغين أو القمار أو البرمجيات الخبيثة أو الاحتيال في محرك SafeNest المحلي.</string>
     <string name="ai_risk_safe_text_explanation">لم يتم رصد كلمات مفتاحية للتنمر أو الاستدراج أو إيذاء النفس أو الاحتيال محلياً.</string>
@@ -866,7 +859,6 @@
     <string name="vpn_session_name">وكيل SafeNest المحلي لـ DNS</string>
     <string name="auth_continue_local_device">المتابعة بخصوصية على الجهاز</string>
     <string name="auth_local_device_hint" formatted="false">لا يلزم حساب • DNS وقواعد وأمان AI محلي 100% على الجهاز</string>
-    <string name="auth_local_mode_badge">الوضع الخاص على الجهاز</string>
     <string name="auth_switch_account_mode">تبديل الحساب / الوضع</string>
     <string name="shield_privacy_policy_button">عرض سياسة الخصوصية</string>
     <string name="banner_privacy_policy_note" formatted="false">DNS وأمان AI محلي 100% على الجهاز • بدون إعلانات • لا بيع للبيانات.</string>
@@ -1104,4 +1096,37 @@
     <string name="chores_icon_school">الدراسة</string>
     <string name="chores_icon_dining">الوجبات</string>
     <string name="chores_icon_star">عام</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">سجّل الدخول باستخدام Google أو اختر الوضع المحلي للمتابعة.</string>
+    <string name="error_firestore_unavailable">المزامنة السحابية غير متوفرة حاليًا.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">قاعدة نطاق تطبيق محظور</string>
+    <string name="dns_reason_downtime">الإيقاف المؤقت أو وقت النوم نشط</string>
+    <string name="downtime_banner_pause_badge">متوقف مؤقتًا</string>
+    <string name="downtime_banner_pause_title">الإنترنت متوقف مؤقتًا</string>
+    <string name="downtime_banner_bedtime_title">قفل وقت النوم نشط</string>
+    <string name="downtime_banner_enforced_body">تم حظر الإنترنت بالكامل باستثناء %1$d موقع/مواقع مسموحة دائمًا.</string>
+    <string name="downtime_banner_bedtime_enforced_body">متبقي %1$d د. تبقى %2$d مواقع مسموحة فقط مفتوحة.</string>
+    <string name="downtime_banner_vpn_needed_body">شغّل درع DNS لحظر الإنترنت مع إبقاء المواقع المسموحة مفتوحة.</string>
+    <string name="downtime_manage_bedtime">وقت النوم</string>
+    <string name="downtime_allowlist_cta">المسموح دائمًا (%1$d)</string>
+    <string name="dns_app_rules_active_title">قواعد DNS للتطبيقات المحظورة</string>
+    <string name="dns_app_rules_active_body">%1$d تطبيق(ات) محظورة تطبق %2$d قاعدة نطاق DNS</string>
+    <string name="dns_pause_bedtime_lock_btn">إيقاف قفل النوم مؤقتًا</string>
+    <string name="controls_bedtime_active_pill">يُنفذ عبر درع DNS</string>
+    <string name="controls_bedtime_window_pill">ضمن فترة النوم</string>
+    <string name="rule_bedtime_dns_title">تطبيق وقت النوم عبر درع DNS</string>
+    <string name="rule_bedtime_dns_sub">يحظر الإنترنت باستثناء المواقع المسموحة أثناء النوم</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · محظور (إيقاف/نوم)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · قاعدة تطبيق (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">تطبيق محظور</string>
+    <string name="blocked_sites_app_rule_desc">محظور تلقائيًا من قيود التطبيقات المفعلة</string>
+    <string name="shield_downtime_bedtime_chip">قفل النوم نشط</string>
+    <string name="shield_downtime_paused_chip">الإنترنت متوقف</string>
+    <string name="shield_app_rules_chip">قواعد التطبيقات: %1$d</string>
+    <string name="child_guard_bedtime_title">قفل وقت النوم نشط</string>
+    <string name="child_guard_bedtime_body">حان وقت الراحة يا %1$s. الإنترنت مقفل حتى %2$s.</string>
+    <string name="child_guard_allowlist_open_note">تبقى %1$d مواقع دراسية مسموحة دائمًا مفتوحة.</string>
 </resources>

@@ -23,7 +23,6 @@
     <string name="auth_signing_in">Pierakstās ar Google…</string>
     <string name="auth_continue_local_device">Turpināt privāti ierīcē</string>
     <string name="auth_local_device_hint" formatted="false">Konts nav nepieciešams • 100% DNS, noteikumi un MI drošība ierīcē</string>
-    <string name="auth_local_mode_badge">Privātais ierīces režīms</string>
     <string name="auth_switch_account_mode">Mainīt kontu / režīmu</string>
     <string name="shield_privacy_policy_button">Skatīt privātuma politiku</string>
     <string name="banner_privacy_policy_note" formatted="false">100% DNS un MI drošība ierīcē • Bez reklāmām • Bez datu pārdošanas.</string>
@@ -43,7 +42,6 @@
     <string name="auth_err_generic">Pierakstīšanās neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
     <string name="parent_default_name">Vecāks</string>
     <string name="child_default_name">Bērns</string>
-    <string name="default_device_model">Android ierīce</string>
     <string name="default_phone_model">Android tālrunis</string>
 
     <!-- Navigation & Top Bar -->
@@ -81,6 +79,7 @@
     <string name="resume_device">Atsākt</string>
     <string name="status_paused">Apturēts</string>
     <string name="status_active">Aktīvs</string>
+    <string name="status_bedtime">Gulētiešanas laiks</string>
     <string name="battery_cd">Akumulators</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d min</string>
@@ -115,16 +114,13 @@
     <string name="dns_metric_inspected">Pārbaudīti</string>
     <string name="dns_metric_blocked">Bloķēti</string>
     <string name="dns_metric_custom_rules">Pielāgoti noteikumi</string>
-    <string name="dns_add_domain_title">Pievienot pielāgotu domēnu sarakstam</string>
     <string name="dns_add_domain_synced">Piemērots uzreiz atmiņā un sinhronizēts ar %1$s</string>
     <string name="dns_add_domain_local">Stājas spēkā nekavējoties šajā ierīcē</string>
-    <string name="dns_domain_input_label">Domēns (piem., ads.example.com)</string>
     <string name="dns_clear_input_cd">Notīrīt domēna ievadi</string>
     <string name="dns_block_button">Bloķēt</string>
     <string name="dns_block_cd">Bloķēt domēnu</string>
     <string name="dns_quick_add">Ātrā pievienošana</string>
     <string name="dns_blocklist_title">Atmiņas bloķēšanas saraksts (%1$d)</string>
-    <string name="dns_blocklist_subtitle">Automātiski ietver visus apakšdomēnus</string>
     <string name="dns_clear_all">Notīrīt</string>
     <string name="dns_clear_all_cd">Notīrīt visus domēnus</string>
     <string name="dns_filter_blocklist_label">Filtrēt sarakstu</string>
@@ -138,7 +134,7 @@
     <string name="dns_status_blocked">Bloķēts</string>
     <string name="dns_status_allowed">Atļauts</string>
     <string name="dns_log_sinkholed">%1$s • Bloķēts</string>
-    <string name="dns_log_forwarded">%1$s • Pārsūtīts 1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • Pārsūtīts (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">Noteikumi un grafiki</string>
@@ -197,7 +193,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">Ierīces vairogs un laboratorija</string>
     <string name="shield_vpn_title">Vietējais DNS VPN vairogs</string>
-    <string name="shield_vpn_active_sub">Aktīvs • Tikai 10.0.0.1 DNS tunelis (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">Aktīvs • Vietējais 10.0.0.1 DNS tunelis</string>
     <string name="shield_vpn_stopped_sub">Apturēts • Bez attālo serveru izmaksām</string>
     <string name="action_start">Sākt</string>
     <string name="action_stop">Apturēt</string>
@@ -269,9 +265,9 @@
     <string name="vpn_disclosure_title">Vietējā DNS VPN paziņojums</string>
     <string name="vpn_disclosure_body">SafeNest izmanto Android VpnService lokāli šajā ierīcē, lai pārbaudītu DNS domēnu pieprasījumus (ports 53) un bloķētu pieaugušo, azartspēļu, ļaunprogrammatūru vai vecāku bloķētās vietnes.
 
-• Droši augšējie vaicājumi: atļautie pieprasījumi tiek pārsūtīti uz Cloudflare Family DNS (1.1.1.3 / 1.0.0.3).
-• Drošības žurnāli: bloķētie domēni un laika zīmogi tiek saglabāti vecāku žurnālā un sinhronizēti ar jūsu SafeNest kontu.
-• Bez tīmekļa datplūsmas pārsūtīšanas: SafeNest nekad nepārtver un nenovirza jūsu pārlūkošanas datplūsmu caur attālo VPN tuneli.</string>
+• Droša izšķiršana: Atļautie pieprasījumi tiek pārsūtīti uz jūsu izvēlēto ģimenes DNS pakalpojumu (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield vai Quad9).
+• Drošības žurnāli: Bloķētie domēni tiek reģistrēti vecāku drošības žurnālā un sinhronizēti ar jūsu kontu.
+• Nekādas tīmekļa datplūsmas pārsūtīšanas: SafeNest nekad nenovirza pārlūkošanas datplūsmu caur attālinātu VPN tuneli.</string>
     <string name="vpn_disclosure_confirm">Iespējot DNS vairogu</string>
     <string name="usage_disclosure_title">Lietotņu lietojuma piekļuves paziņojums</string>
     <string name="usage_disclosure_body">SafeNest izmanto lietojuma piekļuvi, lai mērītu dienas ekrāna laiku katrai lietotnei un aprēķinātu ieradumu novirzes ierīcē. Lietojuma kopsavilkumi tiek sinhronizēti tikai ar jūsu vecāku kontu.</string>
@@ -293,7 +289,6 @@
     <string name="pin_unlock_subtitle">Ievadiet 4 ciparu vecāku PIN, lai atgrieztos vecāku panelī.</string>
     <string name="pin_unlock_confirm">Atbloķēt</string>
     <string name="pin_incorrect_error">Nepareizs 4 ciparu PIN. Lūdzu, mēģiniet vēlreiz.</string>
-    <string name="child_guard_mode">Bērna aizsardzības režīms</string>
     <string name="parent_mode">Vecāku režīms</string>
     <string name="child_guard_active_cd">Bērna aizsardzība aktīva</string>
     <string name="child_guard_paused_title">Ierīci apturēja vecāks</string>
@@ -432,7 +427,6 @@
     <string name="insights_no_child_selected">Izvēlieties vai pievienojiet bērna profilu, lai skatītu ekrāna laika ieskatus.</string>
     <string name="insights_range_today">Šodien</string>
     <string name="insights_range_7days">7 dienas</string>
-    <string name="insights_duration_hm">%1$d st. %2$d min</string>
     <string name="insights_donut_chart_cd">Ekrāna laika sadalījums pa lietotņu kategorijām</string>
     <string name="insights_stacked_bar_cd">7 dienu ekrāna laiks pa lietotņu kategorijām</string>
     <string name="insights_percent_of_total">%1$d%% no kopējā</string>
@@ -677,7 +671,6 @@
     <string name="banner_auto_prompts_paused">Gudrie ieteikumi apturēti (svarīgi drošības atjauninājumi paliek aktīvi).</string>
     <string name="banner_event_log_cleared">Vietējais notikumu žurnāls notīrīts.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">Bērns</string>
     <string name="action_save">Saglabāt</string>
     <string name="event_ai_coach_query">Uzdotas vecāku MI trenera jautājums</string>
     <string name="event_ai_risk_check">Veikta MI drošības riska pārbaude</string>
@@ -692,7 +685,6 @@
     <string name="ai_coach_privacy_pii_note">E-pasti, tālruņi, OTP un segvārdi tiek rediģēti lokāli</string>
     <string name="ai_coach_plan_button">MI plāns</string>
     <string name="ai_coach_daily_budget_counter">Mākoņa pieprasījumi šodien: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">Automātiskā rezerve IESL.</string>
     <string name="ai_coach_origin_on_device">Ierīcē bez maksas</string>
     <string name="ai_coach_origin_cloud_byok">Mākoņa BYOK</string>
     <string name="ai_coach_origin_fallback">Ierīces rezerve (%1$s)</string>
@@ -1107,4 +1099,37 @@
     <string name="chores_icon_school">Mācības</string>
     <string name="chores_icon_dining">Ēdienreizes</string>
     <string name="chores_icon_star">Vispārīgi</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">Lai turpinātu, pierakstieties ar Google vai izvēlieties vietējo režīmu.</string>
+    <string name="error_firestore_unavailable">Mākoņa sinhronizācija pašlaik nav pieejama.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">Bloķētās lietotnes domēna kārtula</string>
+    <string name="dns_reason_downtime">Pauze vai nakts bloķēšana aktīva</string>
+    <string name="downtime_banner_pause_badge">Apturēts</string>
+    <string name="downtime_banner_pause_title">Internets apturēts</string>
+    <string name="downtime_banner_bedtime_title">Nakts bloķēšana aktīva</string>
+    <string name="downtime_banner_enforced_body">Viss internets bloķēts, izņemot %1$d vienmēr atļauto vietni.</string>
+    <string name="downtime_banner_bedtime_enforced_body">Atlikušas %1$d min. Atvērtas tikai %2$d atļautās vietnes.</string>
+    <string name="downtime_banner_vpn_needed_body">Ieslēdziet DNS vairogu, lai bloķētu internetu, saglabājot atļautās vietnes.</string>
+    <string name="downtime_manage_bedtime">Naktsmiers</string>
+    <string name="downtime_allowlist_cta">Atļautās (%1$d)</string>
+    <string name="dns_app_rules_active_title">Bloķēto lietotņu DNS kārtulas</string>
+    <string name="dns_app_rules_active_body">%1$d bloķētā(s) lietotne(s) piemēro %2$d DNS kārtulas</string>
+    <string name="dns_pause_bedtime_lock_btn">Apturēt nakts bloķēšanu</string>
+    <string name="controls_bedtime_active_pill">Aktīvs DNS vairogā</string>
+    <string name="controls_bedtime_window_pill">Naktsmiera laikā</string>
+    <string name="rule_bedtime_dns_title">Piemērot naktsmieru DNS vairogā</string>
+    <string name="rule_bedtime_dns_sub">Naktsmiera laikā bloķē internetu, izņemot atļautās vietnes</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · Bloķēts (Pauze/Nakts)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · Lietotnes kārtula (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">Bloķēta lietotne</string>
+    <string name="blocked_sites_app_rule_desc">Automātiski bloķēts no lietotņu ierobežojumiem</string>
+    <string name="shield_downtime_bedtime_chip">Nakts bloķēšana aktīva</string>
+    <string name="shield_downtime_paused_chip">Internets apturēts</string>
+    <string name="shield_app_rules_chip">Lietotņu kārtulas: %1$d</string>
+    <string name="child_guard_bedtime_title">Nakts bloķēšana aktīva</string>
+    <string name="child_guard_bedtime_body">Laiks atpūsties, %1$s. Internets bloķēts līdz %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d mācību vietne(s) sarakstā paliek atvērta(s).</string>
 </resources>

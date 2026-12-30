@@ -45,6 +45,7 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -295,7 +296,15 @@ private fun ReadinessPill(
         border = BorderStroke(1.dp, borderColor),
         modifier = Modifier
             .testTag(testTag)
-            .let { mod -> if (onClick != null) mod.clickable(onClick = onClick) else mod }
+            .let { mod ->
+                if (onClick != null) {
+                    mod.minimumInteractiveComponentSize()
+                        .clip(RoundedCornerShape(999.dp))
+                        .clickable(onClick = onClick)
+                } else {
+                    mod
+                }
+            }
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),

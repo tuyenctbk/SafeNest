@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.os.Process
 import android.provider.Settings
+import com.example.R
 import com.example.analytics.AppCategoryAnalytics
 import com.example.analytics.AppUsageCategory
 import com.example.analytics.CategorizedAppUsage
@@ -66,7 +67,7 @@ class DeviceProtectionChecker(private val context: Context) {
             notificationAccessGranted = hasNotificationListenerPermission(),
             batteryOptimizationIgnored = isBatteryOptimizationIgnored(),
             batteryPercent = readBatteryPercent(),
-            deviceModel = Build.MODEL.ifBlank { "Android Device" }.take(60),
+            deviceModel = Build.MODEL.ifBlank { appContext.getString(R.string.default_phone_model) }.take(60),
             manufacturer = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
         )
     }

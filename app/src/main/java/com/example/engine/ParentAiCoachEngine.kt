@@ -96,7 +96,7 @@ data class AiWeeklyBrief(
 )
 
 data class AiChildContext(
-    val childName: String = "Child",
+    val childName: String = "",
     val childAge: Int = 10,
     val dailyLimitMinutes: Int = 120,
     val todayScreenMinutes: Int = 0,
@@ -770,7 +770,16 @@ class ParentAiCoachEngine(
                 q.contains("いじめ") || q.contains("괴롭힘") || q.contains("欺凌") || q.contains("霸凌") ||
                 q.contains("تنمر") || q.contains("बुली") || q.contains("perundungan") || q.contains("กลั่นแกล้ง") ||
                 q.contains("буллинг") || q.contains("zorbalık") || q.contains("pesten") || q.contains("przemoc") ||
-                q.contains("цькуван") || q.contains("buli") ->
+                q.contains("цькуван") || q.contains("buli") ||
+                q.contains("iebaidī") || q.contains("teroriz") || q.contains("brīdin") ||
+                q.contains("tyčioj") || q.contains("įspėj") ||
+                q.contains("kiusam") || q.contains("hoiat") ||
+                q.contains("mobbn") || q.contains("varning") ||
+                q.contains("kiusaam") || q.contains("varoitus") ||
+                q.contains("šikan") || q.contains("varován") ||
+                q.contains("hărțu") || q.contains("alertă") ||
+                q.contains("בריונות") || q.contains("התראה") ||
+                q.contains("pambubully") || q.contains("babala") ->
                 AiCoachTopic.BULLY_OR_ALERT
 
             q.contains("game") || q.contains("gaming") || q.contains("roblox") || q.contains("youtube") ||
@@ -779,7 +788,16 @@ class ParentAiCoachEngine(
                 q.contains("gioco") || q.contains("ゲーム") || q.contains("게임") || q.contains("游戏") || q.contains("遊戲") ||
                 q.contains("ألعاب") || q.contains("गेम") || q.contains("ขีดจำกัด") || q.contains("เกม") ||
                 q.contains("игр") || q.contains("oyun") || q.contains("gamen") || q.contains("granie") ||
-                q.contains("ігор") || q.contains("permainan") ->
+                q.contains("ігор") || q.contains("permainan") ||
+                q.contains("spēl") || q.contains("ekrāna") ||
+                q.contains("žaidim") || q.contains("ekrano") ||
+                q.contains("mäng") || q.contains("ekraaniaeg") ||
+                q.contains("spel") || q.contains("skärmtid") ||
+                q.contains("peli") || q.contains("ruutuaika") ||
+                q.contains("obrazov") || q.contains("hry") ||
+                q.contains("joc") || q.contains("timp ecran") ||
+                q.contains("משחק") || q.contains("זמן מסך") ||
+                q.contains("laro") || q.contains("oras sa screen") ->
                 AiCoachTopic.GAMING_OR_SCREEN_TIME
 
             q.contains("bedtime") || q.contains("sleep") || q.contains("night") || q.contains("late") ||
@@ -787,7 +805,15 @@ class ParentAiCoachEngine(
                 q.contains("nanna") || q.contains("就寝") || q.contains("취침") || q.contains("睡觉") || q.contains("就寢") ||
                 q.contains("نوم") || q.contains("सोने") || q.contains("tidur") || q.contains("นอน") ||
                 q.contains("сон") || q.contains("uyku") || q.contains("bedtijd") || q.contains("snu") ||
-                q.contains("сну") ->
+                q.contains("сну") ||
+                q.contains("miegs") || q.contains("gulēt") ||
+                q.contains("miego") || q.contains("miegot") ||
+                q.contains("magam") || q.contains("uni") ||
+                q.contains("sömn") || q.contains("läggdags") ||
+                q.contains("nukkumaan") || q.contains("spánek") || q.contains("večerka") ||
+                q.contains("somn") || q.contains("culcare") ||
+                q.contains("שינה") || q.contains("שעת שינה") ||
+                q.contains("tulog") || q.contains("matulog") ->
                 AiCoachTopic.BEDTIME_OR_SLEEP
 
             q.contains("agreement") || q.contains("contract") || q.contains("rule") || q.contains("trust") ||
@@ -795,7 +821,16 @@ class ParentAiCoachEngine(
                 q.contains("accordo") || q.contains("ルール") || q.contains("약속") || q.contains("协议") || q.contains("協議") ||
                 q.contains("اتفاق") || q.contains("समझौता") || q.contains("kesepakatan") || q.contains("ข้อตกลง") ||
                 q.contains("соглашен") || q.contains("anlaşma") || q.contains("afspraak") || q.contains("umowa") ||
-                q.contains("угода") || q.contains("perjanjian") ->
+                q.contains("угода") || q.contains("perjanjian") ||
+                q.contains("vienošan") || q.contains("noteikum") ||
+                q.contains("susitarim") || q.contains("taisykl") ||
+                q.contains("kokkulep") || q.contains("reegl") ||
+                q.contains("överenskomm") || q.contains("regel") ||
+                q.contains("sopimus") || q.contains("sääntö") ||
+                q.contains("dohod") || q.contains("pravidl") ||
+                q.contains("acord") || q.contains("regul") ||
+                q.contains("הסכם") || q.contains("כלל") ||
+                q.contains("kasunduan") || q.contains("patakaran") ->
                 AiCoachTopic.FAMILY_AGREEMENT
 
             detectedDomain != null -> AiCoachTopic.DOMAIN_CHECK

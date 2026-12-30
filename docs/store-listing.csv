@@ -3,9 +3,9 @@ en-US,English (US),SafeNest: Family DNS & Coach,"Local DNS filter, category limi
 
 Key Capabilities:
 • Local DNS Web Shield: Uses Android's local VpnService to filter adult, gambling, phishing, and social distraction domains right on the device—no remote VPN servers or browsing history uploads. Add custom blocked domains anytime and keep SafeSearch enabled.
-• Category Time Limits & Bedtime: Set daily budgets per app category (Games, Video, Social) plus bedtime downtime windows per child profile, with automatic DNS enforcement when category limits are reached.
+• Category Time Limits & Bedtime: Set daily budgets per app category (Games, Video, Social) plus bedtime downtime windows per child profile, with automatic DNS enforcement when category limits are reached. Plus one-tap Manual Pause, Bedtime Lock (keeping Always-Allow sites open), and Blocked-App DNS enforcement.
 • Weekly Wellbeing Summaries: Track 7-day screen-time trends, balance scores, late-night spikes, and optional weekly parent summary notifications.
-• Parent AI Safety Coach & Risk Advisor: Get calm parenting scripts, check suspicious apps, links, or screenshots via Android Photo Picker, and review weekly coaching briefs—running locally on-device or with your optional personal Gemini API key (BYOK) featuring local PII redaction and daily budget controls.
+• Parent AI Safety Coach & Risk Advisor: Get calm parenting scripts, check suspicious apps, links, or screenshots via Android Photo Picker, and review weekly coaching briefs—running locally on-device or with your optional personal Gemini API key featuring local personal-info redaction and daily budget controls.
 • On-Device AI Notification Scanning: A 3-stage local NLP engine screens notifications for signs of cyberbullying, self-harm risk, grooming, or phishing without sending raw message content to external servers.
 • Child Guard Mode & Parent PIN: Lock settings behind a locally hashed 4-digit PIN and sync child profiles and blocklists via Google Sign-In.
 • Focus Mode, Whitelist & Alert Triage: Start timed Homework & Focus sessions, keep trusted sites open via Always-Allow exceptions, edit child profiles with age presets, and review alerts with one-tap Allow, Block, or Ask Coach actions.
@@ -17,9 +17,9 @@ vi,Vietnamese,SafeNest: DNS & Cố vấn AI,"Lọc DNS trên máy, giới hạn 
 
 Tính năng nổi bật:
 • Lá chắn DNS cục bộ: Dùng VpnService cục bộ của Android để lọc tên miền người lớn, cờ bạc, lừa đảo và mạng xã hội ngay trên máy—không qua máy chủ VPN từ xa, không tải lên lịch sử duyệt web. Tự thêm tên miền chặn tùy chỉnh và duy trì SafeSearch.
-• Giới hạn thời gian theo danh mục & Giờ ngủ: Đặt hạn mức hằng ngày cho từng nhóm ứng dụng (Trò chơi, Video, Mạng xã hội) và khung giờ nghỉ cho mỗi hồ sơ trẻ, tự động chặn DNS khi chạm ngưỡng.
+• Giới hạn thời gian theo danh mục & Giờ ngủ: Đặt hạn mức hằng ngày cho từng nhóm ứng dụng (Trò chơi, Video, Mạng xã hội) và khung giờ nghỉ cho mỗi hồ sơ trẻ, tự động chặn DNS khi chạm ngưỡng. Tích hợp Tạm dừng 1 chạm, Khóa giờ ngủ (vẫn mở trang Luôn cho phép) và chặn DNS theo ứng dụng bị khóa.
 • Tóm tắt tuần & Thống kê thói quen: Theo dõi xu hướng 7 ngày, điểm cân bằng, cảnh báo dùng khuya và thông báo tổng kết tuần tùy chọn.
-• Cố vấn AI Phụ huynh & Kiểm tra Rủi ro: Nhận gợi ý trò chuyện nhẹ nhàng, kiểm tra ứng dụng, liên kết hoặc ảnh chụp qua Bộ chọn Ảnh Android (không cần quyền lưu trữ), chạy cục bộ hoặc dùng khóa Gemini API cá nhân tùy chọn (BYOK) có ẩn danh thông tin nhạy cảm và giới hạn ngân sách ngày.
+• Cố vấn AI Phụ huynh & Kiểm tra Rủi ro: Nhận gợi ý trò chuyện nhẹ nhàng, kiểm tra ứng dụng, liên kết hoặc ảnh chụp qua Bộ chọn Ảnh Android (không cần quyền lưu trữ), chạy cục bộ hoặc dùng khóa Gemini API cá nhân tùy chọn có ẩn danh thông tin nhạy cảm và giới hạn ngân sách ngày.
 • Quét thông báo AI trên thiết bị: Bộ phân tích 3 tầng phát hiện dấu hiệu bắt nạt mạng, tự hại, dụ dỗ hoặc lừa đảo mà không gửi nội dung gốc ra ngoài.
 • Chế độ Bảo vệ Trẻ & Mã PIN: Khóa cài đặt bằng mã PIN 4 chữ số băm cục bộ và đồng bộ hồ sơ an toàn qua Google.
 • Chế độ Tập trung, Danh sách cho phép & Xử lý cảnh báo nhanh: Bật phiên Học tập & Tập trung có hẹn giờ, giữ các trang an toàn bằng danh sách Luôn cho phép, chỉnh sửa hồ sơ theo độ tuổi và xử lý cảnh báo bằng 1 chạm (Cho phép, Chặn, Hỏi cố vấn).
@@ -31,9 +31,9 @@ es-ES,Spanish,SafeNest: DNS y Guía IA,"Filtro DNS local, límites por categorí
 
 Funciones principales:
 • Escudo DNS local: Usa VpnService local de Android para filtrar dominios de adultos, apuestas, phishing y distracciones sociales directamente en el equipo, sin servidores VPN remotos ni carga de historial. Añade dominios propios y mantén SafeSearch activo.
-• Límites por categoría y hora de dormir: Define cupos diarios por categoría (Juegos, Video, Redes) y pausas nocturnas por perfil infantil, con bloqueo DNS automático al alcanzar el límite.
+• Límites por categoría y hora de dormir: Define cupos diarios por categoría (Juegos, Video, Redes) y pausas nocturnas por perfil infantil, con bloqueo DNS automático al alcanzar el límite. Incluye Pausa manual en un toque, Bloqueo nocturno (manteniendo sitios de Permitir siempre) y bloqueo DNS de apps.
 • Resumen semanal de bienestar: Consulta tendencias de 7 días, puntuación de equilibrio, alertas de uso nocturno y notificaciones semanales opcionales.
-• Guía Parental IA y Detector de Riesgos: Recibe consejos prácticos, analiza apps, enlaces o capturas con el Selector de Fotos de Android y consulta resúmenes semanales—funciona localmente o con tu clave personal de Gemini (BYOK) con redacción local de datos personales.
+• Guía Parental IA y Detector de Riesgos: Recibe consejos prácticos, analiza apps, enlaces o capturas con el Selector de Fotos de Android y consulta resúmenes semanales—funciona localmente o con tu clave personal de Gemini con redacción local de datos personales.
 • Análisis local de notificaciones: Motor NLP de 3 fases en el dispositivo que detecta señales de ciberacoso, autolesión, engaño o phishing sin enviar mensajes originales a servidores externos.
 • Modo Protección Infantil y PIN: Protege los ajustes con un PIN de 4 dígitos con hash local y sincroniza perfiles con Google.
 • Modo Enfoque, Lista Blanca y Alertas Rápidas: Inicia sesiones de deberes con temporizador, mantén sitios seguros en Permitir siempre, edita perfiles por edad y gestiona alertas en un toque.
@@ -45,9 +45,9 @@ fr-FR,French,SafeNest : DNS et Coach IA,"Filtre DNS local, limites par catégori
 
 Fonctionnalités clés :
 • Bouclier DNS local : Utilise le VpnService local d'Android pour filtrer les domaines pour adultes, jeux d'argent, hameçonnage et distractions sociales directement sur l'appareil, sans serveur VPN distant ni envoi d'historique. Ajoutez vos domaines bloqués et gardez SafeSearch actif.
-• Limites par catégorie et coucher : Définissez des budgets quotidiens par catégorie (Jeux, Vidéo, Social) et des plages de repos par enfant, avec blocage DNS automatique une fois la limite atteinte.
+• Limites par catégorie et coucher : Définissez des budgets quotidiens par catégorie (Jeux, Vidéo, Social) et des plages de repos par enfant, avec blocage DNS automatique une fois la limite atteinte. Inclut Pause manuelle en un geste, Verrouillage coucher (gardant les sites toujours autorisés) et blocage DNS d'applis.
 • Bilan hebdomadaire : Suivez l'évolution sur 7 jours, l'indice d'équilibre, les pics nocturnes et recevez un récapitulatif hebdomadaire optionnel.
-• Coach Parental IA et Analyse de Risques : Obtenez des conseils bienveillants, vérifiez applis, liens ou captures via le Sélecteur de photos Android et consultez le point hebdomadaire—en mode local hors ligne ou avec votre clé API Gemini personnelle (BYOK) incluant masquage local des données personnelles.
+• Coach Parental IA et Analyse de Risques : Obtenez des conseils bienveillants, vérifiez applis, liens ou captures via le Sélecteur de photos Android et consultez le point hebdomadaire—en mode local hors ligne ou avec votre clé API Gemini personnelle incluant masquage local des données personnelles.
 • Analyse IA des notifications sur l'appareil : Moteur NLP local en 3 étapes détectant cyberharcèlement, automutilation, manipulation ou hameçonnage sans transférer les messages bruts.
 • Mode Garde Enfant et code PIN : Verrouillez les règles avec un PIN à 4 chiffres haché localement et synchronisez via Google.
 • Mode Concentration, Liste Blanche et Alertes : Lancez des sessions Devoirs minutées, gardez les sites sûrs autorisés, modifiez les profils par âge et traitez les alertes en un geste.
@@ -59,9 +59,9 @@ de-DE,German,SafeNest: DNS & KI-Coach,"Lokaler DNS-Filter, Kategorie-Limits, Woc
 
 Wichtige Funktionen:
 • Lokaler DNS-Schutz: Nutzt den lokalen Android-VpnService, um Domains für Erwachseneninhalte, Glücksspiel, Phishing und soziale Ablenkungen direkt auf dem Gerät zu filtern – ohne externe VPN-Server oder Verlauf-Uploads. Eigene Sperrlisten und SafeSearch jederzeit nutzbar.
-• Kategorie-Zeitlimits & Schlafenszeit: Legen Sie Tagesbudgets pro App-Kategorie (Spiele, Video, Social) und Ruhezeiten je Kinderprofil fest – inklusive automatischer DNS-Sperre bei Limit-Erreichen.
+• Kategorie-Zeitlimits & Schlafenszeit: Legen Sie Tagesbudgets pro App-Kategorie (Spiele, Video, Social) und Ruhezeiten je Kinderprofil fest – inklusive automatischer DNS-Sperre bei Limit-Erreichen. Inklusive Sofort-Pause, Schlafenszeit-Sperre (Ausnahmen bleiben offen) und DNS-Sperre blockierter Apps.
 • Wöchentliche Zusammenfassung: Verfolgen Sie 7-Tage-Trends, Balance-Werte, nächtliche Nutzungsspitzen und optionale Wochenbenachrichtigungen.
-• KI-Elterncoach & Risiko-Check: Erhalten Sie ruhige Gesprächstipps, prüfen Sie Apps, Links oder Screenshots über die Android-Fotoauswahl und lesen Sie Wochenbriefings – lokal auf dem Gerät oder optional mit eigenem Gemini-API-Schlüssel (BYOK) samt lokaler PII-Schwärzung.
+• KI-Elterncoach & Risiko-Check: Erhalten Sie ruhige Gesprächstipps, prüfen Sie Apps, Links oder Screenshots über die Android-Fotoauswahl und lesen Sie Wochenbriefings – lokal auf dem Gerät oder optional mit eigenem Gemini-API-Schlüssel samt lokaler Schwärzung persönlicher Daten.
 • Lokale KI-Benachrichtigungsprüfung: Dreistufige On-Device-NLP erkennt Hinweise auf Cybermobbing, Selbstgefährdung, Grooming oder Phishing ohne Upload roher Texte.
 • Kinderschutzmodus & Eltern-PIN: Sichern Sie Regeln per lokal gehashter 4-stelliger PIN und Google-Synchronisierung.
 • Fokusmodus, Ausnahmen & Schnellaktionen: Starten Sie zeitgesteuerte Hausaufgaben-Sitzungen, erlauben Sie vertrauenswürdige Seiten dauerhaft, bearbeiten Sie Profile nach Alter und klären Sie Warnungen per Tipp.
@@ -73,9 +73,9 @@ pt-BR,Portuguese (Brazil),SafeNest: DNS e Guia IA,"Filtro DNS local, limites por
 
 Recursos principais:
 • Escudo DNS local: Usa o VpnService local do Android para filtrar domínios adultos, apostas, phishing e distrações sociais no dispositivo, sem servidores VPN remotos nem envio de histórico. Adicione domínios próprios e mantenha o SafeSearch ativo.
-• Limites por categoria e hora de dormir: Defina cotas diárias por categoria (Jogos, Vídeo, Social) e pausas noturnas por perfil infantil, com bloqueio DNS automático ao atingir o limite.
+• Limites por categoria e hora de dormir: Defina cotas diárias por categoria (Jogos, Vídeo, Social) e pausas noturnas por perfil infantil, com bloqueio DNS automático ao atingir o limite. Inclui Pausa manual em um toque, Bloqueio noturno (mantendo sites sempre permitidos) e bloqueio DNS por app.
 • Resumo semanal de bem-estar: Acompanhe tendências de 7 dias, pontuação de equilíbrio, picos noturnos e notificações semanais opcionais.
-• Guia Parental IA e Detector de Riscos: Receba roteiros de conversa, avalie apps, links ou capturas pelo Seletor de Fotos do Android e veja resumos semanais—rodando no aparelho ou com sua chave Gemini pessoal opcional (BYOK) com ocultação local de dados sensíveis.
+• Guia Parental IA e Detector de Riscos: Receba roteiros de conversa, avalie apps, links ou capturas pelo Seletor de Fotos do Android e veja resumos semanais—rodando no aparelho ou com sua chave Gemini pessoal opcional com ocultação local de dados sensíveis.
 • Análise local de notificações: Motor NLP local em 3 etapas detecta sinais de cyberbullying, autoagressão, aliciamento ou phishing sem enviar mensagens originais.
 • Modo Proteção Infantil e PIN: Trave as configurações com PIN de 4 dígitos em hash local e sincronize perfis pelo Google.
 • Modo Foco, Lista de Permitidos e Alertas: Inicie sessões cronometradas de estudo, libere sites confiáveis, edite perfis por idade e resolva alertas com um toque.
@@ -87,9 +87,9 @@ it-IT,Italian,SafeNest: DNS e Coach IA,"Filtro DNS locale, limiti per categoria,
 
 Funzionalità principali:
 • Scudo DNS locale: Usa il VpnService locale di Android per filtrare domini per adulti, gioco d'azzardo, phishing e distrazioni social sul dispositivo, senza server VPN remoti né invio della cronologia. Aggiungi domini personalizzati e mantieni SafeSearch attivo.
-• Limiti per categoria e orario nanna: Imposta limiti giornalieri per categoria (Giochi, Video, Social) e fasce di pausa per profilo, con blocco DNS automatico al raggiungimento della soglia.
+• Limiti per categoria e orario nanna: Imposta limiti giornalieri per categoria (Giochi, Video, Social) e fasce di pausa per profilo, con blocco DNS automatico al raggiungimento della soglia. Include Pausa manuale immediata, Blocco nanna (mantenendo i siti sempre consentiti) e blocco DNS delle app.
 • Riepilogo settimanale: Monitora l'andamento su 7 giorni, l'indice di equilibrio, i picchi notturni e gli avvisi settimanali facoltativi.
-• Coach IA Genitori e Analisi Rischi: Ottieni consigli pratici, controlla app, link o schermate tramite il Selettore Foto Android e leggi i briefing settimanali—elaborazione locale sul dispositivo oppure con la tua chiave API Gemini personale (BYOK) con oscuramento locale dei dati sensibili.
+• Coach IA Genitori e Analisi Rischi: Ottieni consigli pratici, controlla app, link o schermate tramite il Selettore Foto Android e leggi i briefing settimanali—elaborazione locale sul dispositivo oppure con la tua chiave API Gemini personale con oscuramento locale dei dati sensibili.
 • Scansione notifiche IA sul dispositivo: Motore NLP locale a 3 fasi che individua segnali di cyberbullismo, autolesionismo, adescamento o phishing senza inviare i testi originali.
 • Modalità Protezione Bambino e PIN: Blocca le regole con un PIN a 4 cifre con hash locale e sincronizza con Google.
 • Modalità Focus, Eccezioni e Azioni Rapide: Avvia sessioni di studio a tempo, consenti sempre i siti affidabili, modifica i profili per età e gestisci gli avvisi con un tocco.
@@ -101,13 +101,13 @@ ja-JP,Japanese,SafeNest：DNS・AIコーチ,端末内DNSフィルタ、カテゴ
 
 主な機能：
 ・ローカルDNSシールド：AndroidのローカルVpnServiceにより、アダルト・ギャンブル・フィッシング・SNSなどの対象ドメインを端末内で直接フィルタリング。外部VPNサーバーや閲覧履歴の送信は行いません。独自ブロックリストやSafeSearchにも対応します。
-・カテゴリ別利用上限と就寝時間：ゲーム・動画・SNSなどのカテゴリごとに1日の上限と就寝時間を設定し、上限到達時はDNSで自動制御します。
+・カテゴリ別利用上限と就寝時間：ゲーム・動画・SNSなどのカテゴリごとに1日の上限と就寝時間を設定し、上限到達時はDNSで自動制御します。 ワンタップの一時停止・就寝ロック（常時許可サイトは利用可）・ブロック対象アプリのDNS制御にも対応。
 ・週間サマリーと傾向分析：7日間の利用推移やバランススコア、深夜利用の急増を確認でき、任意の週間通知も受け取れます。
-・保護者向けAI安全コーチ＆リスク診断：声かけのヒントやアプリ・URL・Androidフォトピッカー経由のスクリーンショット診断、週間ブリーフを提供。完全オフラインの端末内モードに加え、任意の個人Gemini APIキー（BYOK・個人情報自動マスク付き）も利用できます。
+・保護者向けAI安全コーチ＆リスク診断：声かけのヒントやアプリ・URL・Androidフォトピッカー経由のスクリーンショット診断、週間ブリーフを提供。完全オフラインの端末内モードに加え、任意の個人Gemini APIキー（個人情報自動マスク付き）も利用できます。
 ・端末内AI通知スキャン：3段階のローカルNLP処理でいじめ・自傷・勧誘・詐欺の兆候を検知し、本文を外部へ送信しません。
 ・チャイルドガードと保護者PIN：端末内ハッシュ保存の4桁PINで設定を保護し、Googleサインインで家族ルールを同期します。
 ・集中モード・許可リスト・即時対応：宿題タイマー、信頼サイトの常時許可、年齢別プリセット付きプロフィール編集、通知のワンタップ許可・ブロックに対応します。
-• 毎日の習慣とおねがい機能：お手伝いや宿題のご褒美にボーナス時間を付与し、お子さまからの追加時間や学習サイトの解除リクエストもワンタップで承認できます。
+・毎日の習慣とおねがい機能：お手伝いや宿題のご褒美にボーナス時間を付与し、お子さまからの追加時間や学習サイトの解除リクエストもワンタップで承認できます。
 
 家族のプライバシー設計：
 第三者広告やデータ売買は一切なく、任意権限の前には明確な説明を表示します。"
@@ -115,9 +115,9 @@ ko-KR,Korean,SafeNest: DNS 및 AI 코치,"기기 내 DNS 필터, 카테고리 �
 
 주요 기능:
 • 로컬 DNS 웹 쉴드: Android 로컬 VpnService를 통해 성인, 도박, 피싱, 소셜 방해 도메인을 기기에서 직접 차단합니다. 원격 VPN 서버나 방문 기록 업로드가 없으며 사용자 지정 도메인과 SafeSearch를 지원합니다.
-• 카테고리별 시간 제한 및 취침 일정: 게임, 동영상, 소셜 등 앱 분류별 일일 한도와 취침 휴식 시간을 설정하고, 한도 도달 시 DNS 차단을 자동 적용합니다.
+• 카테고리별 시간 제한 및 취침 일정: 게임, 동영상, 소셜 등 앱 분류별 일일 한도와 취침 휴식 시간을 설정하고, 한도 도달 시 DNS 차단을 자동 적용합니다. 원탭 일시정지, 취침 잠금(항상 허용 사이트 유지), 차단 앱 DNS 제어까지 함께 제공합니다.
 • 주간 요약 리포트: 7일 화면 시간 추세, 균형 점수, 심야 사용 급증 알림 및 선택형 주간 요약 알림을 제공합니다.
-• 보호자 AI 안전 코치 & 위험 점검: 대화 가이드, 의심 앱·링크·Android 사진 선택기 스크린샷 위험 점검, 주간 코칭 브리핑을 제공합니다. 기기 내 오프라인 모드는 물론 개인 Gemini API 키(BYOK, 로컬 개인정보 가림 포함)도 선택할 수 있습니다.
+• 보호자 AI 안전 코치 & 위험 점검: 대화 가이드, 의심 앱·링크·Android 사진 선택기 스크린샷 위험 점검, 주간 코칭 브리핑을 제공합니다. 기기 내 오프라인 모드는 물론 개인 Gemini API 키(로컬 개인정보 가림 포함)도 선택할 수 있습니다.
 • 기기 내 AI 알림 스캔: 3단계 로컬 NLP 엔진이 사이버 괴롭힘, 자해 위험, 유인, 피싱 징후를 원본 메시지 전송 없이 감지합니다.
 • 자녀 보호 모드 및 PIN: 로컬 해시 저장되는 4자리 PIN으로 규칙을 잠그고 Google 로그인으로 동기화합니다.
 • 집중 모드, 허용 목록 및 빠른 알림 조치: 타이머 숙제 모드, 신뢰 사이트 항상 허용, 연령별 프로필 편집, 알림 원탭 허용·차단을 지원합니다.
@@ -129,9 +129,9 @@ zh-CN,Chinese (Simplified),SafeNest：DNS与AI安全助手,本机DNS过滤、分
 
 核心功能：
 • 本地 DNS 安全盾：基于 Android 本地 VpnService，在设备端直接过滤成人、赌博、钓鱼和社交分心域名，无需远程 VPN 服务器，不上传浏览历史。支持自定义屏蔽域名与 SafeSearch。
-• 分类时长限制与就寝计划：为游戏、视频、社交等应用分类设置每日时长上限及就寝停用时段，达到上限时自动触发 DNS 拦截。
+• 分类时长限制与就寝计划：为游戏、视频、社交等应用分类设置每日时长上限及就寝停用时段，达到上限时自动触发 DNS 拦截。 还支持一键暂停、就寝锁定（保留始终允许网站）及已屏蔽应用的本地 DNS 拦截。
 • 每周健康摘要：查看 7 天趋势对比、平衡评分、深夜突增提醒，并支持可选的每周摘要通知。
-• 家长 AI 安全助手与风险评估：提供温和沟通建议、每周指导简报，并可通过 Android 照片选择器检查可疑应用、链接或截图风险；支持零联网本机模式，也可选配个人 Gemini API 密钥（BYOK，含本地隐私脱敏与每日预算保护）。
+• 家长 AI 安全助手与风险评估：提供温和沟通建议、每周指导简报，并可通过 Android 照片选择器检查可疑应用、链接或截图风险；支持零联网本机模式，也可选配个人 Gemini API 密钥（含本地隐私脱敏与每日预算保护）。
 • 端侧 AI 通知扫描：三阶段本地 NLP 引擎识别网络欺凌、自伤风险、诱导或诈骗信号，原始消息绝不外传。
 • 儿童守护模式与家长 PIN：采用本地哈希存储的 4 位 PIN 锁定规则，并通过 Google 安全同步配置。
 • 专注模式、白名单与一键处理：支持定时作业专注、可信网站始终允许、按年龄编辑档案，并在提醒卡片一键允许、拦截或咨询教练。
@@ -143,9 +143,9 @@ zh-TW,Chinese (Traditional),SafeNest：DNS與AI守護助手,本機DNS過濾、�
 
 主要功能：
 • 本機 DNS 防護盾：透過 Android 本機 VpnService，在裝置端直接過濾成人、博弈、釣魚與社群分心網域，不經由遠端 VPN 伺服器，也不上傳瀏覽紀錄。支援自訂封鎖清單與 SafeSearch。
-• 分類時間限制與就寢排程：為遊戲、影音、社群等應用程式分類設定每日上限與就寢時段，達上限時自動啟用 DNS 攔截。
+• 分類時間限制與就寢排程：為遊戲、影音、社群等應用程式分類設定每日上限與就寢時段，達上限時自動啟用 DNS 攔截。 另支援一鍵暫停、就寢鎖定（保留永遠允許網站）及已封鎖應用程式的本機 DNS 攔截。
 • 每週健康摘要：掌握 7 天使用趨勢、平衡分數、深夜暴增警示，並提供選用的每週摘要通知。
-• 家長 AI 安全教練與風險檢測：取得溫和對話引導與每週簡報，並可透過 Android 相片選擇器檢查可疑應用程式、網址或截圖；支援本機離線模式，亦可選用個人 Gemini API 金鑰（BYOK，具備本機個資遮蔽與每日額度控管）。
+• 家長 AI 安全教練與風險檢測：取得溫和對話引導與每週簡報，並可透過 Android 相片選擇器檢查可疑應用程式、網址或截圖；支援本機離線模式，亦可選用個人 Gemini API 金鑰（具備本機個資遮蔽與每日額度控管）。
 • 裝置端 AI 通知掃描：三階段本機 NLP 引擎偵測網路霸凌、自傷風險、誘騙或詐騙訊號，原始訊息絕不外流。
 • 兒童守護模式與家長 PIN：使用本機雜湊儲存的 4 位數 PIN 鎖定規則，並透過 Google 登入同步家庭設定。
 • 專注模式、白名單與一鍵處理：支援定時功課專注、信任網站永遠允許、依年齡編輯檔案，以及提醒卡片一鍵允許、封鎖或詢問教練。
@@ -157,9 +157,9 @@ ar,Arabic,SafeNest: DNS ومرشد ذكي,تصفية DNS محلية، حدود �
 
 المزايا الرئيسية:
 • درع DNS المحلي: يستخدم VpnService المحلي في Android لحظر نطاقات البالغين والمقامرة والتصيد والمنصات المشتتة مباشرة على الجهاز، دون خوادم VPN خارجية أو رفع سجل التصفح، مع قوائم حظر مخصصة وSafeSearch.
-• حدود الوقت حسب الفئة والنوم: حدد سقفًا يوميًا لفئات التطبيقات (الألعاب، الفيديو، التواصل) وأوقات الراحة الليلية، مع حظر DNS تلقائي عند بلوغ الحد.
+• حدود الوقت حسب الفئة والنوم: حدد سقفًا يوميًا لفئات التطبيقات (الألعاب، الفيديو، التواصل) وأوقات الراحة الليلية، مع حظر DNS تلقائي عند بلوغ الحد. كما يدعم الإيقاف المؤقت بلمسة وقفل وقت النوم (مع إبقاء المواقع المسموحة دائمًا) وحظر DNS للتطبيقات المحظورة.
 • الملخص الأسبوعي: تابع اتجاهات 7 أيام، ومؤشر التوازن، وتنبيهات الاستخدام الليلي المتأخر، وإشعارات الملخص الأسبوعي الاختيارية.
-• مرشد الأمان الذكي وفحص المخاطر: احصل على نصائح تربوية هادئة وافحص التطبيقات أو الروابط أو لقطات الشاشة عبر منتقي صور Android—يعمل محليًا على الجهاز أو اختياريًا بمفتاح Gemini API الخاص بك (BYOK) مع إخفاء البيانات الشخصية محليًا.
+• مرشد الأمان الذكي وفحص المخاطر: احصل على نصائح تربوية هادئة وافحص التطبيقات أو الروابط أو لقطات الشاشة عبر منتقي صور Android—يعمل محليًا على الجهاز أو اختياريًا بمفتاح Gemini API الخاص بك مع إخفاء البيانات الشخصية محليًا.
 • فحص الإشعارات بالذكاء المحلي: محرك لغوي من 3 مراحل يرصد التنمر الإلكتروني أو إيذاء النفس أو الاستدراج أو الاحتيال دون إرسال نصوص الرسائل للخارج.
 • وضع حماية الطفل ورمز PIN: اقفل القواعد برمز PIN من 4 أرقام محفوظ بتجزئة محلية وزامن الإعدادات بحساب Google.
 • وضع التركيز والقائمة البيضاء والتنبيهات السريعة: ابدأ جلسات مذاكرة مؤقتة، واسمح بالمواقع الموثوقة دائمًا، وعدّل الملفات حسب العمر، واتخذ إجراءات فورية بلمسة واحدة.
@@ -171,9 +171,9 @@ hi-IN,Hindi,SafeNest: DNS और AI कोच,"स्थानीय DNS फ़�
 
 मुख्य सुविधाएँ:
 • स्थानीय DNS वेब शील्ड: Android की स्थानीय VpnService से वयस्क, जुआ, फ़िशिंग और ध्यान भटकाने वाले सोशल डोमेन सीधे डिवाइस पर फ़िल्टर करता है—कोई रिमोट VPN सर्वर या ब्राउज़िंग इतिहास अपलोड नहीं। कस्टम ब्लॉकलिस्ट और SafeSearch शामिल हैं।
-• श्रेणी समय सीमा और सोने का समय: प्रत्येक श्रेणी (गेम्स, वीडियो, सोशल) की दैनिक सीमा और सोने का समय तय करें, सीमा पूरी होने पर स्वतः DNS नियंत्रण के साथ।
+• श्रेणी समय सीमा और सोने का समय: प्रत्येक श्रेणी (गेम्स, वीडियो, सोशल) की दैनिक सीमा और सोने का समय तय करें, सीमा पूरी होने पर स्वतः DNS नियंत्रण के साथ। साथ ही एक-टैप मैनुअल पॉज़, सोने का लॉक (हमेशा-अनुमत साइटें खुली रखकर) और ब्लॉक किए गए ऐप का DNS नियंत्रण।
 • साप्ताहिक स्वास्थ्य सारांश: 7-दिन के रुझान, संतुलन स्कोर, देर रात उपयोग चेतावनी और वैकल्पिक साप्ताहिक सारांश सूचनाएँ देखें।
-• अभिभावक AI सुरक्षा कोच और जोखिम सलाहकार: शांत बातचीत के सुझाव पाएं, Android फ़ोटो पिकर से ऐप, लिंक या स्क्रीनशॉट जांचें—पूरी तरह ऑन-डिवाइस या अपनी वैकल्पिक निजी Gemini API कुंजी (BYOK) के साथ स्थानीय PII सुरक्षा सहित।
+• अभिभावक AI सुरक्षा कोच और जोखिम सलाहकार: शांत बातचीत के सुझाव पाएं, Android फ़ोटो पिकर से ऐप, लिंक या स्क्रीनशॉट जांचें—पूरी तरह ऑन-डिवाइस या अपनी वैकल्पिक निजी Gemini API कुंजी के साथ स्थानीय व्यक्तिगत जानकारी सुरक्षा सहित।
 • ऑन-डिवाइस AI नोटिफ़िकेशन स्कैनिंग: 3-स्तरीय स्थानीय NLP इंजन साइबरबुलिंग, आत्म-हानि, प्रलोभन या फ़िशिंग के संकेत बिना मूल संदेश बाहर भेजे पहचानता है।
 • चाइल्ड गार्ड मोड और अभिभावक PIN: स्थानीय हैश किए गए 4-अंकीय PIN से नियम लॉक करें और Google से सिंक करें।
 • फ़ोकस मोड, अलाउलिस्ट और त्वरित अलर्ट: टाइमर के साथ पढ़ाई मोड चालू करें, भरोसेमंद साइटों को हमेशा अनुमति दें, आयु के अनुसार प्रोफ़ाइल बदलें और एक टैप में अलर्ट पर कार्रवाई करें।
@@ -185,9 +185,9 @@ id,Indonesian,SafeNest: DNS & Pelatih AI,"Filter DNS lokal, batas kategori, lapo
 
 Fitur Utama:
 • Perisai DNS Lokal: Menggunakan VpnService lokal Android untuk menyaring domain dewasa, judi, phishing, dan gangguan media sosial di perangkat—tanpa server VPN jarak jauh dan tanpa unggahan riwayat penjelajahan. Tambahkan daftar blokir khusus dan aktifkan SafeSearch.
-• Batas Waktu Kategori & Tidur: Atur batas harian per kategori aplikasi (Game, Video, Sosial) serta jam tidur anak, dengan penegakan DNS otomatis saat batas tercapai.
+• Batas Waktu Kategori & Tidur: Atur batas harian per kategori aplikasi (Game, Video, Sosial) serta jam tidur anak, dengan penegakan DNS otomatis saat batas tercapai. Dilengkapi Jeda Manual 1 ketuk, Kunci Jam Tidur (situs Selalu Izinkan tetap aktif), dan aturan DNS aplikasi terblokir.
 • Ringkasan Mingguan: Pantau tren 7 hari, skor keseimbangan, lonjakan larut malam, dan notifikasi ringkasan mingguan opsional.
-• Pelatih Keamanan AI & Pemeriksa Risiko: Dapatkan panduan komunikasi tenang, periksa aplikasi, tautan, atau tangkapan layar via Pemilih Foto Android—berjalan lokal di perangkat atau dengan kunci API Gemini pribadi opsional (BYOK) beserta penyamaran data pribadi lokal.
+• Pelatih Keamanan AI & Pemeriksa Risiko: Dapatkan panduan komunikasi tenang, periksa aplikasi, tautan, atau tangkapan layar via Pemilih Foto Android—berjalan lokal di perangkat atau dengan kunci API Gemini pribadi opsional beserta penyamaran data pribadi lokal.
 • Pemindaian Notifikasi AI di Perangkat: Mesin NLP 3 tahap mendeteksi tanda perundungan siber, menyakiti diri, bujukan berbahaya, atau phishing tanpa mengirim pesan asli ke luar.
 • Mode Penjaga Anak & PIN Orang Tua: Kunci aturan dengan PIN 4 digit ter-hash lokal dan sinkronkan lewat Google.
 • Mode Fokus, Daftar Izinkan & Tindak Cepat: Jalankan sesi belajar berjangka, izinkan situs tepercaya selalu, edit profil sesuai usia, dan tangani peringatan dalam satu ketukan.
@@ -199,9 +199,9 @@ th,Thai,SafeNest: DNS และโค้ช AI,กรอง DNS บนเคร�
 
 ความสามารถหลัก:
 • เกราะ DNS บนเครื่อง: ใช้ VpnService ภายในเครื่องของ Android เพื่อกรองโดเมนสำหรับผู้ใหญ่ การพนัน ฟิชชิง และโซเชียลที่รบกวนสมาธิทันทีบนเครื่อง โดยไม่ผ่านเซิร์ฟเวอร์ VPN ภายนอกและไม่อัปโหลดประวัติการเข้าชม เพิ่มโดเมนบล็อกเองและเปิด SafeSearch ได้
-• จำกัดเวลาตามหมวดหมู่และเวลานอน: ตั้งขีดจำกัดรายวันตามหมวดแอป (เกม วิดีโอ โซเชียล) และเวลานอน พร้อมการบล็อก DNS อัตโนมัติเมื่อครบกำหนด
+• จำกัดเวลาตามหมวดหมู่และเวลานอน: ตั้งขีดจำกัดรายวันตามหมวดแอป (เกม วิดีโอ โซเชียล) และเวลานอน พร้อมการบล็อก DNS อัตโนมัติเมื่อครบกำหนด พร้อมปุ่มพักชั่วคราว 1 แตะ ล็อกเวลานอน (ยังเปิดเว็บที่อนุญาตเสมอได้) และบล็อก DNS ตามแอปที่ถูกปิดกั้น
 • สรุปรายสัปดาห์: ติดตามแนวโน้ม 7 วัน คะแนนความสมดุล แจ้งเตือนการใช้งานดึก และรับสรุปสัปดาห์แบบเลือกได้
-• โค้ช AI ผู้ปกครองและตรวจความเสี่ยง: รับแนวทางพูดคุยอย่างใจเย็น ตรวจแอป ลิงก์ หรือภาพหน้าจอผ่านตัวเลือกรูปภาพ Android—ทำงานบนเครื่องโดยสมบูรณ์หรือใช้คีย์ Gemini API ส่วนตัว (BYOK) พร้อมซ่อนข้อมูลส่วนตัวอัตโนมัติบนเครื่อง
+• โค้ช AI ผู้ปกครองและตรวจความเสี่ยง: รับแนวทางพูดคุยอย่างใจเย็น ตรวจแอป ลิงก์ หรือภาพหน้าจอผ่านตัวเลือกรูปภาพ Android—ทำงานบนเครื่องโดยสมบูรณ์หรือใช้คีย์ Gemini API ส่วนตัว พร้อมซ่อนข้อมูลส่วนตัวอัตโนมัติบนเครื่อง
 • สแกนการแจ้งเตือน AI บนเครื่อง: ระบบ NLP 3 ขั้นตอนช่วยตรวจจับการกลั่นแกล้ง การทำร้ายตนเอง การหลอกลวง หรือฟิชชิงโดยไม่ส่งข้อความดิบออกนอกเครื่อง
 • โหมดป้องกันเด็กและ PIN ผู้ปกครอง: ล็อกการตั้งค่าด้วย PIN 4 หลักแบบแฮชบนเครื่องและซิงก์ผ่าน Google
 • โหมดโฟกัส รายการอนุญาต และจัดการแจ้งเตือนไว: ตั้งเวลาการบ้าน อนุญาตเว็บที่ไว้ใจเสมอ แก้ไขโปรไฟล์ตามวัย และกดอนุญาตหรือบล็อกแจ้งเตือนได้ในแตะเดียว
@@ -213,9 +213,9 @@ ru-RU,Russian,SafeNest: DNS и ИИ-помощник,"Локальный DNS-ф�
 
 Основные возможности:
 • Локальный DNS-щит: использует локальный Android VpnService для фильтрации доменов для взрослых, азартных игр, фишинга и соцсетей на устройстве — без удалённых VPN-серверов и загрузки истории. Поддерживаются свои списки и SafeSearch.
-• Лимиты категорий и режим сна: задавайте дневные бюджеты по категориям (Игры, Видео, Соцсети) и часы сна с автоматической DNS-блокировкой при превышении лимита.
+• Лимиты категорий и режим сна: задавайте дневные бюджеты по категориям (Игры, Видео, Соцсети) и часы сна с автоматической DNS-блокировкой при превышении лимита. Также доступны ручная пауза в одно касание, блокировка на время сна (разрешённые сайты остаются открыты) и DNS-блокировка запрещённых приложений.
 • Еженедельные отчёты: отслеживайте 7-дневную динамику, индекс баланса, ночные всплески и получайте необязательные еженедельные сводки.
-• ИИ-советник и проверка рисков: получайте спокойные рекомендации, проверяйте приложения, ссылки и скриншоты через системный выбор фото Android — локально на устройстве или с личным API-ключом Gemini (BYOK) и локальным скрытием личных данных.
+• ИИ-советник и проверка рисков: получайте спокойные рекомендации, проверяйте приложения, ссылки и скриншоты через системный выбор фото Android — локально на устройстве или с личным API-ключом Gemini и локальным скрытием личных данных.
 • Локальное ИИ-сканирование уведомлений: 3-этапный NLP-движок выявляет признаки кибербуллинга, самоповреждения, манипуляций и фишинга без отправки исходных текстов.
 • Детский режим и PIN родителя: защита настроек 4-значным PIN с локальным хешированием и облачной синхронизацией через Google.
 • Режим фокуса, белый список и быстрые действия: таймер для учёбы, список всегда разрешённых сайтов, настройка профилей по возрасту и обработка уведомлений в одно касание.
@@ -227,9 +227,9 @@ tr-TR,Turkish,SafeNest: DNS ve YZ Koçu,"Yerel DNS filtresi, kategori sınırlar
 
 Temel Özellikler:
 • Yerel DNS Kalkanı: Yetişkin içeriği, kumar, kimlik avı ve sosyal dikkat dağıtıcı alan adlarını uzak VPN sunucuları olmadan ve tarama geçmişini yüklemeden doğrudan cihazda filtrelemek için yerel Android VpnService kullanır. Özel listeler ve SafeSearch desteklenir.
-• Kategori Süre Sınırları ve Uyku Planı: Uygulama kategorileri (Oyun, Video, Sosyal) için günlük sınırlar ve uyku saatleri belirleyin; sınır dolduğunda DNS engellemesi otomatik uygulanır.
+• Kategori Süre Sınırları ve Uyku Planı: Uygulama kategorileri (Oyun, Video, Sosyal) için günlük sınırlar ve uyku saatleri belirleyin; sınır dolduğunda DNS engellemesi otomatik uygulanır. Ayrıca tek dokunuşla Duraklatma, Uyku Kilidi (Her Zaman İzin Verilen siteler açık kalır) ve Engellenen Uygulama DNS kuralları sunar.
 • Haftalık Özetler: 7 günlük eğilimleri, denge puanını, gece geç kullanım artışlarını ve isteğe bağlı haftalık bildirimleri görün.
-• Ebeveyn YZ Güvenlik Koçu ve Risk Danışmanı: Sakin iletişim önerileri alın; Android Fotoğraf Seçici ile uygulamaları, bağlantıları veya ekran görüntülerini inceleyin—tamamen cihaz içinde ya da yerel gizlilik maskelemeli isteğe bağlı kişisel Gemini API anahtarıyla (BYOK) çalışır.
+• Ebeveyn YZ Güvenlik Koçu ve Risk Danışmanı: Sakin iletişim önerileri alın; Android Fotoğraf Seçici ile uygulamaları, bağlantıları veya ekran görüntülerini inceleyin—tamamen cihaz içinde ya da yerel gizlilik maskelemeli isteğe bağlı kişisel Gemini API anahtarıyla çalışır.
 • Cihaz İçi YZ Bildirim Taraması: 3 aşamalı yerel NLP motoru siber zorbalık, kendine zarar verme, istismar veya kimlik avı sinyallerini ham mesajları dışa göndermeden tarar.
 • Çocuk Koruma Modu ve Ebeveyn PIN: Yerel karma 4 haneli PIN ve Google ile güvenli kural senkronizasyonu.
 • Odak Modu, İzin Listesi ve Hızlı Uyarılar: Zamanlayıcılı ödev oturumları başlatın, güvenilir sitelere her zaman izin verin, profilleri yaşa göre düzenleyin ve uyarıları tek dokunuşla yönetin.
@@ -241,9 +241,9 @@ nl-NL,Dutch,SafeNest: DNS & AI-Coach,"Lokale DNS-filter, categorielimieten, week
 
 Belangrijkste functies:
 • Lokaal DNS-schild: Gebruikt Androids lokale VpnService om domeinen voor volwassenen, gokken, phishing en sociale afleiding direct op het apparaat te filteren—zonder externe VPN-servers of upload van browsegeschiedenis. Ondersteunt eigen lijsten en SafeSearch.
-• Categorielimieten & bedtijd: Stel dagelijkse budgetten in per appcategorie (Games, Video, Sociaal) plus rusttijden per kindprofiel, met automatische DNS-blokkering zodra een limiet wordt bereikt.
+• Categorielimieten & bedtijd: Stel dagelijkse budgetten in per appcategorie (Games, Video, Sociaal) plus rusttijden per kindprofiel, met automatische DNS-blokkering zodra een limiet wordt bereikt. Inclusief handmatig pauzeren met één tik, bedtijdvergrendeling (altijd-toegestane sites blijven open) en app-DNS-blokkering.
 • Wekelijkse overzichten: Volg 7-daagse trends, balansscores, nachtelijke pieken en optionele wekelijkse meldingen.
-• AI-Veiligheidscoach & Risicocheck: Krijg rustige gesprekstips, controleer apps, links of screenshots via Android Fotokiezer en lees weekbriefings—lokaal op het apparaat of optioneel met een eigen Gemini API-sleutel (BYOK) met lokale PII-afscherming.
+• AI-Veiligheidscoach & Risicocheck: Krijg rustige gesprekstips, controleer apps, links of screenshots via Android Fotokiezer en lees weekbriefings—lokaal op het apparaat of optioneel met een eigen Gemini API-sleutel met lokale afscherming van persoonsgegevens.
 • Lokale AI-meldingsscan: Een 3-traps lokale NLP-engine herkent signalen van cyberpesten, zelfbeschadiging, grooming of phishing zonder ruwe berichten te verzenden.
 • Kindbewakingsmodus & ouder-PIN: Vergrendel regels met een lokaal gehashte 4-cijferige PIN en Google-synchronisatie.
 • Focusmodus, whitelist & snelle acties: Start huiswerktimers, sta vertrouwde sites altijd toe, bewerk profielen op leeftijd en handel meldingen af met één tik.
@@ -255,9 +255,9 @@ pl-PL,Polish,SafeNest: DNS i Asystent AI,"Lokalny filtr DNS, limity kategorii, r
 
 Główne możliwości:
 • Lokalna tarcza DNS: Wykorzystuje lokalny Android VpnService do filtrowania domen dla dorosłych, hazardowych, phishingowych i społecznościowych na urządzeniu — bez zdalnych serwerów VPN i wysyłania historii. Dodawaj własne domeny i korzystaj z SafeSearch.
-• Limity kategorii i pora snu: Ustaw dzienne budżety dla kategorii aplikacji (Gry, Wideo, Społeczności) oraz godziny odpoczynku z automatycznym blokowaniem DNS po przekroczeniu limitu.
+• Limity kategorii i pora snu: Ustaw dzienne budżety dla kategorii aplikacji (Gry, Wideo, Społeczności) oraz godziny odpoczynku z automatycznym blokowaniem DNS po przekroczeniu limitu. Zawiera też ręczną pauzę jednym dotknięciem, blokadę snu (zawsze dozwolone strony działają) oraz reguły DNS zablokowanych aplikacji.
 • Podsumowania tygodniowe: Śledź 7-dniowe trendy, wynik równowagi, nocne skoki aktywności i opcjonalne powiadomienia tygodniowe.
-• Rodzicielski Asystent AI i Doradca Ryzyka: Otrzymuj spokojne wskazówki, sprawdzaj aplikacje, linki lub zrzuty ekranu przez systemowy Wybór Zdjęć Androida — lokalnie na urządzeniu lub opcjonalnie z własnym kluczem Gemini API (BYOK) z lokalnym maskowaniem danych osobowych.
+• Rodzicielski Asystent AI i Doradca Ryzyka: Otrzymuj spokojne wskazówki, sprawdzaj aplikacje, linki lub zrzuty ekranu przez systemowy Wybór Zdjęć Androida — lokalnie na urządzeniu lub opcjonalnie z własnym kluczem Gemini API z lokalnym maskowaniem danych osobowych.
 • Lokalne skanowanie powiadomień AI: 3-etapowy silnik NLP wykrywa oznaki cyberprzemocy, samookaleczenia, manipulacji i phishingu bez wysyłania surowych treści wiadomości.
 • Tryb ochrony dziecka i PIN rodzica: Zabezpiecz reguły lokalnie haszowanym 4-cyfrowym PIN-em i synchronizacją Google.
 • Tryb skupienia, biała lista i szybkie akcje: Włączaj sesje nauki z timerem, zezwalaj na zaufane strony, edytuj profile według wieku i reaguj na alerty jednym dotknięciem.
@@ -269,9 +269,9 @@ uk,Ukrainian,SafeNest: DNS та ШІ-порадник,"Локальний DNS-ф
 
 Основні можливості:
 • Локальний DNS-щит: використовує локальний Android VpnService для фільтрації доменів для дорослих, азартних ігор, фішингу та соцмереж прямо на пристрої — без віддалених VPN-серверів і завантаження історії. Підтримуються власні списки та SafeSearch.
-• Ліміти категорій і час сну: налаштовуйте денні ліміти для категорій застосунків (Ігри, Відео, Соцмережі) та години відпочинку з автоматичним DNS-блокуванням після вичерпання ліміту.
+• Ліміти категорій і час сну: налаштовуйте денні ліміти для категорій застосунків (Ігри, Відео, Соцмережі) та години відпочинку з автоматичним DNS-блокуванням після вичерпання ліміту. Також доступні ручна пауза в один дотик, нічне блокування (завжди дозволені сайти працюють) і DNS-блокування заборонених застосунків.
 • Тижневі підсумки: відстежуйте 7-денну динаміку, індекс балансу, нічні сплески й отримуйте необов'язкові тижневі сповіщення.
-• Батьківський ШІ-порадник і перевірка ризиків: отримуйте виважені підказки, перевіряйте застосунки, посилання або знімки екрана через системний вибір фото Android — локально на пристрої або за бажанням із власним ключем Gemini API (BYOK) та локальним приховуванням персональних даних.
+• Батьківський ШІ-порадник і перевірка ризиків: отримуйте виважені підказки, перевіряйте застосунки, посилання або знімки екрана через системний вибір фото Android — локально на пристрої або за бажанням із власним ключем Gemini API та локальним приховуванням персональних даних.
 • Локальне ШІ-сканування сповіщень: 3-етапний NLP-рушій виявляє ознаки кібербулінгу, самопошкодження, маніпуляцій або фішингу без надсилання вихідних текстів.
 • Режим захисту дитини та PIN: блокуйте правила 4-значним PIN-кодом із локальним хешуванням і синхронізацією через Google.
 • Режим фокусу, білий список і швидкі дії: таймер для навчання, завжди дозволені сайти, редагування профілів за віком і керування сповіщеннями в один дотик.
@@ -283,9 +283,9 @@ ms,Malay,SafeNest: DNS & Jurulatih AI,"Penapis DNS setempat, had kategori, lapor
 
 Keupayaan Utama:
 • Perisai DNS Setempat: Menggunakan VpnService setempat Android untuk menapis domain dewasa, perjudian, pancingan data dan gangguan sosial pada peranti—tanpa pelayan VPN jauh atau muat naik sejarah pelayaran. Tambah senarai sekatan tersuai dan kekalkan SafeSearch.
-• Had Masa Kategori & Jadual Tidur: Tetapkan belanjawan harian mengikut kategori aplikasi (Permainan, Video, Sosial) serta waktu tidur setiap anak, dengan penguatkuasaan DNS automatik apabila had dicapai.
+• Had Masa Kategori & Jadual Tidur: Tetapkan belanjawan harian mengikut kategori aplikasi (Permainan, Video, Sosial) serta waktu tidur setiap anak, dengan penguatkuasaan DNS automatik apabila had dicapai. Turut menyertakan Jeda Manual 1 ketikan, Kunci Waktu Tidur (laman Sentiasa Benarkan kekal dibuka), dan sekatan DNS aplikasi.
 • Ringkasan Mingguan: Pantau trend 7 hari, skor keseimbangan, lonjakan lewat malam dan pemberitahuan ringkasan mingguan pilihan.
-• Jurulatih Keselamatan AI & Penasihat Risiko: Dapatkan panduan perbualan tenang, semak aplikasi, pautan atau tangkapan skrin melalui Pemilih Foto Android—berjalan setempat pada peranti atau dengan kunci API Gemini peribadi pilihan (BYOK) berserta penyembunyian data peribadi setempat.
+• Jurulatih Keselamatan AI & Penasihat Risiko: Dapatkan panduan perbualan tenang, semak aplikasi, pautan atau tangkapan skrin melalui Pemilih Foto Android—berjalan setempat pada peranti atau dengan kunci API Gemini peribadi pilihan berserta penyembunyian data peribadi setempat.
 • Imbasan Pemberitahuan AI Setempat: Enjin NLP 3 peringkat mengesan tanda buli siber, mencederakan diri, pemangsaan atau penipuan tanpa menghantar mesej asal ke luar.
 • Mod Pengawal Anak & PIN Ibu Bapa: Kunci tetapan dengan PIN 4 digit bercincang setempat dan segerakkan peraturan melalui Google.
 • Mod Fokus, Senarai Dibenarkan & Tindakan Pantas: Mulakan sesi kerja rumah bermasa, benarkan laman dipercayai sentiasa, sunting profil mengikut umur dan urus amaran dengan satu ketikan.
@@ -297,12 +297,12 @@ lv,Latvian,SafeNest: DNS un AI padomnieks,"Lokāls DNS filtrs, kategoriju limiti
 
 Galvenās iespējas:
 • Lokālais DNS tīmekļa vairogs: Izmanto Android lokālo VpnService, lai filtrētu pieaugušo, azartspēļu, pikšķerēšanas un sociālo traucēkļu domēnus tieši ierīcē — bez attāliem VPN serveriem vai pārlūkošanas vēstures augšupielādes. Pievienojiet pielāgotus domēnus un saglabājiet SafeSearch.
-• Kategoriju limiti un gulētiešanas laiks: Nosakiet dienas limitus lietotņu kategorijām (Spēles, Video, Sociālie tīkli) un nakts mieru katram bērna profilam ar automātisku DNS bloķēšanu.
+• Kategoriju limiti un gulētiešanas laiks: Nosakiet dienas limitus lietotņu kategorijām (Spēles, Video, Sociālie tīkli) un nakts mieru katram bērna profilam ar automātisku DNS bloķēšanu. Ietver arī tūlītēju pauzi, gulētiešanas bloķēšanu (vienmēr atļautās vietnes paliek atvērtas) un bloķēto lietotņu DNS noteikumus.
 • Nedēļas pārskati: Sekojiet 7 dienu ekrānlaika tendencēm, līdzsvara rādītājam, vēlas lietošanas gadījumiem un izvēles nedēļas paziņojumiem.
-• Vecāku AI drošības padomnieks un riska pārbaude: Saņemiet mierīgus sarunu scenārijus, pārbaudiet lietotnes, saites vai ekrānuzņēmumus ar Android Photo Picker — darbojas lokāli vai ar personīgo Gemini API atslēgu (BYOK), vietēju datu rediģēšanu un dienas limitu.
+• Vecāku AI drošības padomnieks un riska pārbaude: Saņemiet mierīgus sarunu scenārijus, pārbaudiet lietotnes, saites vai ekrānuzņēmumus ar Android Photo Picker — darbojas lokāli vai ar personīgo Gemini API atslēgu, vietēju datu rediģēšanu un dienas limitu.
 • Paziņojumu skenēšana ierīcē: 3 posmu lokālais NLP dzinējs pārbauda paziņojumus kiberbulinga, paškaitējuma, manipulāciju vai krāpšanas pazīmēm, nesūtot pilnas ziņas uz ārējiem serveriem.
 • Bērna režīms un vecāku PIN: Slēdziet iestatījumus ar lokāli šifrētu 4 ciparu PIN un sinhronizējiet profilus ar Google pierakstīšanos.
-• Fokusa režīms, atļauto saraksts un ikdienas darbi: Sāciet mājasdarbu sesijas, vienmēr atļaujiet uzticamas mācību vietnes, pārvaldiet brīdinājumus ar vienu pieskārienu un piešķiriet bonusa minūtes par izpildītiem darbiem.
+• Fokusa režīms, atļauto saraksts un brīdinājumi: Sāciet mājasdarbu sesijas, vienmēr atļaujiet uzticamas mācību vietnes un pārvaldiet brīdinājumus ar vienu pieskārienu.
 • Dienas darbi un pieprasījumi: Apbalvojiet paveiktos ieradumus ar bonusa minūtēm un ļaujiet bērniem lūgt papildu laiku vai konkrētas skolas vietnes ar apstiprinājumu vienā pieskārienā.
 
 Radīts ģimenes privātumam:
@@ -311,12 +311,12 @@ lt,Lithuanian,SafeNest: DNS ir DI patarėjas,"Vietinis DNS filtras, kategorijų 
 
 Pagrindinės galimybės:
 • Vietinis DNS žiniatinklio skydas: naudoja Android vietinį VpnService suaugusiųjų, lošimų, sukčiavimo ir dėmesį blaškančių svetainių filtravimui įrenginyje — be nuotolinių VPN serverių ar naršymo istorijos siuntimo. Pridėkite savų domenų ir laikykite įjungtą SafeSearch.
-• Kategorijų limitai ir miego laikas: nustatykite dienos ribas kategorijoms (Žaidimai, Vaizdo įrašai, Socialiniai tinklai) ir ramybės valandas kiekvienam vaiko profiliui su automatiniu DNS blokavimu.
+• Kategorijų limitai ir miego laikas: nustatykite dienos ribas kategorijoms (Žaidimai, Vaizdo įrašai, Socialiniai tinklai) ir ramybės valandas kiekvienam vaiko profiliui su automatiniu DNS blokavimu. Taip pat veikia rankinė pauzė, miego užraktas (visada leidžiamos svetainės lieka pasiekiamos) ir užblokuotų programėlių DNS ribojimas.
 • Savaitės apžvalgos: stebėkite 7 dienų tendencijas, balanso įvertį, vėlyvą naudojimą ir pasirenkamus savaitės pranešimus.
-• Tėvų DI saugumo patarėjas: gaukite ramius pokalbių patarimus, tikrinkite programėles, nuorodas ar ekrano kopijas per Android Photo Picker — veikia vietoje arba su jūsų Gemini API raktu (BYOK), vietiniu duomenų slėpimu ir dienos biudžeto kontrole.
+• Tėvų DI saugumo patarėjas: gaukite ramius pokalbių patarimus, tikrinkite programėles, nuorodas ar ekrano kopijas per Android Photo Picker — veikia vietoje arba su jūsų Gemini API raktu, vietiniu duomenų slėpimu ir dienos biudžeto kontrole.
 • Vietinis pranešimų tikrinimas: 3 pakopų NLP variklis aptinka patyčių, savęs žalojimo, manipuliacijų ar sukčiavimo ženklus neišsiųsdamas žinučių į serverius.
 • Vaiko režimas ir tėvų PIN: apsaugokite nustatymus 4 skaitmenų PIN ir sinchronizuokite profilius per Google.
-• Susikaupimo režimas, išimtys ir dienos užduotys: paleiskite namų darbų laikmačius, visada leiskite mokymosi svetaines, greitai tvarkykite įspėjimus ir skirkite papildomų minučių už užduotis.
+• Susikaupimo režimas, išimtys ir greiti veiksmai: paleiskite namų darbų laikmačius, visada leiskite mokymosi svetaines ir greitai tvarkykite įspėjimus.
 • Dienos užduotys ir prašymai: Apdovanokite už atliktus įpročius papildomomis minutėmis ir leiskite vaikams paprašyti daugiau laiko ar mokyklos svetainių su patvirtinimu vienu paspaudimu.
 
 Sukurta šeimos privatumui:
@@ -325,12 +325,12 @@ et,Estonian,SafeNest: DNS ja AI-nõustaja,"Kohalik DNS-filter, limiidid, nädala
 
 Peamised võimalused:
 • Kohalik DNS-veebikaitse: kasutab Androidi kohalikku VpnService teenust täiskasvanutele mõeldud, hasartmängu-, õngitsus- ja sotsiaalmeedia domeenide filtreerimiseks seadmes — ilma väliste VPN-serverite ja sirvimisajaloo üleslaadimiseta. Lisage kohandatud blokeeringuid ja hoidke SafeSearch sees.
-• Kategoorialimiidid ja uneaeg: määrake päevased piirangud kategooriatele (Mängud, Video, Sotsiaalmeedia) ja vaikne aeg igale lapseprofiilile koos automaatse DNS-blokeeringuga.
+• Kategoorialimiidid ja uneaeg: määrake päevased piirangud kategooriatele (Mängud, Video, Sotsiaalmeedia) ja vaikne aeg igale lapseprofiilile koos automaatse DNS-blokeeringuga. Lisaks ühe puudutusega paus, uneaja lukustus (alati lubatud saidid jäävad avatuks) ja blokeeritud rakenduste DNS-kaitse.
 • Nädalaülevaated: jälgige 7 päeva trende, tasakaaluskoori, hilisõhtust kasutust ja valikulisi nädalateavitusi.
-• Vanemate AI-nõustaja ja riskikontroll: saate rahulikke vestlusnippe ning kontrollige rakendusi, linke või kuvatõmmiseid Android Photo Pickeriga — töötab kohalikult või teie isikliku Gemini API võtmega (BYOK) koos kohaliku andmete varjamise ja päevalimiidiga.
+• Vanemate AI-nõustaja ja riskikontroll: saate rahulikke vestlusnippe ning kontrollige rakendusi, linke või kuvatõmmiseid Android Photo Pickeriga — töötab kohalikult või teie isikliku Gemini API võtmega koos kohaliku andmete varjamise ja päevalimiidiga.
 • Kohalik teavituste skannimine: 3-astmeline NLP-mootor tuvastab küberkiusamise, enesevigastamise, ahvatlemise või pettuse märke ilma täissõnumeid seadmest välja saatmata.
 • Lapserežiim ja vanema PIN: lukustage seaded 4-kohalise PIN-koodiga ja sünkroonige profiilid Google'i kaudu.
-• Fookusrežiim, erandid ja päevatööd: alustage õppesessioone, lubage alati usaldusväärsed õppesaidid, hallake hoiatusi ühe puudutusega ja premeerige tehtud kodutöid lisaminutitega.
+• Fookusrežiim, erandid ja kiirhoiatused: alustage õppesessioone, lubage alati usaldusväärsed õppesaidid ja hallake hoiatusi ühe puudutusega.
 • Päevased tööd ja taotlused: Premeerige tehtud harjumusi lisaminutitega ja lubage lastel küsida lisaaega või konkreetseid koolisaite ühe puudutusega kinnitamiseks.
 
 Loodud pere privaatsuseks:
@@ -339,12 +339,12 @@ sv-SE,Swedish,SafeNest: DNS & AI-coach,"Lokalt DNS-filter, kategorigränser, vec
 
 Huvudfunktioner:
 • Lokalt DNS-webbskydd: Använder Androids lokala VpnService för att filtrera vuxen-, spel-, nätfiske- och distraktionsdomäner på enheten — utan externa VPN-servrar eller uppladdad webbhistorik. Lägg till egna blockeringar och behåll SafeSearch aktiverat.
-• Kategorigränser och läggdags: Ställ in dagliga gränser per kategori (Spel, Video, Socialt) och sovtider per barnprofil med automatisk DNS-blockering när gränsen nås.
+• Kategorigränser och läggdags: Ställ in dagliga gränser per kategori (Spel, Video, Socialt) och sovtider per barnprofil med automatisk DNS-blockering när gränsen nås. Innehåller även manuell paus med ett tryck, läggdagslås (alltid tillåtna sajter förblir öppna) och app-DNS-blockering.
 • Veckosammanfattningar: Följ 7-dagars trender, balanspoäng, sen kvällsanvändning och valfria veckovisa aviseringar.
-• AI-säkerhetscoach och riskrådgivare: Få lugna samtalsguider och kontrollera appar, länkar eller skärmdumpar via Android Photo Picker — lokalt eller med din valfria Gemini API-nyckel (BYOK) med lokal PII-maskering och daglig gräns.
+• AI-säkerhetscoach och riskrådgivare: Få lugna samtalsguider och kontrollera appar, länkar eller skärmdumpar via Android Photo Picker — lokalt eller med din valfria Gemini API-nyckel med lokal maskering av personuppgifter och daglig gräns.
 • Lokal aviseringsanalys: En 3-stegs NLP-motor upptäcker tecken på nätmobbning, självskada, grooming eller bedrägeri utan att skicka råa meddelanden till servrar.
 • Barnläge och föräldra-PIN: Lås inställningar med lokal 4-siffrig PIN och synkronisera profiler via Google.
-• Fokusläge, undantag och sysslor: Starta läxtimrar, tillåt betrodda skolsajter, hantera varningar med ett tryck och belöna avklarade sysslor med bonustid.
+• Fokusläge, undantag och snabba aviseringar: Starta läxtimrar, tillåt betrodda skolsajter och hantera varningar med ett tryck.
 • Dagliga sysslor & Förfrågningar: Belöna avklarade vanor med bonustid och låt barn be om extra minuter eller specifika skolsajter med godkännande i ett tryck.
 
 Byggd för familjens integritet:
@@ -353,12 +353,12 @@ fi-FI,Finnish,SafeNest: DNS ja AI-valmentaja,"Paikallinen DNS-suodatin, luokkara
 
 Keskeiset ominaisuudet:
 • Paikallinen DNS-verkkosuoja: Käyttää Androidin paikallista VpnService-palvelua aikuis-, uhkapeli-, huijaus- ja häiriösivustojen suodattamiseen laitteella — ilman ulkoisia VPN-palvelimia tai selaushistorian lähetystä. Lisää omia estoja ja pidä SafeSearch päällä.
-• Luokkarajat ja nukkumaanmenoaika: Aseta päivärajat luokille (Pelit, Video, Some) ja nukkuma-ajat jokaiselle lapsiprofiilille automaattisella DNS-estolla.
+• Luokkarajat ja nukkumaanmenoaika: Aseta päivärajat luokille (Pelit, Video, Some) ja nukkuma-ajat jokaiselle lapsiprofiilille automaattisella DNS-estolla. Sisältää myös manuaalisen tauon, nukkumaanmenolukon (aina sallitut sivut pysyvät auki) ja estettyjen sovellusten DNS-eston.
 • Viikkoyhteenvedot: Seuraa 7 päivän trendejä, tasapainopisteitä, myöhäisillan käyttöä ja valinnaisia viikkoilmoituksia.
-• Vanhemman AI-valmentaja ja riskitarkistus: Saa rauhallisia keskusteluohjeita ja tarkista sovelluksia, linkkejä tai kuvakaappauksia Android Photo Pickerillä — paikallisesti tai omalla Gemini API -avaimella (BYOK) tietojen paikallisella suojauksella.
+• Vanhemman AI-valmentaja ja riskitarkistus: Saa rauhallisia keskusteluohjeita ja tarkista sovelluksia, linkkejä tai kuvakaappauksia Android Photo Pickerillä — paikallisesti tai omalla Gemini API -avaimella tietojen paikallisella suojauksella.
 • Paikallinen ilmoitusskannaus: 3-vaiheinen NLP-moottori tunnistaa kiusaamisen, itsetuhoisuuden, houkuttelun tai huijausten merkit lähettämättä viestejä palvelimille.
 • Lapsitila ja vanhemman PIN: Lukitse asetukset paikallisella 4-numeroisella PIN-koodilla ja synkronoi profiilit Googlella.
-• Keskittymistila, sallitut ja askareet: Käynnistä läksyajastin, salli aina luotetut opiskelusivut, käsittele hälytykset napautuksella ja palkitse askareista lisäajalla.
+• Keskittymistila, sallitut ja pikatoiminnot: Käynnistä läksyajastin, salli aina luotetut opiskelusivut ja käsittele hälytykset napautuksella.
 • Päivän askareet & Pyynnöt: Palkitse tehdyistä tavoista lisäajalla ja anna lasten pyytää lisäminuutteja tai yksittäisiä koulusivuja yhdellä napautuksella hyväksyttäväksi.
 
 Tehty perheen yksityisyyteen:
@@ -367,12 +367,12 @@ cs-CZ,Czech,SafeNest: DNS a AI poradce,"Místní DNS filtr, limity kategorií, t
 
 Hlavní funkce:
 • Místní DNS štít: Využívá lokální Android VpnService k filtrování webů pro dospělé, hazardu, phishingu a rušivých sítí přímo v telefonu — bez vzdálených VPN serverů a nahrávání historie. Přidejte vlastní domény a ponechte zapnutý SafeSearch.
-• Limity kategorií a večerka: Nastavte denní limity podle kategorií (Hry, Video, Sociální sítě) a klidový režim na noc pro každý profil dítěte s automatickým blokováním DNS.
+• Limity kategorií a večerka: Nastavte denní limity podle kategorií (Hry, Video, Sociální sítě) a klidový režim na noc pro každý profil dítěte s automatickým blokováním DNS. Nabízí také ruční pozastavení jedním klepnutím, zámek večerky (vždy povolené weby zůstávají dostupné) a DNS blokování zakázaných aplikací.
 • Týdenní souhrny: Sledujte 7denní trendy, skóre rovnováhy, pozdní večerní používání a volitelná týdenní oznámení.
-• Rodičovský AI poradce a kontrola rizik: Získejte klidné scénáře pro rozhovory a ověřujte aplikace, odkazy či snímky obrazovky přes Android Photo Picker — lokálně nebo s vlastním Gemini API klíčem (BYOK) s místním skrytím osobních údajů.
+• Rodičovský AI poradce a kontrola rizik: Získejte klidné scénáře pro rozhovory a ověřujte aplikace, odkazy či snímky obrazovky přes Android Photo Picker — lokálně nebo s vlastním Gemini API klíčem s místním skrytím osobních údajů.
 • Lokální skenování oznámení: 3úrovňový NLP engine odhaluje znaky kyberšikany, sebepoškozování, manipulací či podvodů bez odesílání celých zpráv na servery.
 • Dětský režim a rodičovský PIN: Zamkněte nastavení 4místným PINem a synchronizujte profily přes Google.
-• Režim soustředění, výjimky a denní úkoly: Spouštějte časovače na úkoly, povolte důvěryhodné školní weby, vyřizujte upozornění jedním klepnutím a přidávejte bonusové minuty za splněné úkoly.
+• Režim soustředění, výjimky a rychlé akce: Spouštějte časovače na úkoly, povolte důvěryhodné školní weby a vyřizujte upozornění jedním klepnutím.
 • Denní úkoly a žádosti: Odměňujte splněné návyky bonusovým časem a umožněte dětem požádat o čas navíc či školní weby se schválením jedním klepnutím.
 
 Navrženo pro soukromí rodiny:
@@ -381,12 +381,12 @@ ro,Romanian,SafeNest: DNS și ghid AI,"Filtru DNS local, limite categorii, rapoa
 
 Funcționalități principale:
 • Scut DNS local: Folosește VpnService local din Android pentru a filtra site-urile pentru adulți, jocuri de noroc, phishing și distrageri direct pe dispozitiv — fără servere VPN externe sau încărcarea istoricului. Adăugați domenii personalizate și păstrați SafeSearch activ.
-• Limite pe categorii și ora de culcare: Setați limite zilnice pe categorii (Jocuri, Video, Social) și intervale de somn pentru fiecare profil de copil, cu blocare DNS automată la atingerea limitei.
+• Limite pe categorii și ora de culcare: Setați limite zilnice pe categorii (Jocuri, Video, Social) și intervale de somn pentru fiecare profil de copil, cu blocare DNS automată la atingerea limitei. Include Pauză manuală dintr-o atingere, Blocare la culcare (site-urile permise mereu rămân deschise) și reguli DNS pentru aplicații blocate.
 • Rezumate săptămânale: Urmăriți tendințele pe 7 zile, scorul de echilibru, utilizarea târzie și notificările săptămânale opționale.
-• Ghid AI parental și evaluator de risc: Primiți idei calme de discuție și verificați aplicații, linkuri sau capturi prin Android Photo Picker — local sau cu cheia proprie Gemini API (BYOK), cu anonimizare locală și buget zilnic.
+• Ghid AI parental și evaluator de risc: Primiți idei calme de discuție și verificați aplicații, linkuri sau capturi prin Android Photo Picker — local sau cu cheia proprie Gemini API, cu anonimizare locală și buget zilnic.
 • Scanare locală a notificărilor: Motorul NLP în 3 etape detectează semne de hărțuire online, autovătămare, manipulare sau escrocherii fără a trimite mesajele complete pe servere.
 • Mod copil și PIN parental: Blocați setările cu un PIN local de 4 cifre și sincronizați profilurile prin Google.
-• Mod concentrare, excepții și sarcini zilnice: Porniți cronometre pentru teme, permiteți mereu site-urile școlare, gestionați alertele dintr-o atingere și acordați minute bonus pentru sarcinile făcute.
+• Mod concentrare, excepții și alerte rapide: Porniți cronometre pentru teme, permiteți mereu site-urile școlare și gestionați alertele dintr-o atingere.
 • Sarcini zilnice și cereri: Recompensează obiceiurile îndeplinite cu minute bonus și permite copiilor să ceară timp extra sau site-uri școlare aprobabile dintr-o atingere.
 
 Construit pentru confidențialitatea familiei:
@@ -395,12 +395,12 @@ iw-IL,Hebrew,SafeNest: DNS ומאמן AI,"מסנן DNS מקומי, מגבלות 
 
 יכולות עיקריות:
 • מגן DNS מקומי: משתמש ב-VpnService מקומי של Android כדי לסנן דומיינים למבוגרים, הימורים, דיוג והסחות דעת ישירות במכשיר — ללא שרתי VPN חיצוניים או העלאת היסטוריית גלישה. הוסיפו חסימות אישיות ושמרו על SafeSearch פעיל.
-• מגבלות קטגוריה ושעות שינה: הגדירו תקציב יומי לכל קטגוריה (משחקים, וידאו, רשתות) וחלון שינה לכל פרופיל ילד, עם אכיפת DNS אוטומטית.
+• מגבלות קטגוריה ושעות שינה: הגדירו תקציב יומי לכל קטגוריה (משחקים, וידאו, רשתות) וחלון שינה לכל פרופיל ילד, עם אכיפת DNS אוטומטית. כולל השהיה ידנית בלחיצה, נעילת שעות שינה (אתרים מותרים תמיד נשארים פתוחים) ואכיפת DNS לאפליקציות חסומות.
 • סיכומים שבועיים: עקבו אחר מגמות 7 ימים, ציון איזון, שימוש מאוחר והתראות שבועיות אופציונליות.
-• מאמן AI להורים ובודק סיכונים: קבלו משפטי פתיחה רגועים ובדקו אפליקציות, קישורים או צילומי מסך דרך Android Photo Picker — מקומית או עם מפתח Gemini API אישי (BYOK) הכולל הסתרת פרטים מקומית ותקציב יומי.
+• מאמן AI להורים ובודק סיכונים: קבלו משפטי פתיחה רגועים ובדקו אפליקציות, קישורים או צילומי מסך דרך Android Photo Picker — מקומית או עם מפתח Gemini API אישי הכולל הסתרת פרטים מקומית ותקציב יומי.
 • סריקת התראות מקומית: מנוע NLP תלת-שלבי מזהה סימני בריונות, פגיעה עצמית, פיתוי או הונאה ללא שליחת הודעות גולמיות לשרתים חיצוניים.
 • מצב שמירה לילד וקוד PIN: נעלו הגדרות עם PIN בן 4 ספרות וסנכרנו פרופילים דרך Google.
-• מצב ריכוז, חריגים ומשימות יומיות: הפעילו טיימר לשיעורי בית, אפשרו תמיד אתרי לימוד, טפלו בהתראות בלחיצה אחת ותנו דקות בונוס על משימות שהושלמו.
+• מצב ריכוז, חריגים וטיפול בהתראות: הפעילו טיימר לשיעורי בית, אפשרו תמיד אתרי לימוד וטפלו בהתראות בלחיצה אחת.
 • משימות יומיות ובקשות: תגמלו הרגלים שהושלמו בדקות בונוס ואפשרו לילדים לבקש זמן נוסף או אתרי לימוד מסוימים באישור בלחיצה אחת.
 
 נבנה לפרטיות המשפחה:
@@ -409,12 +409,12 @@ fil,Filipino,SafeNest: DNS at AI Coach,"Lokal na DNS filter, limitasyon sa kateg
 
 Mga Pangunahing Tampok:
 • Lokal na DNS Web Shield: Gumagamit ng lokal na Android VpnService para salain ang adult, sugal, phishing, at social distractions sa device — walang malayong VPN server o upload ng browsing history. Magdagdag ng custom blocks at panatilihin ang SafeSearch.
-• Limitasyon sa Kategorya at Oras ng Tulog: Magtakda ng araw-araw na budget bawat kategorya (Laro, Video, Social) at iskedyul ng tulog para sa bawat anak na may awtomatikong DNS enforcement.
+• Limitasyon sa Kategorya at Oras ng Tulog: Magtakda ng araw-araw na budget bawat kategorya (Laro, Video, Social) at iskedyul ng tulog para sa bawat anak na may awtomatikong DNS enforcement. May kasamang Manual Pause sa isang tap, Bedtime Lock (bukas pa rin ang Always-Allow sites), at DNS block para sa mga nakaharang na app.
 • Lingguhang Buod: Subaybayan ang 7-araw na trend, balanseng iskor, gabi-gabing paggamit, at opsyonal na lingguhang abiso.
-• Parent AI Safety Coach at Risk Advisor: Kumuha ng mahinahong gabay sa usapan at suriin ang apps, links, o screenshots gamit ang Android Photo Picker — lokal o gamit ang sariling Gemini API key (BYOK) na may lokal na pagtatago ng pribadong detalye.
+• Parent AI Safety Coach at Risk Advisor: Kumuha ng mahinahong gabay sa usapan at suriin ang apps, links, o screenshots gamit ang Android Photo Picker — lokal o gamit ang sariling Gemini API key na may lokal na pagtatago ng pribadong detalye.
 • On-Device na Pag-scan ng Abiso: Ang 3-stage NLP engine ay sumusuri para sa cyberbullying, self-harm, grooming, o scam nang hindi ipinapadala ang buong mensahe sa server.
 • Child Guard Mode at Parent PIN: I-lock ang settings gamit ang 4-digit PIN at i-sync ang mga profile gamit ang Google.
-• Focus Mode, Always-Allow at Mga Gawain: Magsimula ng homework timer, panatilihing bukas ang mga site sa pag-aaral, ayusin ang alerto sa isang tap, at magbigay ng bonus na minuto sa natapos na gawain.
+• Focus Mode, Always-Allow at Mabilisang Alerto: Magsimula ng homework timer, panatilihing bukas ang mga site sa pag-aaral, at ayusin ang alerto sa isang tap.
 • Mga Gawain at Request: Bigyan ng bonus na minuto ang natapos na gawain at hayaang humingi ang anak ng dagdag na oras o school site na puwedeng aprubahan sa isang tap.
 
 Ginawa para sa Privasiya ng Pamilya:

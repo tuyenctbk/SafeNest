@@ -23,7 +23,6 @@
     <string name="auth_signing_in">מתחבר עם Google…</string>
     <string name="auth_continue_local_device">המשך בפרטיות על המכשיר</string>
     <string name="auth_local_device_hint" formatted="false">ללא צורך בחשבון • DNS, כללים ובינה 100% על המכשיר</string>
-    <string name="auth_local_mode_badge">מצב פרטי על המכשיר</string>
     <string name="auth_switch_account_mode">החלף חשבון / מצב</string>
     <string name="shield_privacy_policy_button">הצג מדיניות פרטיות</string>
     <string name="banner_privacy_policy_note" formatted="false">DNS ובינה מלאכותית 100% מקומיים • ללא פרסומות • ללא מכירת נתונים.</string>
@@ -43,7 +42,6 @@
     <string name="auth_err_generic">ההתחברות נכשלה. בדקו את החיבור ונסו שוב.</string>
     <string name="parent_default_name">הורה</string>
     <string name="child_default_name">ילד/ה</string>
-    <string name="default_device_model">מכשיר Android</string>
     <string name="default_phone_model">טלפון Android</string>
 
     <!-- Navigation & Top Bar -->
@@ -81,6 +79,7 @@
     <string name="resume_device">המשך</string>
     <string name="status_paused">מושהה</string>
     <string name="status_active">פעיל</string>
+    <string name="status_bedtime">זמן שינה</string>
     <string name="battery_cd">סוללה</string>
     <string name="child_name_age">%1$s, %2$d</string>
     <string name="minutes_short">%1$d דק\'</string>
@@ -115,16 +114,13 @@
     <string name="dns_metric_inspected">נבדקו</string>
     <string name="dns_metric_blocked">נחסמו</string>
     <string name="dns_metric_custom_rules">כללים אישיים</string>
-    <string name="dns_add_domain_title">הוספת דומיין אישי לרשימת החסימה</string>
     <string name="dns_add_domain_synced">מוחל מיידית בזיכרון ומסונכרן אל %1$s</string>
     <string name="dns_add_domain_local">נכנס לתוקף מיידית במכשיר זה</string>
-    <string name="dns_domain_input_label">דומיין (לדוגמה ads.example.com)</string>
     <string name="dns_clear_input_cd">נקה שדה דומיין</string>
     <string name="dns_block_button">חסום</string>
     <string name="dns_block_cd">חסום דומיין</string>
     <string name="dns_quick_add">הוספה מהירה</string>
     <string name="dns_blocklist_title">רשימת חסימה בזיכרון (%1$d)</string>
-    <string name="dns_blocklist_subtitle">כולל אוטומטית את כל תתי-הדומיינים</string>
     <string name="dns_clear_all">נקה</string>
     <string name="dns_clear_all_cd">נקה את כל הדומיינים</string>
     <string name="dns_filter_blocklist_label">סנן רשימת חסימה</string>
@@ -138,7 +134,7 @@
     <string name="dns_status_blocked">חסום</string>
     <string name="dns_status_allowed">מותר</string>
     <string name="dns_log_sinkholed">%1$s • חסום</string>
-    <string name="dns_log_forwarded">%1$s • הועבר ל-1.1.1.3</string>
+    <string name="dns_log_forwarded">%1$s • הועבר (%2$s)</string>
 
     <!-- Controls / Rules Screen -->
     <string name="controls_title">כללים ולוחות זמנים</string>
@@ -197,7 +193,7 @@
     <!-- Shield & Lab Screen -->
     <string name="shield_title">מגן ומעבדה מקומית</string>
     <string name="shield_vpn_title">מגן VPN DNS מקומי</string>
-    <string name="shield_vpn_active_sub">פעיל • מנהרת DNS 10.0.0.1 בלבד (1.1.1.3)</string>
+    <string name="shield_vpn_active_sub">פעיל • מנהרת DNS מקומית 10.0.0.1</string>
     <string name="shield_vpn_stopped_sub">מופסק • ללא עלות שרתים</string>
     <string name="action_start">הפעל</string>
     <string name="action_stop">עצור</string>
@@ -269,9 +265,9 @@
     <string name="vpn_disclosure_title">גילוי נאות: VPN DNS מקומי</string>
     <string name="vpn_disclosure_body">SafeNest משתמשת ב-Android VpnService מקומית במכשיר זה כדי לבדוק בקשות DNS (פורט 53) ולחסום אתרים למבוגרים, הימורים, נוזקות או אתרים שנחסמו על ידי ההורה.
 
-• שאילתות בטוחות: בקשות מותרות מועברות אל Cloudflare Family DNS (1.1.1.3 / 1.0.0.3).
-• יומני בטיחות: דומיינים חסומים וחותמות זמן נשמרים ביומן ההורה ומסונכרנים לחשבון SafeNest.
-• ללא ניתוב תעבורת גלישה: SafeNest לעולם אינה מיירטת או מעבירה תעבורת רשת דרך שרת VPN חיצוני.</string>
+• בדיקות בטוחות: שאילתות מותרות מועברות לשרת ה-DNS המשפחתי שבחרת (Cloudflare Family, CleanBrowsing Family, OpenDNS FamilyShield או Quad9).
+• יומני בטיחות: דומיינים חסומים וחותמות זמן נשמרים ביומן ההורה ומסונכרנים לחשבונך.
+• ללא ניתוב תעבורת אינטרנט: SafeNest לעולם אינה מעבירה את הגלישה שלך דרך שרת VPN מרוחק.</string>
     <string name="vpn_disclosure_confirm">הפעל מגן DNS</string>
     <string name="usage_disclosure_title">גילוי נאות: גישה לשימוש באפליקציות</string>
     <string name="usage_disclosure_body">SafeNest משתמשת בגישה לשימוש כדי למדוד זמן מסך יומי לכל אפליקציה ולזהות חריגות הרגלים מקומית. הסיכומים מסונכרנים רק לחשבון ההורה המחובר.</string>
@@ -293,7 +289,6 @@
     <string name="pin_unlock_subtitle">הזינו את קוד ה-PIN בן 4 הספרות כדי לחזור ללוח הבקרה להורים.</string>
     <string name="pin_unlock_confirm">שחרר נעילה</string>
     <string name="pin_incorrect_error">קוד PIN בן 4 ספרות שגוי. נסו שוב.</string>
-    <string name="child_guard_mode">מצב שמירה לילד</string>
     <string name="parent_mode">מצב הורה</string>
     <string name="child_guard_active_cd">שמירת ילד פעילה</string>
     <string name="child_guard_paused_title">המכשיר הושהה על ידי הורה</string>
@@ -432,7 +427,6 @@
     <string name="insights_no_child_selected">בחרו או הוסיפו פרופיל ילד כדי לראות תובנות זמן מסך.</string>
     <string name="insights_range_today">היום</string>
     <string name="insights_range_7days">7 ימים</string>
-    <string name="insights_duration_hm">%1$d ש\' %2$d דק\'</string>
     <string name="insights_donut_chart_cd">התפלגות זמן מסך לפי קטגוריה</string>
     <string name="insights_stacked_bar_cd">זמן מסך יומי ל-7 ימים לפי קטגוריה</string>
     <string name="insights_percent_of_total">%1$d%% מהסה\"כ</string>
@@ -677,7 +671,6 @@
     <string name="banner_auto_prompts_paused">ההצעות האוטומטיות הושהו (עדכוני אבטחה קריטיים נשארים פעילים).</string>
     <string name="banner_event_log_cleared">יומן האירועים המקומי נוקה.</string>
     <!-- Hybrid On-Device + BYOK Parent AI Coach & Risk Advisor -->
-    <string name="default_child_name">ילד/ה</string>
     <string name="action_save">שמור</string>
     <string name="event_ai_coach_query">נשאלה שאלה למאמן הבינה</string>
     <string name="event_ai_risk_check">בוצעה בדיקת סיכון AI</string>
@@ -692,7 +685,6 @@
     <string name="ai_coach_privacy_pii_note">מיילים, טלפונים, קודי OTP וכינויים מוסתרים מקומית</string>
     <string name="ai_coach_plan_button">תוכנית AI</string>
     <string name="ai_coach_daily_budget_counter">קריאות ענן היום: %1$d / %2$d</string>
-    <string name="ai_coach_auto_fallback_label">גיבוי אוטומטי פעיל</string>
     <string name="ai_coach_origin_on_device">מקומי חינם</string>
     <string name="ai_coach_origin_cloud_byok">ענן BYOK</string>
     <string name="ai_coach_origin_fallback">גיבוי מקומי (%1$s)</string>
@@ -1107,4 +1099,37 @@
     <string name="chores_icon_school">לימודים</string>
     <string name="chores_icon_dining">ארוחות</string>
     <string name="chores_icon_star">כללי</string>
+    <string name="format_time_range">%1$s–%2$s</string>
+    <string name="format_label_with_count">%1$s (%2$d)</string>
+    <string name="error_auth_required">התחבר עם Google או בחר במצב מקומי כדי להמשיך.</string>
+    <string name="error_firestore_unavailable">הסנכרון לענן אינו זמין כרגע.</string>
+    <!-- Pause, Bedtime & Blocked-App DNS Enforcement -->
+    <string name="dns_reason_blocked_app">כלל דומיין של אפליקציה חסומה</string>
+    <string name="dns_reason_downtime">השהיה או נעילת שינה פעילה</string>
+    <string name="downtime_banner_pause_badge">מושהה</string>
+    <string name="downtime_banner_pause_title">האינטרנט מושהה</string>
+    <string name="downtime_banner_bedtime_title">נעילת שעת שינה פעילה</string>
+    <string name="downtime_banner_enforced_body">כל האינטרנט חסום פרט ל-%1$d אתרים המותרים תמיד.</string>
+    <string name="downtime_banner_bedtime_enforced_body">נותרו %1$d דק׳. רק %2$d אתרים מותרים נשארים פתוחים.</string>
+    <string name="downtime_banner_vpn_needed_body">הפעל מגן DNS כדי לחסום אינטרנט ולהשאיר אתרים מותרים פתוחים.</string>
+    <string name="downtime_manage_bedtime">שעת שינה</string>
+    <string name="downtime_allowlist_cta">מותרים (%1$d)</string>
+    <string name="dns_app_rules_active_title">כללי DNS לאפליקציות חסומות</string>
+    <string name="dns_app_rules_active_body">%1$d אפליקציות חסומות אוכפות %2$d כללי DNS</string>
+    <string name="dns_pause_bedtime_lock_btn">השהה נעילת שינה</string>
+    <string name="controls_bedtime_active_pill">פעיל במגן DNS</string>
+    <string name="controls_bedtime_window_pill">בחלון שעת השינה</string>
+    <string name="rule_bedtime_dns_title">אכוף שעת שינה במגן DNS</string>
+    <string name="rule_bedtime_dns_sub">חוסם אינטרנט בשעת השינה פרט לאתרים מותרים תמיד</string>
+    <string name="controls_app_dns_badge">DNS</string>
+    <string name="dns_log_downtime_blocked">%1$s · חסום (השהיה/שינה)</string>
+    <string name="dns_log_app_rule_blocked">%1$s · כלל אפליקציה (%2$s)</string>
+    <string name="blocked_sites_source_app_rule">אפליקציה חסומה</string>
+    <string name="blocked_sites_app_rule_desc">נחסם אוטומטית מהגבלות האפליקציות</string>
+    <string name="shield_downtime_bedtime_chip">נעילת שינה פעילה</string>
+    <string name="shield_downtime_paused_chip">האינטרנט מושהה</string>
+    <string name="shield_app_rules_chip">כללי אפליקציות: %1$d</string>
+    <string name="child_guard_bedtime_title">נעילת שעת שינה פעילה</string>
+    <string name="child_guard_bedtime_body">הגיע הזמן לנוח, %1$s. האינטרנט נעול עד %2$s.</string>
+    <string name="child_guard_allowlist_open_note">%1$d אתרי לימוד מותרים תמיד נשארים פתוחים.</string>
 </resources>
