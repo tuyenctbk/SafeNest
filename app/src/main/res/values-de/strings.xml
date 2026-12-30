@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest-Emblem</string>
     <string name="auth_hero_cd">SafeNest Familienschild-Illustration</string>
-    <string name="auth_hero_badge">100 % lokaler Datenschutzschild</string>
+    <string name="auth_hero_badge" formatted="false">100 % lokaler Datenschutzschild</string>
     <string name="auth_tagline">Private, geräteinterne digitale Familiensicherheit</string>
     <string name="auth_subtitle">Verwalte Bildschirmzeit, filtere Websites per lokalem DNS und erkenne schädliche Nachrichten direkt auf dem Gerät ohne Cloud-KI-Kosten.</string>
     <string name="auth_sign_in_google">Mit Google anmelden</string>
@@ -804,7 +804,7 @@
     <string name="ai_risk_dns_explanation">Diese Domain entspricht einer aktiven SafeNest-Sperrregel (%1$s) und wird lokal auf dem Gerät gestoppt, wenn der DNS-Schutz läuft.</string>
     <string name="ai_risk_dns_tip">Stellen Sie sicher, dass das lokale DNS-Schutz-VPN eingeschaltet ist, und besprechen Sie, warum unsichere Seiten gefiltert werden.</string>
     <string name="ai_risk_catalog_headline">Auffälliges Risikoprofil für Alter %1$d</string>
-    <string name="ai_risk_screenshot_explanation">Im 100% kostenlosen Gerätemodus analysiert SafeNest eingefügten Text, URLs, Slang und App-Namen lokal ohne Bildupload. Optional lässt sich BYOK-Gemini in den KI-Einstellungen für direkte Screenshot-Erkennung aktivieren.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">Im 100% kostenlosen Gerätemodus analysiert SafeNest eingefügten Text, URLs, Slang und App-Namen lokal ohne Bildupload. Optional lässt sich BYOK-Gemini in den KI-Einstellungen für direkte Screenshot-Erkennung aktivieren.</string>
     <string name="ai_risk_screenshot_tip">Tippen Sie verdächtige Nachrichten, Namen oder URLs aus dem Screenshot oben ein, um sofort offline eine Risikobewertung zu erhalten.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s löste in SafeNests lokaler Engine keine Signaturen für Erwachsenen-, Glücksspiel-, Malware- oder Betrugsinhalte aus.</string>
     <string name="ai_risk_safe_text_explanation">Lokal wurden keine Schlüsselwörter für Mobbing, Grooming, Selbstverletzung oder Betrug erkannt.</string>

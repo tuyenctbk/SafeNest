@@ -54,13 +54,14 @@ fun CategoryLimitsScreen(
     onApplyPreset: (CategoryLimitPreset) -> Unit,
     onClearAllLimits: () -> Unit,
     onCheckAndEnforceNow: () -> Unit,
+    onAutoRefreshUsage: () -> Unit = onCheckAndEnforceNow,
     onRequestUsageAccess: () -> Unit,
     onRequestEnableVpn: () -> Unit
 ) {
     // Auto-refresh live UsageStats when opening this screen if Usage Access is already granted
     LaunchedEffect(deviceHealth.usageAccessGranted) {
         if (deviceHealth.usageAccessGranted) {
-            onCheckAndEnforceNow()
+            onAutoRefreshUsage()
         }
     }
 

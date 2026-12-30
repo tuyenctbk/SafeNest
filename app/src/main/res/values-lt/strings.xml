@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest emblema</string>
     <string name="auth_hero_cd">SafeNest šeimos skydo iliustracija</string>
-    <string name="auth_hero_badge">100% privatumo skydas įrenginyje</string>
+    <string name="auth_hero_badge" formatted="false">100% privatumo skydas įrenginyje</string>
     <string name="auth_tagline">Privati šeimos skaitmeninė sauga įrenginyje</string>
     <string name="auth_subtitle">Valdykite ekrano laiką, filtruokite svetaines per vietinį DNS ir aptikite žalingas žinutes įrenginyje be debesijos DI išlaidų.</string>
     <string name="auth_sign_in_google">Prisijungti su Google</string>

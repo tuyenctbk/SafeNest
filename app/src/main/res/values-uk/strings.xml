@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Емблема SafeNest</string>
     <string name="auth_hero_cd">Ілюстрація родинного щита SafeNest</string>
-    <string name="auth_hero_badge">100% локальний щит приватності</string>
+    <string name="auth_hero_badge" formatted="false">100% локальний щит приватності</string>
     <string name="auth_tagline">Приватна цифрова безпека родини на пристрої</string>
     <string name="auth_subtitle">Контролюйте екранний час, фільтруйте сайти через локальний DNS та виявляйте шкідливі повідомлення на пристрої без витрат на хмарний ШІ.</string>
     <string name="auth_sign_in_google">Увійти через Google</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Цей домен збігається з активним правилом блокування SafeNest (%1$s) і буде зупинений локально під час роботи DNS-щита.</string>
     <string name="ai_risk_dns_tip">Переконайтеся, що VPN локального DNS-щита увімкнено, і обговоріть, чому небезпечні сайти фільтруються.</string>
     <string name="ai_risk_catalog_headline">Помітний профіль ризику для %1$d років</string>
-    <string name="ai_risk_screenshot_explanation">У 100% безкоштовному локальному режимі SafeNest аналізує вставлений текст, URL, сленг і назви застосунків на пристрої без завантаження зображень. Додайте BYOK Gemini у налаштуваннях ШІ для прямого читання скріншотів.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">У 100% безкоштовному локальному режимі SafeNest аналізує вставлений текст, URL, сленг і назви застосунків на пристрої без завантаження зображень. Додайте BYOK Gemini у налаштуваннях ШІ для прямого читання скріншотів.</string>
     <string name="ai_risk_screenshot_tip">Введіть підозріле повідомлення, нік чи URL зі скріншота вище для миттєвої офлайн-оцінки ризику.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s не спрацював на сигнатури контенту для дорослих, азартних ігор, шкідливого ПЗ чи шахрайства в локальному рушії SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Локально не виявлено ключових слів булінгу, грумінгу, самопошкодження чи шахрайства.</string>

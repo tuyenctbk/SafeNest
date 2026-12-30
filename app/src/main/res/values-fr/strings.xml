@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Emblème SafeNest</string>
     <string name="auth_hero_cd">Illustration du bouclier familial SafeNest</string>
-    <string name="auth_hero_badge">Bouclier de confidentialité 100 % local</string>
+    <string name="auth_hero_badge" formatted="false">Bouclier de confidentialité 100 % local</string>
     <string name="auth_tagline">Sécurité numérique familiale privée, directement sur l\'appareil</string>
     <string name="auth_subtitle">Gérez le temps d\'écran, filtrez les sites via DNS local et détectez les messages dangereux sur l\'appareil sans coût d\'IA cloud.</string>
     <string name="auth_sign_in_google">Se connecter avec Google</string>
@@ -804,7 +804,7 @@
     <string name="ai_risk_dns_explanation">Ce domaine correspond à une règle de blocage active (%1$s) et sera bloqué localement lorsque le Bouclier DNS est actif.</string>
     <string name="ai_risk_dns_tip">Vérifiez que le VPN du Bouclier DNS local est activé et expliquez pourquoi les sites dangereux sont filtrés.</string>
     <string name="ai_risk_catalog_headline">Profil de risque notable pour %1$d ans</string>
-    <string name="ai_risk_screenshot_explanation">En mode 100% gratuit sur l\'appareil, SafeNest analyse texte collé, URL, argot et noms d\'apps localement sans envoyer d\'image. Ajoutez BYOK Gemini dans les réglages IA pour lire visuellement les captures.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">En mode 100% gratuit sur l\'appareil, SafeNest analyse texte collé, URL, argot et noms d\'apps localement sans envoyer d\'image. Ajoutez BYOK Gemini dans les réglages IA pour lire visuellement les captures.</string>
     <string name="ai_risk_screenshot_tip">Saisissez tout message, pseudo ou lien suspect visible sur la capture ci-dessus pour une évaluation hors ligne immédiate.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s n\'a déclenché aucune signature adulte, jeu d\'argent, malware ou arnaque dans le moteur local SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Aucun mot-clé de harcèlement, grooming, automutilation ou arnaque n\'a été détecté localement.</string>

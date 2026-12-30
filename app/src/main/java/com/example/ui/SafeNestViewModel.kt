@@ -776,15 +776,17 @@ class SafeNestViewModel(
         _bannerMessage.value = appContext.getString(R.string.banner_category_limits_cleared)
     }
 
-    fun refreshCategoryLimitEnforcement() {
+    fun refreshCategoryLimitEnforcement(silent: Boolean = false) {
         viewModelScope.launch {
             _isSyncingUsage.value = true
             try {
                 val health = deviceChecker.inspectHealth(vpnState.value.running)
                 _deviceHealth.value = health
                 if (!health.usageAccessGranted) {
-                    _bannerMessage.value = appContext.getString(R.string.banner_grant_usage_first)
-                    trackFrictionEvent(AppEventName.PERMISSION_DISCLOSURE_DECLINED, "usage_limits")
+                    if (!silent) {
+                        _bannerMessage.value = appContext.getString(R.string.banner_grant_usage_first)
+                        trackFrictionEvent(AppEventName.PERMISSION_DISCLOSURE_DECLINED, "usage_limits")
+                    }
                     return@launch
                 }
                 val today = withContext(Dispatchers.IO) { deviceChecker.readTodayCategoryUsage() }
@@ -800,23 +802,25 @@ class SafeNestViewModel(
                     exceededCategories = evaluated.exceededCategories,
                     patterns = evaluated.autoBlockedPatterns
                 )
-                _bannerMessage.value = if (evaluated.exceededCategories.isNotEmpty()) {
-                    appContext.getString(
-                        R.string.banner_category_enforcement_blocking,
-                        evaluated.exceededCategories.size,
-                        evaluated.autoBlockedPatterns.size
-                    )
-                } else {
-                    appContext.getString(
-                        R.string.banner_category_enforcement_clear,
-                        evaluated.activeRuleCount
+                if (!silent) {
+                    _bannerMessage.value = if (evaluated.exceededCategories.isNotEmpty()) {
+                        appContext.getString(
+                            R.string.banner_category_enforcement_blocking,
+                            evaluated.exceededCategories.size,
+                            evaluated.autoBlockedPatterns.size
+                        )
+                    } else {
+                        appContext.getString(
+                            R.string.banner_category_enforcement_clear,
+                            evaluated.activeRuleCount
+                        )
+                    }
+                    eventTracker.trackEvent(
+                        event = AppEventName.USAGE_SYNC_COMPLETED,
+                        detail = "category_limits",
+                        contextFlags = currentPromptContextFlags()
                     )
                 }
-                eventTracker.trackEvent(
-                    event = AppEventName.USAGE_SYNC_COMPLETED,
-                    detail = "category_limits",
-                    contextFlags = currentPromptContextFlags()
-                )
             } finally {
                 _isSyncingUsage.value = false
             }

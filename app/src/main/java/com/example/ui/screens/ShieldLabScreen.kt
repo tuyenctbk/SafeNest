@@ -81,6 +81,8 @@ import com.example.service.DeviceHealthStatus
 import com.example.service.VpnRuntimeState
 import com.example.ui.components.AiCoachEntryCard
 import com.example.ui.components.EngagementTelemetryCard
+import com.example.ui.components.ambientBreathScale
+import com.example.ui.components.pressSpringScale
 import com.example.ui.theme.StatusDangerRed
 import com.example.ui.theme.StatusSafeGreen
 import com.example.ui.theme.StatusWarnAmber
@@ -163,6 +165,7 @@ fun ShieldLabScreen(
                             Box(
                                 modifier = Modifier
                                     .size(42.dp)
+                                    .ambientBreathScale(active = vpnState.running, minScale = 0.95f, maxScale = 1.06f, durationMillis = 1900)
                                     .clip(CircleShape)
                                     .background(
                                         if (vpnState.running) StatusSafeGreen.copy(alpha = 0.15f)
@@ -194,7 +197,9 @@ fun ShieldLabScreen(
                                 containerColor = if (vpnState.running) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
                             ),
                             shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.testTag("toggle_local_dns_vpn_button")
+                            modifier = Modifier
+                                .pressSpringScale(pressedScale = 0.96f)
+                                .testTag("toggle_local_dns_vpn_button")
                         ) {
                             Icon(
                                 imageVector = if (vpnState.running) Icons.Filled.Stop else Icons.Filled.PlayArrow,

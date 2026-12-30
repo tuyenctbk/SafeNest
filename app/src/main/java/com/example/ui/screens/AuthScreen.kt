@@ -80,6 +80,8 @@ import androidx.credentials.CredentialManager
 import com.example.R
 import com.example.auth.attemptAutoSignIn
 import com.example.auth.onGoogleSignInClicked
+import com.example.ui.components.ambientBreathScale
+import com.example.ui.components.pressSpringScale
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 
@@ -167,6 +169,7 @@ fun AuthScreen(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(44.dp)
+                            .ambientBreathScale(active = true, minScale = 0.98f, maxScale = 1.03f, durationMillis = 2400)
                             .clip(RoundedCornerShape(13.dp))
                     )
                     Text(
@@ -333,6 +336,7 @@ fun AuthScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp)
+                        .pressSpringScale(pressedScale = 0.97f)
                         .testTag("google_sign_in_button")
                 ) {
                     if (isLoading) {
@@ -383,6 +387,7 @@ fun AuthScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(52.dp)
+                            .pressSpringScale(pressedScale = 0.97f)
                             .testTag("continue_local_mode_button")
                     ) {
                         Icon(

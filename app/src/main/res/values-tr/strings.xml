@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest Amblemi</string>
     <string name="auth_hero_cd">SafeNest Aile Kalkanı Görseli</string>
-    <string name="auth_hero_badge">%100 Cihaz İçi Gizlilik Kalkanı</string>
+    <string name="auth_hero_badge" formatted="false">%100 Cihaz İçi Gizlilik Kalkanı</string>
     <string name="auth_tagline">Özel, Cihaz İçi Aile Dijital Güvenliği</string>
     <string name="auth_subtitle">Bulut yapay zeka maliyeti olmadan ekran süresini koruyun, yerel DNS ile web sitelerini filtreleyin ve zararlı mesajları cihazda tespit edin.</string>
     <string name="auth_sign_in_google">Google ile oturum aç</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Bu alan adı etkin bir SafeNest engelleme kuralıyla (%1$s) eşleşiyor ve DNS Kalkanı çalışırken cihazda durdurulur.</string>
     <string name="ai_risk_dns_tip">Yerel DNS Kalkanı VPN\'inin AÇIK olduğundan emin olun ve güvensiz sitelerin neden filtrelendiğini konuşun.</string>
     <string name="ai_risk_catalog_headline">%1$d yaş için dikkat çekici risk profili</string>
-    <string name="ai_risk_screenshot_explanation">100% Ücretsiz Cihaz İçi modda SafeNest yapıştırılan metni, URL\'leri, argoyu ve uygulama adlarını görsel yüklemeden yerel analiz eder. Görsel okuma için AI Ayarları\'ndan isteğe bağlı BYOK Gemini ekleyin.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">100% Ücretsiz Cihaz İçi modda SafeNest yapıştırılan metni, URL\'leri, argoyu ve uygulama adlarını görsel yüklemeden yerel analiz eder. Görsel okuma için AI Ayarları\'ndan isteğe bağlı BYOK Gemini ekleyin.</string>
     <string name="ai_risk_screenshot_tip">Anında çevrimdışı risk puanı için yukarıdaki ekran görüntüsünde görülen şüpheli mesajı, kullanıcı adını veya URL\'yi yazın.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s, SafeNest yerel motorunda yetişkin, kumar, zararlı yazılım veya dolandırıcılık imzalarını tetiklemedi.</string>
     <string name="ai_risk_safe_text_explanation">Yerel olarak zorbalık, istismar, kendine zarar veya dolandırıcılık anahtar kelimesi algılanmadı.</string>

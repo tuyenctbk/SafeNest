@@ -16,7 +16,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest Emblem</string>
     <string name="auth_hero_cd">SafeNest Family Shield Illustration</string>
-    <string name="auth_hero_badge">100% On-Device Privacy Shield</string>
+    <string name="auth_hero_badge" formatted="false">100% On-Device Privacy Shield</string>
     <string name="auth_tagline">Private, On-Device Family Digital Safety</string>
     <string name="auth_subtitle">Protect screen time, filter websites via local DNS, and detect harmful messages on-device with zero cloud AI costs.</string>
     <string name="auth_sign_in_google">Sign in with Google</string>
@@ -811,7 +811,7 @@
     <string name="ai_risk_dns_explanation">This domain matches an active SafeNest blocklist rule (%1$s) and will be stopped locally on-device when DNS Shield is running.</string>
     <string name="ai_risk_dns_tip">Make sure the Local DNS Shield VPN is toggled ON and discuss why unsafe sites are filtered.</string>
     <string name="ai_risk_catalog_headline">Notable risk profile for age %1$d</string>
-    <string name="ai_risk_screenshot_explanation">In 100% Free On-Device mode, SafeNest analyzes pasted text, URLs, slang, and app names locally without uploading images. Add optional BYOK Gemini in AI Settings for direct visual screenshot reading.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">In 100% Free On-Device mode, SafeNest analyzes pasted text, URLs, slang, and app names locally without uploading images. Add optional BYOK Gemini in AI Settings for direct visual screenshot reading.</string>
     <string name="ai_risk_screenshot_tip">Type any suspicious message, handle, or URL seen in the screenshot above for instant offline risk scoring.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s did not trigger adult, gambling, malware, or scam signatures in SafeNest\'s local engine.</string>
     <string name="ai_risk_safe_text_explanation">No bullying, grooming, self-harm, or scam keywords were detected locally.</string>

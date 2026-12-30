@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest 徽章</string>
     <string name="auth_hero_cd">SafeNest 家庭護盾插畫</string>
-    <string name="auth_hero_badge">100% 裝置端隱私護盾</string>
+    <string name="auth_hero_badge" formatted="false">100% 裝置端隱私護盾</string>
     <string name="auth_tagline">私密的裝置端家庭數位安全</string>
     <string name="auth_subtitle">管理螢幕使用時間、透過本機 DNS 過濾網站，並在裝置端偵測有害訊息，零雲端 AI 費用。</string>
     <string name="auth_sign_in_google">使用 Google 登入</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">此網域符合已啟用的 SafeNest 封鎖規則（%1$s），開啟 DNS 防護後會在本機立即阻擋。</string>
     <string name="ai_risk_dns_tip">確認本機 DNS 防護 VPN 已開啟，並討論為何要過濾不安全網站。</string>
     <string name="ai_risk_catalog_headline">%1$d歲年齡層顯著風險提醒</string>
-    <string name="ai_risk_screenshot_explanation">在 100% 免費裝置端模式下，SafeNest 僅在本機分析貼上的文字、網址、流行語與 App 名稱，不上傳圖片。如需直接視覺判讀截圖，請於 AI 設定加入選用 BYOK Gemini。</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">在 100% 免費裝置端模式下，SafeNest 僅在本機分析貼上的文字、網址、流行語與 App 名稱，不上傳圖片。如需直接視覺判讀截圖，請於 AI 設定加入選用 BYOK Gemini。</string>
     <string name="ai_risk_screenshot_tip">輸入上方截圖中出現的可疑訊息、帳號或網址，即可立即離線評分風險。</string>
     <string name="ai_risk_safe_domain_explanation">%1$s 在 SafeNest 本機引擎中未觸發成人、賭博、惡意軟體或詐騙特徵。</string>
     <string name="ai_risk_safe_text_explanation">本機未偵測到霸凌、誘拐、自傷或詐騙關鍵字。</string>

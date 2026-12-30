@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest-tunnus</string>
     <string name="auth_hero_cd">SafeNest perhekilven kuvitus</string>
-    <string name="auth_hero_badge">100% paikallinen tietosuojakilpi</string>
+    <string name="auth_hero_badge" formatted="false">100% paikallinen tietosuojakilpi</string>
     <string name="auth_tagline">Yksityinen, paikallinen digiturva perheelle</string>
     <string name="auth_subtitle">Hallitse ruutuaikaa, suodata sivustoja paikallisella DNS:llä ja tunnista haitalliset viestit laitteella ilman pilvi-AI-kuluja.</string>
     <string name="auth_sign_in_google">Kirjaudu Googlella</string>

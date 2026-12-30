@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest प्रतीक</string>
     <string name="auth_hero_cd">SafeNest पारिवारिक शील्ड चित्र</string>
-    <string name="auth_hero_badge">100% ऑन-डिवाइस गोपनीयता शील्ड</string>
+    <string name="auth_hero_badge" formatted="false">100% ऑन-डिवाइस गोपनीयता शील्ड</string>
     <string name="auth_tagline">निजी, ऑन-डिवाइस पारिवारिक डिजिटल सुरक्षा</string>
     <string name="auth_subtitle">स्क्रीन समय सुरक्षित रखें, लोकल DNS से वेबसाइट फ़िल्टर करें, और बिना किसी क्लाउड AI खर्च के डिवाइस पर हानिकारक संदेशों का पता लगाएं।</string>
     <string name="auth_sign_in_google">Google से साइन इन करें</string>
@@ -804,7 +804,7 @@
     <string name="ai_risk_dns_explanation">यह डोमेन सक्रिय SafeNest ब्लॉकलिस्ट नियम (%1$s) से मेल खाता है और DNS शील्ड चलने पर डिवाइस पर ही रोक दिया जाएगा।</string>
     <string name="ai_risk_dns_tip">सुनिश्चित करें कि स्थानीय DNS शील्ड VPN चालू है और चर्चा करें कि असुरक्षित साइटों को क्यों फ़िल्टर किया जाता है।</string>
     <string name="ai_risk_catalog_headline">उम्र %1$d के लिए उल्लेखनीय जोखिम प्रोफ़ाइल</string>
-    <string name="ai_risk_screenshot_explanation">100% मुफ्त ऑन-डिवाइस मोड में SafeNest बिना चित्र अपलोड किए पेस्ट किए गए टेक्स्ट, URL, स्लैंग और ऐप नामों का स्थानीय विश्लेषण करता है। सीधे स्क्रीनशॉट पढ़ने के लिए AI सेटिंग्स में वैकल्पिक BYOK Gemini जोड़ें।</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">100% मुफ्त ऑन-डिवाइस मोड में SafeNest बिना चित्र अपलोड किए पेस्ट किए गए टेक्स्ट, URL, स्लैंग और ऐप नामों का स्थानीय विश्लेषण करता है। सीधे स्क्रीनशॉट पढ़ने के लिए AI सेटिंग्स में वैकल्पिक BYOK Gemini जोड़ें।</string>
     <string name="ai_risk_screenshot_tip">तुरंत ऑफ़लाइन जोखिम स्कोर के लिए ऊपर स्क्रीनशॉट में दिख रहा कोई संदिग्ध संदेश, हैंडल या URL टाइप करें।</string>
     <string name="ai_risk_safe_domain_explanation">SafeNest के स्थानीय इंजन में %1$s से कोई वयस्क, जुआ, मैलवेयर या घोटाला संकेत नहीं मिला।</string>
     <string name="ai_risk_safe_text_explanation">स्थानीय रूप से कोई बुलिंग, ग्रूमिंग, आत्म-नुकसान या घोटाला कीवर्ड नहीं मिला।</string>

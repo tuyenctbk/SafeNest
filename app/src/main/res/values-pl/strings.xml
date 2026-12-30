@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Emblemat SafeNest</string>
     <string name="auth_hero_cd">Ilustracja tarczy rodzinnej SafeNest</string>
-    <string name="auth_hero_badge">100% lokalna tarcza prywatności</string>
+    <string name="auth_hero_badge" formatted="false">100% lokalna tarcza prywatności</string>
     <string name="auth_tagline">Prywatna, lokalna ochrona cyfrowa rodziny</string>
     <string name="auth_subtitle">Chroń czas przed ekranem, filtruj strony przez lokalny DNS i wykrywaj groźne wiadomości na urządzeniu bez kosztów chmurowego AI.</string>
     <string name="auth_sign_in_google">Zaloguj się przez Google</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Ta domena pasuje do aktywnej reguły blokady SafeNest (%1$s) i zostanie zatrzymana lokalnie przy włączonej Tarczy DNS.</string>
     <string name="ai_risk_dns_tip">Upewnij się, że VPN lokalnej Tarczy DNS jest włączony, i omówcie, dlaczego niebezpieczne strony są filtrowane.</string>
     <string name="ai_risk_catalog_headline">Wyraźny profil ryzyka dla wieku %1$d lat</string>
-    <string name="ai_risk_screenshot_explanation">W 100% darmowym trybie lokalnym SafeNest analizuje wklejony tekst, URL-e, slang i nazwy aplikacji bez wysyłania zdjęć. Dodaj opcjonalny klucz BYOK Gemini w Ustawieniach AI, aby odczytywać zrzuty wizualnie.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">W 100% darmowym trybie lokalnym SafeNest analizuje wklejony tekst, URL-e, slang i nazwy aplikacji bez wysyłania zdjęć. Dodaj opcjonalny klucz BYOK Gemini w Ustawieniach AI, aby odczytywać zrzuty wizualnie.</string>
     <string name="ai_risk_screenshot_tip">Wpisz podejrzaną wiadomość, login lub adres URL ze zrzutu powyżej, by uzyskać natychmiastową ocenę offline.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s nie uruchomiło sygnatur treści dla dorosłych, hazardu, malware ani oszustw w lokalnym silniku SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Lokalnie nie wykryto słów kluczowych związanych z przemocą, groomingiem, samookaleczeniem ani oszustwem.</string>

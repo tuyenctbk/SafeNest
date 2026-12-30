@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">สัญลักษณ์ SafeNest</string>
     <string name="auth_hero_cd">ภาพประกอบเกราะครอบครัว SafeNest</string>
-    <string name="auth_hero_badge">เกราะความเป็นส่วนตัวบนอุปกรณ์ 100%</string>
+    <string name="auth_hero_badge" formatted="false">เกราะความเป็นส่วนตัวบนอุปกรณ์ 100%</string>
     <string name="auth_tagline">ความปลอดภัยดิจิทัลของครอบครัวที่เป็นส่วนตัวบนอุปกรณ์</string>
     <string name="auth_subtitle">ดูแลเวลาหน้าจอ กรองเว็บไซต์ผ่าน DNS ท้องถิ่น และตรวจจับข้อความอันตรายบนอุปกรณ์โดยไม่มีค่าใช้จ่าย AI บนคลาวด์</string>
     <string name="auth_sign_in_google">ลงชื่อเข้าใช้ด้วย Google</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">โดเมนนี้ตรงกับกฎการบล็อกของ SafeNest (%1$s) และจะถูกสกัดบนเครื่องทันทีเมื่อโล่ DNS ทำงานอยู่</string>
     <string name="ai_risk_dns_tip">ตรวจสอบว่า VPN โล่ DNS ในเครื่องเปิดอยู่ และพูดคุยว่าทำไมจึงต้องกรองเว็บไซต์ไม่ปลอดภัย</string>
     <string name="ai_risk_catalog_headline">ข้อมูลความเสี่ยงที่ควรสังเกตสำหรับวัย %1$d ปี</string>
-    <string name="ai_risk_screenshot_explanation">ในโหมดฟรีบนเครื่อง 100% SafeNest จะวิเคราะห์ข้อความ ลิงก์ คำแสลง และชื่อแอปในเครื่องโดยไม่อัปโหลดภาพ หากต้องการให้อ่านภาพหน้าจอโดยตรง ให้เพิ่ม BYOK Gemini ในตั้งค่า AI</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">ในโหมดฟรีบนเครื่อง 100% SafeNest จะวิเคราะห์ข้อความ ลิงก์ คำแสลง และชื่อแอปในเครื่องโดยไม่อัปโหลดภาพ หากต้องการให้อ่านภาพหน้าจอโดยตรง ให้เพิ่ม BYOK Gemini ในตั้งค่า AI</string>
     <string name="ai_risk_screenshot_tip">พิมพ์ข้อความ ชื่อบัญชี หรือ URL ที่น่าสงสัยจากภาพหน้าจอด้านบนเพื่อประเมินความเสี่ยงแบบออฟไลน์ทันที</string>
     <string name="ai_risk_safe_domain_explanation">%1$s ไม่พบสัญญาณเนื้อหาผู้ใหญ่ การพนัน มัลแวร์ หรือกลโกงในฐานข้อมูลบนเครื่องของ SafeNest</string>
     <string name="ai_risk_safe_text_explanation">ไม่พบคำสำคัญเกี่ยวกับการกลั่นแกล้ง การล่อลวง การทำร้ายตัวเอง หรือกลโกงในเครื่อง</string>

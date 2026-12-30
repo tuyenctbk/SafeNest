@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest emblēma</string>
     <string name="auth_hero_cd">SafeNest ģimenes vairoga ilustrācija</string>
-    <string name="auth_hero_badge">100% privātuma vairogs ierīcē</string>
+    <string name="auth_hero_badge" formatted="false">100% privātuma vairogs ierīcē</string>
     <string name="auth_tagline">Privāta ģimenes digitālā drošība ierīcē</string>
     <string name="auth_subtitle">Pārvaldiet ekrāna laiku, filtrējiet vietnes ar vietējo DNS un atklājiet bīstamus ziņojumus tieši ierīcē bez mākoņa MI izmaksām.</string>
     <string name="auth_sign_in_google">Pierakstīties ar Google</string>

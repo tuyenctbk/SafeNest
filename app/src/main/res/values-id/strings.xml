@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Lambang SafeNest</string>
     <string name="auth_hero_cd">Ilustrasi Perisai Keluarga SafeNest</string>
-    <string name="auth_hero_badge">Perisai Privasi 100% di Perangkat</string>
+    <string name="auth_hero_badge" formatted="false">Perisai Privasi 100% di Perangkat</string>
     <string name="auth_tagline">Keamanan Digital Keluarga Privat di Perangkat</string>
     <string name="auth_subtitle">Lindungi waktu layar, saring situs web melalui DNS lokal, dan deteksi pesan berbahaya langsung di perangkat tanpa biaya AI cloud.</string>
     <string name="auth_sign_in_google">Masuk dengan Google</string>
@@ -804,7 +804,7 @@
     <string name="ai_risk_dns_explanation">Domain ini cocok dengan aturan blokir aktif SafeNest (%1$s) dan akan dihentikan lokal di perangkat saat Perisai DNS aktif.</string>
     <string name="ai_risk_dns_tip">Pastikan VPN Perisai DNS Lokal menyala dan bahas mengapa situs tidak aman disaring.</string>
     <string name="ai_risk_catalog_headline">Profil risiko menonjol untuk usia %1$d</string>
-    <string name="ai_risk_screenshot_explanation">Dalam mode 100% Gratis di Perangkat, SafeNest menganalisis teks tempelan, URL, slang, dan nama aplikasi secara lokal tanpa mengunggah gambar. Tambahkan BYOK Gemini opsional di Pengaturan AI untuk pembacaan gambar langsung.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">Dalam mode 100% Gratis di Perangkat, SafeNest menganalisis teks tempelan, URL, slang, dan nama aplikasi secara lokal tanpa mengunggah gambar. Tambahkan BYOK Gemini opsional di Pengaturan AI untuk pembacaan gambar langsung.</string>
     <string name="ai_risk_screenshot_tip">Ketik pesan, nama akun, atau URL mencurigakan dari tangkapan layar di atas untuk skor risiko offline instan.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s tidak memicu tanda konten dewasa, judi, malware, atau penipuan di mesin lokal SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Tidak terdeteksi kata kunci perundungan, grooming, menyakiti diri, atau penipuan secara lokal.</string>

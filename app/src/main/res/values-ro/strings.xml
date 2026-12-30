@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Emblema SafeNest</string>
     <string name="auth_hero_cd">Ilustrație scut de familie SafeNest</string>
-    <string name="auth_hero_badge">Scut de confidențialitate 100% local</string>
+    <string name="auth_hero_badge" formatted="false">Scut de confidențialitate 100% local</string>
     <string name="auth_tagline">Siguranță digitală privată pentru familie, pe dispozitiv</string>
     <string name="auth_subtitle">Protejați timpul de ecran, filtrați site-urile prin DNS local și detectați mesajele periculoase pe dispozitiv fără costuri AI în cloud.</string>
     <string name="auth_sign_in_google">Conectați-vă cu Google</string>

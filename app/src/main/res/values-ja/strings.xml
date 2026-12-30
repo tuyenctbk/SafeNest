@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest エンブレム</string>
     <string name="auth_hero_cd">SafeNest ファミリーシールドのイラスト</string>
-    <string name="auth_hero_badge">100%端末内プライバシー保護</string>
+    <string name="auth_hero_badge" formatted="false">100%端末内プライバシー保護</string>
     <string name="auth_tagline">プライバシーを守る端末内ファミリーセーフティ</string>
     <string name="auth_subtitle">利用時間の管理、ローカルDNSでのWebフィルタ、有害メッセージ検知をクラウドAI費用ゼロで端末内処理します。</string>
     <string name="auth_sign_in_google">Googleでサインイン</string>
@@ -804,7 +804,7 @@
     <string name="ai_risk_dns_explanation">このドメインは有効なSafeNestブロックルール（%1$s）に一致し、DNSシールド稼働中は端末内で遮断されます。</string>
     <string name="ai_risk_dns_tip">ローカルDNSシールドVPNがオンになっているか確認し、危険サイトを制限する理由を話し合いましょう。</string>
     <string name="ai_risk_catalog_headline">%1$d歳向けの要注意リスクプロファイル</string>
-    <string name="ai_risk_screenshot_explanation">100%無料の端末内モードでは、画像を送信せず貼り付けたテキスト・URL・スラング・アプリ名のみをローカル解析します。AI設定で任意のBYOK Geminiを追加するとスクリーンショット画像も直接読み取れます。</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">100%無料の端末内モードでは、画像を送信せず貼り付けたテキスト・URL・スラング・アプリ名のみをローカル解析します。AI設定で任意のBYOK Geminiを追加するとスクリーンショット画像も直接読み取れます。</string>
     <string name="ai_risk_screenshot_tip">上のスクリーンショットに写っている不審なメッセージ、ID、URLを入力するとオフラインで即座にリスク判定できます。</string>
     <string name="ai_risk_safe_domain_explanation">%1$s はSafeNestローカルエンジンでアダルト・ギャンブル・マルウェア・詐欺シグネチャに一致しませんでした。</string>
     <string name="ai_risk_safe_text_explanation">いじめ・グルーミング・自傷・詐欺に関するキーワードは端末内で検出されませんでした。</string>

@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">رمز SafeNest</string>
     <string name="auth_hero_cd">رسم توضيحي لدرع عائلة SafeNest</string>
-    <string name="auth_hero_badge">درع خصوصية على الجهاز بنسبة 100%</string>
+    <string name="auth_hero_badge" formatted="false">درع خصوصية على الجهاز بنسبة 100%</string>
     <string name="auth_tagline">أمان رقمي عائلي خاص وعلى الجهاز</string>
     <string name="auth_subtitle">احمِ وقت الشاشة، وصفِّ المواقع عبر DNS محلي، واكتشف الرسائل الضارة على الجهاز بدون أي تكاليف سحابية للذكاء الاصطناعي.</string>
     <string name="auth_sign_in_google">تسجيل الدخول باستخدام Google</string>
@@ -804,7 +804,7 @@
     <string name="ai_risk_dns_explanation">يطابق هذا النطاق قاعدة حظر نشطة في SafeNest (%1$s) وسيتم إيقافه محلياً على الجهاز عند تشغيل درع DNS.</string>
     <string name="ai_risk_dns_tip">تأكد من تشغيل VPN درع DNS المحلي وناقش سبب تصفية المواقع غير الآمنة.</string>
     <string name="ai_risk_catalog_headline">ملف مخاطر ملحوظ لعمر %1$d</string>
-    <string name="ai_risk_screenshot_explanation">في الوضع المجاني 100% على الجهاز، يحلل SafeNest النصوص والروابط والعبارات العامية وأسماء التطبيقات محلياً دون رفع الصور. أضف مفتاح Gemini اختيارياً في إعدادات الذكاء الاصطناعي لقراءة لقطات الشاشة بصرياً.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">في الوضع المجاني 100% على الجهاز، يحلل SafeNest النصوص والروابط والعبارات العامية وأسماء التطبيقات محلياً دون رفع الصور. أضف مفتاح Gemini اختيارياً في إعدادات الذكاء الاصطناعي لقراءة لقطات الشاشة بصرياً.</string>
     <string name="ai_risk_screenshot_tip">اكتب أي رسالة مريبة أو معرّف أو رابط تراه في لقطة الشاشة أعلاه لتقييم المخاطر فوراً دون إنترنت.</string>
     <string name="ai_risk_safe_domain_explanation">لم يثر %1$s أي إشارات لمحتوى البالغين أو القمار أو البرمجيات الخبيثة أو الاحتيال في محرك SafeNest المحلي.</string>
     <string name="ai_risk_safe_text_explanation">لم يتم رصد كلمات مفتاحية للتنمر أو الاستدراج أو إيذاء النفس أو الاحتيال محلياً.</string>

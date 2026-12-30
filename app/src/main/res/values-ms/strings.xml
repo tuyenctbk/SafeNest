@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Lambang SafeNest</string>
     <string name="auth_hero_cd">Ilustrasi Perisai Keluarga SafeNest</string>
-    <string name="auth_hero_badge">Perisai Privasi 100% Pada Peranti</string>
+    <string name="auth_hero_badge" formatted="false">Perisai Privasi 100% Pada Peranti</string>
     <string name="auth_tagline">Keselamatan Digital Keluarga Peribadi Pada Peranti</string>
     <string name="auth_subtitle">Lindungi masa skrin, tapis laman web melalui DNS tempatan dan kesan mesej berbahaya pada peranti tanpa kos AI awan.</string>
     <string name="auth_sign_in_google">Log masuk dengan Google</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Domain ini sepadan dengan peraturan senarai sekat aktif SafeNest (%1$s) dan akan dihentikan secara tempatan apabila Perisai DNS berjalan.</string>
     <string name="ai_risk_dns_tip">Pastikan VPN Perisai DNS Tempatan dihidupkan dan bincangkan sebab laman tidak selamat ditapis.</string>
     <string name="ai_risk_catalog_headline">Profil risiko ketara bagi umur %1$d</string>
-    <string name="ai_risk_screenshot_explanation">Dalam mod 100% Percuma Pada Peranti, SafeNest menganalisis teks ditampal, URL, slanga dan nama aplikasi secara tempatan tanpa memuat naik imej. Tambah BYOK Gemini pilihan dalam Tetapan AI untuk bacaan tangkapan skrin visual terus.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">Dalam mod 100% Percuma Pada Peranti, SafeNest menganalisis teks ditampal, URL, slanga dan nama aplikasi secara tempatan tanpa memuat naik imej. Tambah BYOK Gemini pilihan dalam Tetapan AI untuk bacaan tangkapan skrin visual terus.</string>
     <string name="ai_risk_screenshot_tip">Taip mana-mana mesej, nama pengguna atau URL mencurigakan dalam tangkapan skrin di atas untuk pemarkahan risiko luar talian segera.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s tidak mencetuskan tanda dewasa, perjudian, perisian hasad atau penipuan dalam enjin tempatan SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Tiada kata kunci buli, pengantunan, mencederakan diri atau penipuan dikesan secara tempatan.</string>

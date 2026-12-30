@@ -81,6 +81,7 @@ fun BlockedWebsitesEntryCard(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         modifier = modifier
             .fillMaxWidth()
+            .pressSpringScale(pressedScale = 0.97f)
             .clip(RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
             .testTag("open_blocked_websites_card")

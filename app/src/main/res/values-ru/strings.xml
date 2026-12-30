@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Эмблема SafeNest</string>
     <string name="auth_hero_cd">Иллюстрация семейного щита SafeNest</string>
-    <string name="auth_hero_badge">100% локальный щит приватности</string>
+    <string name="auth_hero_badge" formatted="false">100% локальный щит приватности</string>
     <string name="auth_tagline">Приватная цифровая защита семьи на устройстве</string>
     <string name="auth_subtitle">Контролируйте экранное время, фильтруйте сайты через локальный DNS и обнаруживайте опасные сообщения прямо на устройстве без затрат на облачный ИИ.</string>
     <string name="auth_sign_in_google">Войти через Google</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Домен совпадает с активным правилом блокировки SafeNest (%1$s) и будет остановлен на устройстве при работе DNS-щита.</string>
     <string name="ai_risk_dns_tip">Убедитесь, что VPN локального DNS-щита включён, и обсудите, зачем фильтруются опасные сайты.</string>
     <string name="ai_risk_catalog_headline">Заметный профиль риска для возраста %1$d лет</string>
-    <string name="ai_risk_screenshot_explanation">В 100% бесплатном локальном режиме SafeNest проверяет вставленный текст, ссылки, сленг и названия приложений на устройстве без отправки картинок. Добавьте BYOK Gemini в настройках ИИ для визуального чтения скриншотов.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">В 100% бесплатном локальном режиме SafeNest проверяет вставленный текст, ссылки, сленг и названия приложений на устройстве без отправки картинок. Добавьте BYOK Gemini в настройках ИИ для визуального чтения скриншотов.</string>
     <string name="ai_risk_screenshot_tip">Введите подозрительное сообщение, ник или ссылку со скриншота выше для мгновенной офлайн-оценки риска.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s не совпал с сигнатурами контента 18+, азартных игр, вредоносного ПО или мошенничества в локальной базе SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Локально не обнаружено ключевых слов травли, груминга, самоповреждения или мошенничества.</string>

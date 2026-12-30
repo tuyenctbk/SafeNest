@@ -77,6 +77,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.ui.components.pressSpringScale
 import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
 
@@ -267,6 +268,9 @@ fun OnboardingScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .widthIn(max = 380.dp)
+                            .graphicsLayer {
+                                translationX = ((pageIndex - pagerState.currentPage) - pagerState.currentPageOffsetFraction) * 32f
+                            }
                     ) {
                         Image(
                             painter = painterResource(id = page.imageRes),
@@ -408,6 +412,7 @@ fun OnboardingScreen(
                         contentPadding = PaddingValues(horizontal = 16.dp),
                         modifier = Modifier
                             .height(54.dp)
+                            .pressSpringScale(pressedScale = 0.96f)
                             .testTag("onboarding_back_button")
                     ) {
                         Icon(
@@ -439,6 +444,7 @@ fun OnboardingScreen(
                     modifier = Modifier
                         .weight(1f)
                         .height(54.dp)
+                        .pressSpringScale(pressedScale = 0.96f)
                         .testTag("onboarding_primary_button")
                 ) {
                     AnimatedContent(

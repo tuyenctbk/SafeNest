@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Emblém SafeNest</string>
     <string name="auth_hero_cd">Ilustrace rodinného štítu SafeNest</string>
-    <string name="auth_hero_badge">100% štít soukromí v zařízení</string>
+    <string name="auth_hero_badge" formatted="false">100% štít soukromí v zařízení</string>
     <string name="auth_tagline">Soukromé digitální bezpečí rodiny</string>
     <string name="auth_subtitle">Spravujte čas u obrazovky, filtrujte weby přes místní DNS a odhalujte škodlivé zprávy přímo v zařízení bez nákladů na cloudovou AI.</string>
     <string name="auth_sign_in_google">Přihlásit se přes Google</string>

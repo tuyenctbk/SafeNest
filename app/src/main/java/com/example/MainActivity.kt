@@ -96,6 +96,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.credentials.CredentialManager
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -425,7 +426,7 @@ private fun SafeNestMainShell(
     val openBatteryOptimizationSettings: () -> Unit = {
         val intent = Intent(
             Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-            Uri.parse("package:${context.packageName}")
+            "package:${context.packageName}".toUri()
         )
         runCatching { context.startActivity(intent) }
             .onFailure {
@@ -739,6 +740,7 @@ private fun SafeNestMainShell(
                                         onApplyPreset = viewModel::applyCategoryLimitPreset,
                                         onClearAllLimits = viewModel::clearAllCategoryLimits,
                                         onCheckAndEnforceNow = viewModel::refreshCategoryLimitEnforcement,
+                                        onAutoRefreshUsage = { viewModel.refreshCategoryLimitEnforcement(silent = true) },
                                         onRequestUsageAccess = {
                                             pendingDisclosure = DisclosureType.USAGE_STATS
                                         },

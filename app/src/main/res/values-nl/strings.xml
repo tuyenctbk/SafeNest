@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest-embleem</string>
     <string name="auth_hero_cd">SafeNest gezinsschildillustratie</string>
-    <string name="auth_hero_badge">100% On-Device Privacyschild</string>
+    <string name="auth_hero_badge" formatted="false">100% On-Device Privacyschild</string>
     <string name="auth_tagline">Privé digitale gezinsveiligheid op het apparaat</string>
     <string name="auth_subtitle">Bescherm schermtijd, filter websites via lokale DNS en detecteer schadelijke berichten op het apparaat zonder cloud-AI-kosten.</string>
     <string name="auth_sign_in_google">Inloggen met Google</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Dit domein komt overeen met een actieve SafeNest-blokkeerregel (%1$s) en wordt lokaal gestopt zodra DNS-schild draait.</string>
     <string name="ai_risk_dns_tip">Controleer of de Lokale DNS-schild VPN aan staat en bespreek waarom onveilige sites worden gefilterd.</string>
     <string name="ai_risk_catalog_headline">Opvallend risicoprofiel voor %1$d jaar</string>
-    <string name="ai_risk_screenshot_explanation">In de 100% gratis apparaatmodus analyseert SafeNest geplakte tekst, URL\'s, straattaal en appnamen lokaal zonder afbeeldingen te uploaden. Voeg optioneel BYOK Gemini toe in AI-instellingen voor directe beeldanalyse.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">In de 100% gratis apparaatmodus analyseert SafeNest geplakte tekst, URL\'s, straattaal en appnamen lokaal zonder afbeeldingen te uploaden. Voeg optioneel BYOK Gemini toe in AI-instellingen voor directe beeldanalyse.</string>
     <string name="ai_risk_screenshot_tip">Typ elk verdacht bericht, account of URL uit de screenshot hierboven voor directe offline risicoscore.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s activeerde geen signalen voor volwassenen, gokken, malware of oplichting in de lokale SafeNest-engine.</string>
     <string name="ai_risk_safe_text_explanation">Lokaal zijn geen trefwoorden voor pesten, grooming, zelfbeschadiging of oplichting gevonden.</string>

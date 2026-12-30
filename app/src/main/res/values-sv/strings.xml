@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest emblem</string>
     <string name="auth_hero_cd">SafeNest familjesköldillustration</string>
-    <string name="auth_hero_badge">100% lokalt integritetsskydd</string>
+    <string name="auth_hero_badge" formatted="false">100% lokalt integritetsskydd</string>
     <string name="auth_tagline">Privat, lokal digital säkerhet för familjen</string>
     <string name="auth_subtitle">Skydda skärmtid, filtrera webbplatser med lokal DNS och upptäck skadliga meddelanden direkt på enheten utan moln-AI-kostnader.</string>
     <string name="auth_sign_in_google">Logga in med Google</string>

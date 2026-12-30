@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Biểu tượng SafeNest</string>
     <string name="auth_hero_cd">Hình minh họa Lá chắn Gia đình SafeNest</string>
-    <string name="auth_hero_badge">Lá chắn Quyền riêng tư 100% Trên thiết bị</string>
+    <string name="auth_hero_badge" formatted="false">Lá chắn Quyền riêng tư 100% Trên thiết bị</string>
     <string name="auth_tagline">An toàn Số Gia đình Riêng tư, Ngay trên Thiết bị</string>
     <string name="auth_subtitle">Quản lý thời gian sử dụng màn hình, lọc trang web qua DNS cục bộ và phát hiện tin nhắn độc hại ngay trên thiết bị với chi phí AI đám mây bằng 0.</string>
     <string name="auth_sign_in_google">Đăng nhập bằng Google</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Tên miền này khớp quy tắc chặn đang bật của SafeNest (%1$s) và sẽ bị chặn ngay trên máy khi Lá chắn DNS hoạt động.</string>
     <string name="ai_risk_dns_tip">Đảm bảo VPN Lá chắn DNS Cục bộ đang BẬT và giải thích vì sao các trang không an toàn bị lọc.</string>
     <string name="ai_risk_catalog_headline">Hồ sơ rủi ro đáng lưu ý ở tuổi %1$d</string>
-    <string name="ai_risk_screenshot_explanation">Ở chế độ 100% Miễn phí Trên Thiết bị, SafeNest phân tích văn bản dán, URL, tiếng lóng và tên ứng dụng tại chỗ mà không tải ảnh lên. Thêm BYOK Gemini tùy chọn trong Cài đặt AI để đọc trực tiếp ảnh chụp màn hình.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">Ở chế độ 100% Miễn phí Trên Thiết bị, SafeNest phân tích văn bản dán, URL, tiếng lóng và tên ứng dụng tại chỗ mà không tải ảnh lên. Thêm BYOK Gemini tùy chọn trong Cài đặt AI để đọc trực tiếp ảnh chụp màn hình.</string>
     <string name="ai_risk_screenshot_tip">Nhập bất kỳ tin nhắn, tên tài khoản hoặc URL đáng ngờ nào trên ảnh chụp phía trên để chấm điểm rủi ro ngoại tuyến ngay.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s không kích hoạt dấu hiệu người lớn, cờ bạc, mã độc hay lừa đảo trong bộ lọc cục bộ SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Không phát hiện từ khóa bắt nạt, dụ dỗ, tự hại hay lừa đảo trên thiết bị.</string>

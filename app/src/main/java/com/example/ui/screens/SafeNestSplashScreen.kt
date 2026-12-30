@@ -48,6 +48,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -62,6 +63,7 @@ fun SafeNestSplashScreen(
     onFinished: () -> Unit
 ) {
     val emblemScale = remember { Animatable(0.55f) }
+    val emblemRotation = remember { Animatable(-4f) }
     var showWordmark by remember { mutableStateOf(false) }
     var showBadges by remember { mutableStateOf(false) }
 
@@ -86,6 +88,16 @@ fun SafeNestSplashScreen(
     )
 
     LaunchedEffect(Unit) {
+        emblemRotation.animateTo(
+            targetValue = 0f,
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessMediumLow
+            )
+        )
+    }
+
+    LaunchedEffect(Unit) {
         emblemScale.animateTo(
             targetValue = 1f,
             animationSpec = spring(
@@ -106,7 +118,7 @@ fun SafeNestSplashScreen(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color(0xFF055A43),
+                        Color(0xFF054A3E),
                         Color(0xFF044438),
                         Color(0xFF022622)
                     )
@@ -164,7 +176,11 @@ fun SafeNestSplashScreen(
 
                 Box(
                     modifier = Modifier
-                        .scale(emblemScale.value)
+                        .graphicsLayer {
+                            rotationZ = emblemRotation.value
+                            scaleX = emblemScale.value
+                            scaleY = emblemScale.value
+                        }
                         .size(106.dp)
                         .clip(RoundedCornerShape(28.dp))
                         .border(

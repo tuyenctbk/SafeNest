@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">סמל SafeNest</string>
     <string name="auth_hero_cd">איור מגן המשפחה של SafeNest</string>
-    <string name="auth_hero_badge">מגן פרטיות 100% מקומי</string>
+    <string name="auth_hero_badge" formatted="false">מגן פרטיות 100% מקומי</string>
     <string name="auth_tagline">בטיחות דיגיטלית פרטית למשפחה, על המכשיר</string>
     <string name="auth_subtitle">שמרו על זמן מסך, סננו אתרים דרך DNS מקומי וזיהוי הודעות מזיקות על המכשיר ללא עלויות ענן.</string>
     <string name="auth_sign_in_google">כניסה עם Google</string>

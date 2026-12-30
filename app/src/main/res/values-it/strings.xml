@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Emblema SafeNest</string>
     <string name="auth_hero_cd">Illustrazione Scudo Familiare SafeNest</string>
-    <string name="auth_hero_badge">Scudo Privacy 100% Locale</string>
+    <string name="auth_hero_badge" formatted="false">Scudo Privacy 100% Locale</string>
     <string name="auth_tagline">Sicurezza Digitale Familiare Privata sul Dispositivo</string>
     <string name="auth_subtitle">Gestisci il tempo davanti allo schermo, filtra i siti web con DNS locale e rileva messaggi dannosi sul dispositivo senza costi IA nel cloud.</string>
     <string name="auth_sign_in_google">Accedi con Google</string>
@@ -804,7 +804,7 @@
     <string name="ai_risk_dns_explanation">Questo dominio corrisponde a una regola di blocco attiva (%1$s) e verrà fermato localmente quando lo Scudo DNS è attivo.</string>
     <string name="ai_risk_dns_tip">Assicurati che la VPN dello Scudo DNS locale sia attiva e spiega perché i siti non sicuri vengono filtrati.</string>
     <string name="ai_risk_catalog_headline">Profilo di rischio rilevante per %1$d anni</string>
-    <string name="ai_risk_screenshot_explanation">In modalità 100% gratuita sul dispositivo, SafeNest analizza testo incollato, URL, slang e nomi app localmente senza caricare immagini. Aggiungi BYOK Gemini opzionale nelle Impostazioni IA per leggere gli screenshot.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">In modalità 100% gratuita sul dispositivo, SafeNest analizza testo incollato, URL, slang e nomi app localmente senza caricare immagini. Aggiungi BYOK Gemini opzionale nelle Impostazioni IA per leggere gli screenshot.</string>
     <string name="ai_risk_screenshot_tip">Digita qualsiasi messaggio, handle o URL sospetto visto nello screenshot sopra per una valutazione offline immediata.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s non ha attivato firme per adulti, gioco d\'azzardo, malware o truffe nel motore locale SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Nessuna parola chiave di bullismo, adescamento, autolesionismo o truffa rilevata localmente.</string>

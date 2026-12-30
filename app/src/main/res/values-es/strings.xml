@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Emblema de SafeNest</string>
     <string name="auth_hero_cd">Ilustración del Escudo Familiar SafeNest</string>
-    <string name="auth_hero_badge">Escudo de Privacidad 100% Local</string>
+    <string name="auth_hero_badge" formatted="false">Escudo de Privacidad 100% Local</string>
     <string name="auth_tagline">Seguridad Digital Familiar Privada en el Dispositivo</string>
     <string name="auth_subtitle">Controla el tiempo de pantalla, filtra sitios web con DNS local y detecta mensajes dañinos en el dispositivo sin costos de IA en la nube.</string>
     <string name="auth_sign_in_google">Iniciar sesión con Google</string>
@@ -766,7 +766,7 @@
     <string name="ai_risk_cloud_headline_high">Evaluación de riesgo alto (Nube BYOK)</string>
     <string name="ai_risk_cloud_headline_medium">Evaluación de riesgo moderado (Nube BYOK)</string>
     <string name="ai_risk_cloud_headline_low">Evaluación de riesgo bajo (Nube BYOK)</string>
-    <string name="ai_risk_local_headline_screenshot_ready">Captura lista: añade un texto breve o activa BYOK Cloud Vision</string>
+    <string name="ai_risk_local_headline_screenshot_ready">Captura lista: añade un texto breve o activa BYOK Cloud Visión</string>
     <string name="ai_risk_local_headline_none">No se detectaron patrones de alto riesgo en el dispositivo</string>
     <string name="ai_coach_age_stage_early">lector inicial (%1$d años)</string>
     <string name="ai_coach_age_stage_preteen">preadolescente (%1$d años)</string>
@@ -804,7 +804,7 @@
     <string name="ai_risk_dns_explanation">Este dominio coincide con una regla activa de bloqueo de SafeNest (%1$s) y se detendrá localmente cuando el Escudo DNS esté activo.</string>
     <string name="ai_risk_dns_tip">Asegúrate de que la VPN del Escudo DNS local esté activada y conversa por qué se filtran sitios inseguros.</string>
     <string name="ai_risk_catalog_headline">Perfil de riesgo notable para %1$d años</string>
-    <string name="ai_risk_screenshot_explanation">En el modo local 100% gratuito, SafeNest analiza texto pegado, URLs, jerga y nombres de apps sin subir imágenes. Añade BYOK de Gemini en Ajustes de IA para leer capturas visualmente.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">En el modo local 100% gratuito, SafeNest analiza texto pegado, URLs, jerga y nombres de apps sin subir imágenes. Añade BYOK de Gemini en Ajustes de IA para leer capturas visualmente.</string>
     <string name="ai_risk_screenshot_tip">Escribe cualquier mensaje, usuario o URL sospechosa de la captura arriba para evaluarla sin conexión al instante.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s no activó firmas de contenido adulto, apuestas, malware ni estafas en el motor local de SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">No se detectaron localmente palabras clave de acoso, grooming, autolesión ni estafas.</string>

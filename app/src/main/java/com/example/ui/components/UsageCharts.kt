@@ -3,6 +3,7 @@ package com.example.ui.components
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -30,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,7 +43,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -110,6 +114,22 @@ fun CategoryDonutChart(
 
     val trackColor = MaterialTheme.colorScheme.surfaceVariant
     val donutCd = stringResource(R.string.insights_donut_chart_cd)
+    val haptic = LocalHapticFeedback.current
+    val selectionProgress = slices.associate { slice ->
+        slice.category to animateFloatAsState(
+            targetValue = if (selectedCategory == slice.category) 1f else 0f,
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessMediumLow
+            ),
+            label = "donutSelect_${slice.category.name}"
+        ).value
+    }
+    val dimAlpha by animateFloatAsState(
+        targetValue = if (selectedCategory != null) 0.26f else 1f,
+        animationSpec = tween(durationMillis = 200),
+        label = "donutDimAlpha"
+    )
 
     Box(
         modifier = modifier
@@ -139,12 +159,13 @@ fun CategoryDonutChart(
                         val hit = sliceAngles.firstOrNull { (_, start, sweep) ->
                             angleDeg >= start && angleDeg <= start + sweep
                         }?.first?.category
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         onSelectCategory(if (hit == selectedCategory) null else hit)
                     }
                 }
         ) {
             val baseStroke = 26.dp.toPx()
-            val selectedStroke = 33.dp.toPx()
+            val selectedStroke = 34.dp.toPx()
             val maxStroke = selectedStroke
             val diameter = minOf(size.width, size.height) - maxStroke - 8.dp.toPx()
             val topLeft = Offset((size.width - diameter) / 2f, (size.height - diameter) / 2f)
@@ -167,12 +188,12 @@ fun CategoryDonutChart(
             sliceAngles.forEach { (slice, start, rawSweep) ->
                 val sweep = (rawSweep * anim - gapDeg).coerceAtLeast(1.2f)
                 val isSelected = selectedCategory == slice.category
-                val isDimmed = selectedCategory != null && !isSelected
-                val strokeWidth = if (isSelected) selectedStroke else baseStroke
-                val drawColor = if (isDimmed) {
-                    slice.category.chartColor.copy(alpha = 0.28f)
-                } else {
+                val selFactor = (selectionProgress[slice.category] ?: 0f).coerceIn(0f, 1.15f)
+                val strokeWidth = baseStroke + (selectedStroke - baseStroke) * selFactor
+                val drawColor = if (isSelected || selectedCategory == null) {
                     slice.category.chartColor
+                } else {
+                    slice.category.chartColor.copy(alpha = dimAlpha)
                 }
 
                 drawArc(
@@ -281,6 +302,7 @@ fun DailyStackedBarChart(
     val selectedColumnBg = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
     val barChartCd = stringResource(R.string.insights_stacked_bar_cd)
     val categoryOrder = remember { AppUsageCategory.entries }
+    val haptic = LocalHapticFeedback.current
 
     Column(
         modifier = modifier
@@ -330,6 +352,7 @@ fun DailyStackedBarChart(
                             val plotW = (size.width - leftGutter).coerceAtLeast(1f)
                             val relX = (offset.x - leftGutter).coerceIn(0f, plotW - 1f)
                             val colIndex = ((relX / plotW) * days.size).toInt().coerceIn(0, days.lastIndex)
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             onSelectDay(colIndex)
                         }
                     }
@@ -454,8 +477,12 @@ fun DailyStackedBarChart(
                     modifier = Modifier
                         .weight(1f)
                         .minimumInteractiveComponentSize()
+                        .pressSpringScale(pressedScale = 0.94f)
                         .clip(RoundedCornerShape(10.dp))
-                        .clickable { onSelectDay(index) }
+                        .clickable {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onSelectDay(index)
+                        }
                         .testTag("day_bar_label_$index")
                 ) {
                     Text(

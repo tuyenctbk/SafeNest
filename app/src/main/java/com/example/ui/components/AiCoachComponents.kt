@@ -107,6 +107,7 @@ fun AiCoachEntryCard(
         ),
         modifier = modifier
             .fillMaxWidth()
+            .pressSpringScale(pressedScale = 0.97f)
             .clip(RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
             .testTag("ai_coach_entry_card")

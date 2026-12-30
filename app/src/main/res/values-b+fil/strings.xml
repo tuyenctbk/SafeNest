@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Emblema ng SafeNest</string>
     <string name="auth_hero_cd">Ilustrasyon ng SafeNest Family Shield</string>
-    <string name="auth_hero_badge">100% On-Device na Privacy Shield</string>
+    <string name="auth_hero_badge" formatted="false">100% On-Device na Privacy Shield</string>
     <string name="auth_tagline">Pribadong On-Device na Kaligtasang Digital para sa Pamilya</string>
     <string name="auth_subtitle">Protektahan ang oras sa screen, salain ang mga website gamit ang lokal na DNS, at tukuyin ang mapanganib na mensahe nang walang gastos sa cloud AI.</string>
     <string name="auth_sign_in_google">Mag-sign in gamit ang Google</string>
@@ -810,7 +810,7 @@
     <string name="ai_risk_dns_explanation">Tumutugma ang domain sa aktibong rule (%1$s) at hihintuin nang lokal kapag naka-on ang DNS Shield.</string>
     <string name="ai_risk_dns_tip">Siguraduhing naka-ON ang Lokal na DNS Shield VPN at ipaliwanag kung bakit sinasala ang mga site.</string>
     <string name="ai_risk_catalog_headline">Kapansin-pansing panganib para sa edad %1$d</string>
-    <string name="ai_risk_screenshot_explanation">Sa 100% Libreng On-Device mode, sinusuri ang text, URL, slang, at pangalan ng app nang hindi nag-a-upload ng larawan. Magdagdag ng BYOK Gemini para sa visual reading.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">Sa 100% Libreng On-Device mode, sinusuri ang text, URL, slang, at pangalan ng app nang hindi nag-a-upload ng larawan. Magdagdag ng BYOK Gemini para sa visual reading.</string>
     <string name="ai_risk_screenshot_tip">I-type ang kahina-hinalang mensahe o URL sa screenshot para sa agarang offline check.</string>
     <string name="ai_risk_safe_domain_explanation">Hindi nag-trigger ang %1$s ng adult, sugal, malware o scam signatures sa lokal na engine.</string>
     <string name="ai_risk_safe_text_explanation">Walang natukoy na bullying, grooming, self-harm o scam keywords sa device.</string>

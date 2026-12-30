@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">Emblema SafeNest</string>
     <string name="auth_hero_cd">Ilustração do Escudo Familiar SafeNest</string>
-    <string name="auth_hero_badge">Escudo de Privacidade 100% Local</string>
+    <string name="auth_hero_badge" formatted="false">Escudo de Privacidade 100% Local</string>
     <string name="auth_tagline">Segurança Digital Familiar Privada no Dispositivo</string>
     <string name="auth_subtitle">Proteja o tempo de tela, filtre sites via DNS local e detecte mensagens nocivas no dispositivo sem custos de IA na nuvem.</string>
     <string name="auth_sign_in_google">Entrar com o Google</string>
@@ -803,7 +803,7 @@
     <string name="ai_risk_dns_explanation">Este domínio corresponde a uma regra ativa de bloqueio (%1$s) e será parado localmente quando o Escudo DNS estiver ativo.</string>
     <string name="ai_risk_dns_tip">Garanta que a VPN do Escudo DNS Local esteja ligada e converse sobre por que sites inseguros são filtrados.</string>
     <string name="ai_risk_catalog_headline">Perfil de risco relevante para %1$d anos</string>
-    <string name="ai_risk_screenshot_explanation">No modo 100% Gratuito no Dispositivo, o SafeNest analisa textos colados, URLs, gírias e nomes de apps localmente sem enviar imagens. Adicione BYOK Gemini opcional nas Configurações de IA para leitura visual de capturas.</string>
+    <string name="ai_risk_screenshot_explanation" formatted="false">No modo 100% Gratuito no Dispositivo, o SafeNest analisa textos colados, URLs, gírias e nomes de apps localmente sem enviar imagens. Adicione BYOK Gemini opcional nas Configurações de IA para leitura visual de capturas.</string>
     <string name="ai_risk_screenshot_tip">Digite qualquer mensagem, @usuário ou URL suspeita vista na captura acima para pontuação offline imediata.</string>
     <string name="ai_risk_safe_domain_explanation">%1$s não acionou assinaturas adultas, de apostas, malware ou golpes no motor local do SafeNest.</string>
     <string name="ai_risk_safe_text_explanation">Nenhuma palavra-chave de bullying, aliciamento, automutilação ou golpe foi detectada localmente.</string>

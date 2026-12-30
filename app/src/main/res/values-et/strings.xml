@@ -15,7 +15,7 @@
     <!-- Auth Screen & Google Sign-In -->
     <string name="auth_emblem_cd">SafeNest embleem</string>
     <string name="auth_hero_cd">SafeNest pere kilbi illustratsioon</string>
-    <string name="auth_hero_badge">100% seadmesisene privaatsuskilp</string>
+    <string name="auth_hero_badge" formatted="false">100% seadmesisene privaatsuskilp</string>
     <string name="auth_tagline">Privaatne pere digitaalne turvalisus seadmes</string>
     <string name="auth_subtitle">Halda ekraaniaega, filtreeri veebilehti kohaliku DNS-iga ja tuvasta ohtlikke sõnumeid seadmes ilma pilve AI kuludeta.</string>
     <string name="auth_sign_in_google">Logi sisse Google\'iga</string>
