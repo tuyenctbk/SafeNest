@@ -48,6 +48,7 @@ data class LocalFilterSnapshot(
     val weeklySummaryNotifyEnabled: Boolean = true,
     val lastWeeklySummaryWeekKey: String = "",
     val lastAutoAppliedScheduleKey: String = "",
+    val autoAppliedScheduleKeys: Set<String> = emptySet(),
     val downtimePaused: Boolean = false,
     val bedtimeStart: String = "21:30",
     val bedtimeEnd: String = "06:30",
@@ -77,6 +78,7 @@ class LocalPinStore(private val context: Context) {
     private val weeklySummaryNotifyEnabledKey = booleanPreferencesKey("weekly_summary_notify_enabled")
     private val weeklySummaryLastSentWeekKey = stringPreferencesKey("weekly_summary_last_sent_week")
     private val lastAutoAppliedScheduleKey = stringPreferencesKey("last_auto_applied_schedule_key")
+    private val autoAppliedScheduleKeysKey = stringSetPreferencesKey("last_auto_applied_schedule_keys_v1")
     private val localPrivateModeKey = booleanPreferencesKey("local_private_mode_enabled")
     private val onboardingCompletedKey = booleanPreferencesKey("onboarding_completed_v1")
     private val downtimePausedKey = booleanPreferencesKey("downtime_paused_v1")
@@ -130,6 +132,8 @@ class LocalPinStore(private val context: Context) {
             weeklySummaryNotifyEnabled = prefs[weeklySummaryNotifyEnabledKey] ?: true,
             lastWeeklySummaryWeekKey = prefs[weeklySummaryLastSentWeekKey] ?: "",
             lastAutoAppliedScheduleKey = prefs[lastAutoAppliedScheduleKey] ?: "",
+            autoAppliedScheduleKeys = (prefs[autoAppliedScheduleKeysKey] ?: emptySet()) +
+                setOfNotNull(prefs[lastAutoAppliedScheduleKey]?.takeIf { it.isNotBlank() }),
             downtimePaused = prefs[downtimePausedKey] ?: false,
             bedtimeStart = prefs[bedtimeStartKey] ?: "21:30",
             bedtimeEnd = prefs[bedtimeEndKey] ?: "06:30",
@@ -200,10 +204,36 @@ class LocalPinStore(private val context: Context) {
         }
     }
 
+    suspend fun updateDailyChoresStore(
+        transform: (DailyChoresStore) -> DailyChoresStore
+    ): DailyChoresStore {
+        var result = DailyChoresStore()
+        context.safeNestDataStore.edit { prefs ->
+            val current = DailyChoresEngine.decodeStore(prefs[dailyChoresKey])
+            val updated = transform(current)
+            prefs[dailyChoresKey] = DailyChoresEngine.encodeStore(updated)
+            result = updated
+        }
+        return result
+    }
+
     suspend fun saveParentRequestsStore(store: ParentRequestStore) {
         context.safeNestDataStore.edit { prefs ->
             prefs[parentRequestsKey] = ParentRequestEngine.encodeStore(store)
         }
+    }
+
+    suspend fun updateParentRequestsStore(
+        transform: (ParentRequestStore) -> ParentRequestStore
+    ): ParentRequestStore {
+        var result = ParentRequestStore()
+        context.safeNestDataStore.edit { prefs ->
+            val current = ParentRequestEngine.decodeStore(prefs[parentRequestsKey])
+            val updated = transform(current)
+            prefs[parentRequestsKey] = ParentRequestEngine.encodeStore(updated)
+            result = updated
+        }
+        return result
     }
 
     suspend fun setWeeklySummaryNotifyEnabled(enabled: Boolean) {
@@ -221,7 +251,16 @@ class LocalPinStore(private val context: Context) {
 
     suspend fun recordAutoAppliedScheduleKey(key: String) {
         if (key.isBlank()) return
+        val dateSuffix = key.substringAfterLast('_', "")
+        val hasDateSuffix = Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(dateSuffix)
         context.safeNestDataStore.edit { prefs ->
+            val existing = prefs[autoAppliedScheduleKeysKey] ?: emptySet()
+            val kept = if (hasDateSuffix) {
+                existing.filter { it.endsWith("_$dateSuffix") }.toSet()
+            } else {
+                existing
+            }
+            prefs[autoAppliedScheduleKeysKey] = kept + key
             prefs[lastAutoAppliedScheduleKey] = key
         }
     }
@@ -292,6 +331,15 @@ class LocalPinStore(private val context: Context) {
         }
     }
 
+    suspend fun clearActiveChildRules() {
+        context.safeNestDataStore.edit { prefs ->
+            prefs[downtimePausedKey] = false
+            prefs.remove(blockedAppPackagesKey)
+            prefs.remove(activeChildIdKey)
+            prefs.remove(activeChildNameKey)
+        }
+    }
+
     suspend fun clearSessionState() {
         context.safeNestDataStore.edit { prefs ->
             prefs.remove(pinHashKey)
@@ -307,6 +355,7 @@ class LocalPinStore(private val context: Context) {
             prefs.remove(activeChildNameKey)
             prefs.remove(weeklySummaryLastSentWeekKey)
             prefs.remove(lastAutoAppliedScheduleKey)
+            prefs.remove(autoAppliedScheduleKeysKey)
             prefs.remove(downtimePausedKey)
             prefs.remove(bedtimeStartKey)
             prefs.remove(bedtimeEndKey)

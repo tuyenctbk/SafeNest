@@ -31,6 +31,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Check
@@ -40,10 +42,8 @@ import androidx.compose.material.icons.filled.DinnerDining
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.HourglassTop
 import androidx.compose.material.icons.filled.LocalFireDepartment
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Undo
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
@@ -90,7 +90,7 @@ import com.example.ui.theme.StatusSafeGreen
 import com.example.ui.theme.StatusWarnAmber
 
 fun choreIconVector(iconKey: ChoreIconKey): ImageVector = when (iconKey) {
-    ChoreIconKey.BOOK -> Icons.Filled.MenuBook
+    ChoreIconKey.BOOK -> Icons.AutoMirrored.Filled.MenuBook
     ChoreIconKey.HOME -> Icons.Filled.Home
     ChoreIconKey.SCHOOL -> Icons.Filled.School
     ChoreIconKey.DINING -> Icons.Filled.DinnerDining
@@ -496,7 +496,7 @@ private fun DashboardChoreRow(
                         modifier = Modifier.testTag("chore_send_back_${chore.id}")
                     ) {
                         Icon(
-                            imageVector = Icons.Filled.Undo,
+                            imageVector = Icons.AutoMirrored.Filled.Undo,
                             contentDescription = stringResource(R.string.chores_action_send_back),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(18.dp)

@@ -2,4 +2,9 @@
 /release
 *.apk
 *.aab
+*.idsig
+*.jks
+*.keystore
+local.properties
 google-services.json
+.DS_Store

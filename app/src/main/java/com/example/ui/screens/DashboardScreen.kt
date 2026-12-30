@@ -154,6 +154,7 @@ fun DashboardScreen(
     onOpenAddChild: () -> Unit,
     onEditChild: (ChildProfile) -> Unit = {},
     onTogglePause: (ChildProfile) -> Unit,
+    onResumePause: (ChildProfile) -> Unit = { onTogglePause(it) },
     onToggleVpnRequest: (Boolean) -> Unit = {},
     onRequestUsageAccess: () -> Unit = {},
     onRequestNotificationAccess: () -> Unit = {},
@@ -343,9 +344,7 @@ fun DashboardScreen(
                         downtimeStatus = downtimeStatus,
                         vpnRunning = deviceHealth.vpnRunning,
                         onResumePause = {
-                            if (activeChild.downtimePaused) {
-                                onTogglePause(activeChild)
-                            }
+                            onResumePause(activeChild)
                         },
                         onOpenBedtimeControls = onOpenBedtimeControls,
                         onOpenAllowlist = onOpenDnsAllowlist,

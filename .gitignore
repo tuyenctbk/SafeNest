@@ -6,6 +6,8 @@ build/
 
 # Local configuration & secrets (NEVER commit)
 local.properties
+key.properties
+signing.properties
 .env
 .env.*
 !.env.example
@@ -14,6 +16,7 @@ local.properties
 *.p12
 *.pfx
 *.pem
+*.pk8
 google-services.json
 
 # Built Android artifacts
@@ -22,6 +25,7 @@ google-services.json
 *.aab
 *.dex
 *.class
+*.idsig
 
 # Android Studio / IntelliJ IDE files
 *.iml
@@ -44,4 +48,8 @@ hs_err_pid*
 replay_pid*
 *.hprof
 .DS_Store
+._*
 Thumbs.db
+*.swp
+*.swo
+*~

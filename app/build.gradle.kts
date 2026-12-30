@@ -32,17 +32,17 @@ android {
 
   signingConfigs {
     create("release") {
-      val storeFilePath = localProperties.getProperty("RELEASE_STORE_FILE")
-        ?: System.getenv("KEYSTORE_PATH")
+      val storeFilePath = localProperties.getProperty("RELEASE_STORE_FILE")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
         ?: "common_release_key.jks"
       storeFile = rootProject.file(storeFilePath)
-      storePassword = localProperties.getProperty("RELEASE_STORE_PASSWORD")
-        ?: System.getenv("STORE_PASSWORD")
-      keyAlias = localProperties.getProperty("RELEASE_KEY_ALIAS")
-        ?: System.getenv("KEY_ALIAS")
+      storePassword = localProperties.getProperty("RELEASE_STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("STORE_PASSWORD")?.takeIf { it.isNotBlank() }
+      keyAlias = localProperties.getProperty("RELEASE_KEY_ALIAS")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("KEY_ALIAS")?.takeIf { it.isNotBlank() }
         ?: "dpad_hero_alias"
-      keyPassword = localProperties.getProperty("RELEASE_KEY_PASSWORD")
-        ?: System.getenv("KEY_PASSWORD")
+      keyPassword = localProperties.getProperty("RELEASE_KEY_PASSWORD")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("KEY_PASSWORD")?.takeIf { it.isNotBlank() }
     }
     create("debugConfig") {
       val projectDebugKeystore = rootProject.file("debug.keystore")

@@ -838,6 +838,9 @@ private fun SafeNestMainShell(
                                                 !child.downtimePaused
                                             )
                                         },
+                                        onResumePause = { child ->
+                                            viewModel.resumeManualPause(child)
+                                        },
                                         onToggleVpnRequest = { enable ->
                                             if (enable) {
                                                 pendingDisclosure = DisclosureType.VPN
@@ -893,7 +896,7 @@ private fun SafeNestMainShell(
                                             }
                                         },
                                         onResumePause = {
-                                            activeChild?.let { viewModel.updateRuleField(it, "downtimePaused", false) }
+                                            viewModel.resumeManualPause(activeChild)
                                         },
                                         onDisableBedtimeEnforcement = {
                                             viewModel.setBedtimeEnforcementEnabled(false)
