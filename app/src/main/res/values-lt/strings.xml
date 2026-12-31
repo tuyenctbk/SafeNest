@@ -1132,4 +1132,16 @@
     <string name="child_guard_bedtime_title">Miego užraktas aktyvus</string>
     <string name="child_guard_bedtime_body">Laikas ilsėtis, %1$s. Internetas užrakintas iki %2$s.</string>
     <string name="child_guard_allowlist_open_note">%1$d visada leidžiama mokymosi svetainė lieka atvira.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Galimas naujinimas</string>
+    <string name="in_app_update_available_desc">„Google Play“ paruošta naujesnė versija.</string>
+    <string name="in_app_update_btn_update">Atnaujinti dabar</string>
+    <string name="in_app_update_downloading">Atsisiunčiamas naujinimas…</string>
+    <string name="in_app_update_downloading_progress">Atsisiunčiamas naujinimas (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Naujinimas paruoštas įdiegti</string>
+    <string name="in_app_update_ready_desc">Iš naujo paleiskite programą, kad užbaigtumėte atnaujinimą.</string>
+    <string name="in_app_update_btn_restart">Paleisti iš naujo</string>
+    <string name="in_app_update_btn_dismiss">Uždaryti</string>
+    <string name="in_app_update_installing">Diegiamas naujinimas…</string>
 </resources>

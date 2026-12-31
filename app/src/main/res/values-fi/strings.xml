@@ -1132,4 +1132,16 @@
     <string name="child_guard_bedtime_title">Nukkuma-ajan lukitus päällä</string>
     <string name="child_guard_bedtime_body">Aika levätä, %1$s. Internet on lukittu klo %2$s asti.</string>
     <string name="child_guard_allowlist_open_note">%1$d sallittu koulusivusto pysyy auki.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Päivitys saatavilla</string>
+    <string name="in_app_update_available_desc">Uudempi versio on saatavilla Google Play -kaupassa.</string>
+    <string name="in_app_update_btn_update">Päivitä nyt</string>
+    <string name="in_app_update_downloading">Ladataan päivitystä…</string>
+    <string name="in_app_update_downloading_progress">Ladataan päivitystä (%1$d %%)…</string>
+    <string name="in_app_update_ready_title">Päivitys valmis asennettavaksi</string>
+    <string name="in_app_update_ready_desc">Viimeistele päivitys käynnistämällä sovellus uudelleen.</string>
+    <string name="in_app_update_btn_restart">Käynnistä uudelleen</string>
+    <string name="in_app_update_btn_dismiss">Sulje</string>
+    <string name="in_app_update_installing">Asennetaan päivitystä…</string>
 </resources>

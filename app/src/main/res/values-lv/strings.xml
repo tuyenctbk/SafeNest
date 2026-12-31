@@ -1132,4 +1132,16 @@
     <string name="child_guard_bedtime_title">Nakts bloķēšana aktīva</string>
     <string name="child_guard_bedtime_body">Laiks atpūsties, %1$s. Internets bloķēts līdz %2$s.</string>
     <string name="child_guard_allowlist_open_note">%1$d mācību vietne(s) sarakstā paliek atvērta(s).</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Pieejams atjauninājums</string>
+    <string name="in_app_update_available_desc">Google Play ir pieejama jaunāka versija.</string>
+    <string name="in_app_update_btn_update">Atjaunināt tūlīt</string>
+    <string name="in_app_update_downloading">Lejupielādē atjauninājumu…</string>
+    <string name="in_app_update_downloading_progress">Lejupielādē atjauninājumu (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Atjauninājums ir gatavs instalēšanai</string>
+    <string name="in_app_update_ready_desc">Restartējiet lietotni, lai pabeigtu atjaunināšanu.</string>
+    <string name="in_app_update_btn_restart">Restartēt</string>
+    <string name="in_app_update_btn_dismiss">Aizvērt</string>
+    <string name="in_app_update_installing">Instalē atjauninājumu…</string>
 </resources>

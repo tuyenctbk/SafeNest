@@ -1129,4 +1129,16 @@
     <string name="child_guard_bedtime_title">Ora di dormire attiva</string>
     <string name="child_guard_bedtime_body">Ora di riposare, %1$s. Internet bloccato fino alle %2$s.</string>
     <string name="child_guard_allowlist_open_note">%1$d sito/i scolastico/i consentito/i resta aperto.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Aggiornamento disponibile</string>
+    <string name="in_app_update_available_desc">Una nuova versione è disponibile su Google Play.</string>
+    <string name="in_app_update_btn_update">Aggiorna ora</string>
+    <string name="in_app_update_downloading">Download dell\'aggiornamento…</string>
+    <string name="in_app_update_downloading_progress">Download dell\'aggiornamento (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Aggiornamento pronto per l\'installazione</string>
+    <string name="in_app_update_ready_desc">Riavvia l\'app per completare l\'aggiornamento.</string>
+    <string name="in_app_update_btn_restart">Riavvia</string>
+    <string name="in_app_update_btn_dismiss">Chiudi</string>
+    <string name="in_app_update_installing">Installazione aggiornamento…</string>
 </resources>

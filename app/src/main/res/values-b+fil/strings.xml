@@ -1132,4 +1132,16 @@
     <string name="child_guard_bedtime_title">Aktibo ang Lock sa Pagtulog</string>
     <string name="child_guard_bedtime_body">Oras na para magpahinga, %1$s. Naka-lock ang internet hanggang %2$s.</string>
     <string name="child_guard_allowlist_open_note">%1$d Laging-Pinapayagang site sa pag-aaral ang nananatiling bukas.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">May Available na Update</string>
+    <string name="in_app_update_available_desc">May mas bagong bersyon na handa na sa Google Play.</string>
+    <string name="in_app_update_btn_update">I-update Ngayon</string>
+    <string name="in_app_update_downloading">Dina-download ang update…</string>
+    <string name="in_app_update_downloading_progress">Dina-download ang update (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Handa nang I-install ang Update</string>
+    <string name="in_app_update_ready_desc">I-restart ang app para makumpleto ang update.</string>
+    <string name="in_app_update_btn_restart">I-restart</string>
+    <string name="in_app_update_btn_dismiss">Isara</string>
+    <string name="in_app_update_installing">Ini-install ang update…</string>
 </resources>

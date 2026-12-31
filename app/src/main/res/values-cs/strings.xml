@@ -1132,4 +1132,16 @@
     <string name="child_guard_bedtime_title">Noční zámek aktivní</string>
     <string name="child_guard_bedtime_body">Čas jít spát, %1$s. Internet je zamčen do %2$s.</string>
     <string name="child_guard_allowlist_open_note">%1$d povolený školní web zůstává otevřen.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Je dostupná aktualizace</string>
+    <string name="in_app_update_available_desc">Na Google Play je připravena novější verze.</string>
+    <string name="in_app_update_btn_update">Aktualizovat</string>
+    <string name="in_app_update_downloading">Stahování aktualizace…</string>
+    <string name="in_app_update_downloading_progress">Stahování aktualizace (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Aktualizace je připravena k instalaci</string>
+    <string name="in_app_update_ready_desc">Restartujte aplikaci pro dokončení aktualizace.</string>
+    <string name="in_app_update_btn_restart">Restartovat</string>
+    <string name="in_app_update_btn_dismiss">Zavřít</string>
+    <string name="in_app_update_installing">Instalace aktualizace…</string>
 </resources>

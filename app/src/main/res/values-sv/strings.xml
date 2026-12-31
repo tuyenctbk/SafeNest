@@ -1132,4 +1132,16 @@
     <string name="child_guard_bedtime_title">Läggdagslås aktivt</string>
     <string name="child_guard_bedtime_body">Dags att vila, %1$s. Internet är låst till %2$s.</string>
     <string name="child_guard_allowlist_open_note">%1$d tillåten skolwebbplats förblir öppen.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Uppdatering tillgänglig</string>
+    <string name="in_app_update_available_desc">En nyare version finns tillgänglig på Google Play.</string>
+    <string name="in_app_update_btn_update">Uppdatera nu</string>
+    <string name="in_app_update_downloading">Laddar ner uppdatering…</string>
+    <string name="in_app_update_downloading_progress">Laddar ner uppdatering (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Uppdatering redo att installeras</string>
+    <string name="in_app_update_ready_desc">Starta om appen för att slutföra uppdateringen.</string>
+    <string name="in_app_update_btn_restart">Starta om</string>
+    <string name="in_app_update_btn_dismiss">Avfärda</string>
+    <string name="in_app_update_installing">Installerar uppdatering…</string>
 </resources>

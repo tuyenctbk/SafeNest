@@ -1132,4 +1132,16 @@
     <string name="child_guard_bedtime_title">נעילת שעת שינה פעילה</string>
     <string name="child_guard_bedtime_body">הגיע הזמן לנוח, %1$s. האינטרנט נעול עד %2$s.</string>
     <string name="child_guard_allowlist_open_note">%1$d אתרי לימוד מותרים תמיד נשארים פתוחים.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">עדכון זמין</string>
+    <string name="in_app_update_available_desc">גרסה חדשה יותר זמינה ב-Google Play.</string>
+    <string name="in_app_update_btn_update">עדכן כעת</string>
+    <string name="in_app_update_downloading">מוריד עדכון…</string>
+    <string name="in_app_update_downloading_progress">מוריד עדכון (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">העדכון מוכן להתקנה</string>
+    <string name="in_app_update_ready_desc">הפעל מחדש את האפליקציה כדי להשלים את העדכון.</string>
+    <string name="in_app_update_btn_restart">הפעל מחדש</string>
+    <string name="in_app_update_btn_dismiss">סגור</string>
+    <string name="in_app_update_installing">מתקין עדכון…</string>
 </resources>

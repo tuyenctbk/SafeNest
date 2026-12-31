@@ -1,5 +1,8 @@
 package com.example
 
+import com.example.update.InAppUpdateController
+import com.example.update.InAppUpdateHost
+
 import android.Manifest
 import android.app.Activity
 import android.content.Intent
@@ -153,17 +156,33 @@ import com.example.ui.theme.StatusSafeGreen
 import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
     private val openWeeklySummarySignal = kotlinx.coroutines.flow.MutableStateFlow(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         handleNotificationIntent(intent)
         enableEdgeToEdge()
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             SafeNestTheme {
                 AppContent(
                     openWeeklySummarySignal = openWeeklySummarySignal
                 )
+            }
+        
             }
         }
     }
@@ -179,6 +198,26 @@ class MainActivity : ComponentActivity() {
             openWeeklySummarySignal.value += 1
             intent.removeExtra(WeeklySummaryNotifier.EXTRA_OPEN_DEST)
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
+    }
+
+    override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
+        super.onDestroy()
     }
 }
 

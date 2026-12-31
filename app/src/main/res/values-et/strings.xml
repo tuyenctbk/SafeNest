@@ -1132,4 +1132,16 @@
     <string name="child_guard_bedtime_title">Uneaja lukk aktiivne</string>
     <string name="child_guard_bedtime_body">Aeg puhata, %1$s. Internet on lukus kuni %2$s.</string>
     <string name="child_guard_allowlist_open_note">%1$d alati lubatud õppesait jääb avatuks.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Uuendus on saadaval</string>
+    <string name="in_app_update_available_desc">Uuem versioon on Google Plays saadaval.</string>
+    <string name="in_app_update_btn_update">Uuenda kohe</string>
+    <string name="in_app_update_downloading">Uuenduse allalaadimine…</string>
+    <string name="in_app_update_downloading_progress">Uuenduse allalaadimine (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Uuendus on installimiseks valmis</string>
+    <string name="in_app_update_ready_desc">Uuenduse lõpuleviimiseks taaskäivita rakendus.</string>
+    <string name="in_app_update_btn_restart">Taaskäivita</string>
+    <string name="in_app_update_btn_dismiss">Sulge</string>
+    <string name="in_app_update_installing">Uuenduse installimine…</string>
 </resources>

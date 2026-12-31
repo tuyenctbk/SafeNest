@@ -1128,4 +1128,16 @@
     <string name="child_guard_bedtime_title">Kunci Waktu Tidur Aktif</string>
     <string name="child_guard_bedtime_body">Masa untuk berehat, %1$s. Internet dikunci hingga %2$s.</string>
     <string name="child_guard_allowlist_open_note">%1$d laman belajar dibenarkan kekal dibuka.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Kemas Kini Tersedia</string>
+    <string name="in_app_update_available_desc">Versi lebih baharu telah sedia di Google Play.</string>
+    <string name="in_app_update_btn_update">Kemas Kini Sekarang</string>
+    <string name="in_app_update_downloading">Memuat turun kemas kini…</string>
+    <string name="in_app_update_downloading_progress">Memuat turun kemas kini (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Kemas Kini Sedia Dipasang</string>
+    <string name="in_app_update_ready_desc">Mulakan semula aplikasi untuk melengkapkan kemas kini.</string>
+    <string name="in_app_update_btn_restart">Mulakan Semula</string>
+    <string name="in_app_update_btn_dismiss">Tutup</string>
+    <string name="in_app_update_installing">Memasang kemas kini…</string>
 </resources>

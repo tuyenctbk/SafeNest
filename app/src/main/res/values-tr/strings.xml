@@ -1128,4 +1128,16 @@
     <string name="child_guard_bedtime_title">Uyku Kilidi Etkin</string>
     <string name="child_guard_bedtime_body">Dinlenme zamanı, %1$s. İnternet %2$s saatine kadar kilitli.</string>
     <string name="child_guard_allowlist_open_note">%1$d izinli okul sitesi açık kalır.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Güncelleme Mevcut</string>
+    <string name="in_app_update_available_desc">Daha yeni bir sürüm Google Play\'de hazır.</string>
+    <string name="in_app_update_btn_update">Şimdi Güncelle</string>
+    <string name="in_app_update_downloading">Güncelleme indiriliyor…</string>
+    <string name="in_app_update_downloading_progress">Güncelleme indiriliyor (%%%1$d)…</string>
+    <string name="in_app_update_ready_title">Güncelleme Yüklemeye Hazır</string>
+    <string name="in_app_update_ready_desc">Güncellemeyi tamamlamak için uygulamayı yeniden başlatın.</string>
+    <string name="in_app_update_btn_restart">Yeniden Başlat</string>
+    <string name="in_app_update_btn_dismiss">Kapat</string>
+    <string name="in_app_update_installing">Güncelleme yükleniyor…</string>
 </resources>
