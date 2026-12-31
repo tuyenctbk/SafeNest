@@ -1157,4 +1157,21 @@
     <string name="in_app_share_banner_desc">Padėkite kitiems atrasti šią programą „Google Play“.</string>
     <string name="in_app_share_banner_btn_share">Bendrinti</string>
     <string name="in_app_share_banner_btn_not_now">Ne dabar</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Arbatpinigių indelis</string>
+    <string name="tip_jar_header">Išlaikykite %1$s nemokamą ir be skelbimų</string>
+    <string name="tip_jar_subtitle">Ši programa visiškai nemokama ir be skelbimų. Arbatpinigiai yra 100%% savanoriški, saugiai apdorojami per „Google Play“ ir neatrakina papildomų funkcijų.</string>
+    <string name="tip_jar_tier_small_title">Kavos arbatpinigiai</string>
+    <string name="tip_jar_tier_small_desc">Trumpas ačiū</string>
+    <string name="tip_jar_tier_medium_title">Pietų arbatpinigiai</string>
+    <string name="tip_jar_tier_medium_desc">Padeda tęsti atnaujinimus</string>
+    <string name="tip_jar_tier_large_title">Rėmėjo arbatpinigiai</string>
+    <string name="tip_jar_tier_large_desc">Skatina naujas funkcijas be skelbimų</string>
+    <string name="tip_jar_btn_tip">Palikti arbatpinigių</string>
+    <string name="tip_jar_btn_not_now">Ne dabar</string>
+    <string name="tip_jar_btn_dont_ask">Daugiau neklausti</string>
+    <string name="tip_jar_thank_you_title">Ačiū!</string>
+    <string name="tip_jar_thank_you_desc">Jūsų parama padeda išlaikyti %1$s nemokamą ir be skelbimų.</string>
+    <string name="tip_jar_error_unavailable">„Google Play Billing“ šiuo metu nepasiekiama. Bandykite vėliau.</string>
 </resources>

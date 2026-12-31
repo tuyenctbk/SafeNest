@@ -1157,4 +1157,21 @@
     <string name="in_app_share_banner_desc">עזור לאחרים לגלות את האפליקציה ב-Google Play.</string>
     <string name="in_app_share_banner_btn_share">שתף</string>
     <string name="in_app_share_banner_btn_not_now">לא עכשיו</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">צנצנת טיפים</string>
+    <string name="tip_jar_header">שמרו על %1$s חינם וללא פרסומות</string>
+    <string name="tip_jar_subtitle">אפליקציה זו חינמית לחלוטין וללא פרסומות. טיפים הם 100%% לבחירה, מעובדים בבטחה דרך Google Play ואינם פותחים תכונות נוספות.</string>
+    <string name="tip_jar_tier_small_title">טיפ לקפה</string>
+    <string name="tip_jar_tier_small_desc">תודה מהירה</string>
+    <string name="tip_jar_tier_medium_title">טיפ לארוחה</string>
+    <string name="tip_jar_tier_medium_desc">עוזר להמשיך לעדכן</string>
+    <string name="tip_jar_tier_large_title">טיפ לתמיכה</string>
+    <string name="tip_jar_tier_large_desc">תומך בתכונות חדשות ללא פרסומות</string>
+    <string name="tip_jar_btn_tip">השאירו טיפ</string>
+    <string name="tip_jar_btn_not_now">לא עכשיו</string>
+    <string name="tip_jar_btn_dont_ask">אל תשאלו שוב</string>
+    <string name="tip_jar_thank_you_title">תודה רבה!</string>
+    <string name="tip_jar_thank_you_desc">התמיכה שלך עוזרת לשמור על %1$s חינם וללא פרסומות.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing אינו זמין כרגע. נסו שוב מאוחר יותר.</string>
 </resources>

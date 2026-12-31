@@ -1157,4 +1157,21 @@
     <string name="in_app_share_banner_desc">Palīdziet citiem atrast šo lietotni Google Play.</string>
     <string name="in_app_share_banner_btn_share">Kopīgot</string>
     <string name="in_app_share_banner_btn_not_now">Ne tagad</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Dzeramnaudas burka</string>
+    <string name="tip_jar_header">Saglabājiet %1$s bez maksas un bez reklāmām</string>
+    <string name="tip_jar_subtitle">Šī lietotne ir pilnīgi bez maksas un bez reklāmām. Dzeramnauda ir 100%% brīvprātīga, droši apstrādāta caur Google Play un neatbloķē papildu funkcijas.</string>
+    <string name="tip_jar_tier_small_title">Kafijas dzeramnauda</string>
+    <string name="tip_jar_tier_small_desc">Ātrs paldies</string>
+    <string name="tip_jar_tier_medium_title">Pusdienu dzeramnauda</string>
+    <string name="tip_jar_tier_medium_desc">Atbalsta atjauninājumus</string>
+    <string name="tip_jar_tier_large_title">Atbalstītāja dzeramnauda</string>
+    <string name="tip_jar_tier_large_desc">Veicina jaunas funkcijas bez reklāmām</string>
+    <string name="tip_jar_btn_tip">Atstāt dzeramnaudu</string>
+    <string name="tip_jar_btn_not_now">Ne tagad</string>
+    <string name="tip_jar_btn_dont_ask">Vairs nejautāt</string>
+    <string name="tip_jar_thank_you_title">Paldies!</string>
+    <string name="tip_jar_thank_you_desc">Jūsu atbalsts palīdz saglabāt %1$s bez maksas un bez reklāmām.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing pašlaik nav pieejams. Mēģiniet vēlāk.</string>
 </resources>

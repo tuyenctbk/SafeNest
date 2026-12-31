@@ -1153,4 +1153,21 @@
     <string name="in_app_share_banner_desc">Допоможіть іншим відкрити цей застосунок у Google Play.</string>
     <string name="in_app_share_banner_btn_share">Поділитися</string>
     <string name="in_app_share_banner_btn_not_now">Не зараз</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Скарбничка підтримки</string>
+    <string name="tip_jar_header">Зберігайте %1$s безкоштовним і без реклами</string>
+    <string name="tip_jar_subtitle">Цей застосунок повністю безкоштовний і без реклами. Чайові на 100%% добровільні, безпечно обробляються через Google Play і не відкривають додаткових функцій.</string>
+    <string name="tip_jar_tier_small_title">Кава</string>
+    <string name="tip_jar_tier_small_desc">Швидке дякую</string>
+    <string name="tip_jar_tier_medium_title">Обід</string>
+    <string name="tip_jar_tier_medium_desc">Допомагає випускати оновлення</string>
+    <string name="tip_jar_tier_large_title">Підтримка проєкту</string>
+    <string name="tip_jar_tier_large_desc">Нові функції без реклами</string>
+    <string name="tip_jar_btn_tip">Підтримати</string>
+    <string name="tip_jar_btn_not_now">Не зараз</string>
+    <string name="tip_jar_btn_dont_ask">Більше не питати</string>
+    <string name="tip_jar_thank_you_title">Дякуємо!</string>
+    <string name="tip_jar_thank_you_desc">Ваша підтримка допомагає зберігати %1$s безкоштовним і без реклами.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing зараз недоступний. Спробуйте пізніше.</string>
 </resources>

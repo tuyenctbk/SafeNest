@@ -1157,4 +1157,21 @@
     <string name="in_app_share_banner_desc">Auta muita löytämään tämä sovellus Google Playsta.</string>
     <string name="in_app_share_banner_btn_share">Jaa</string>
     <string name="in_app_share_banner_btn_not_now">Ei nyt</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Tippikulho</string>
+    <string name="tip_jar_header">Pidä %1$s ilmaisena ja mainoksettomana</string>
+    <string name="tip_jar_subtitle">Tämä sovellus on täysin ilmainen ja mainokseton. Tipit ovat 100 %% vapaaehtoisia, käsitellään turvallisesti Google Playn kautta eivätkä avaa lisäominaisuuksia.</string>
+    <string name="tip_jar_tier_small_title">Kahvitippi</string>
+    <string name="tip_jar_tier_small_desc">Nopea kiitos</string>
+    <string name="tip_jar_tier_medium_title">Lounastippi</string>
+    <string name="tip_jar_tier_medium_desc">Pitää päivitykset käynnissä</string>
+    <string name="tip_jar_tier_large_title">Tukijatippi</string>
+    <string name="tip_jar_tier_large_desc">Tukee uusia ominaisuuksia mainoksetta</string>
+    <string name="tip_jar_btn_tip">Anna tippi</string>
+    <string name="tip_jar_btn_not_now">Ei nyt</string>
+    <string name="tip_jar_btn_dont_ask">Älä kysy uudelleen</string>
+    <string name="tip_jar_thank_you_title">Kiitos!</string>
+    <string name="tip_jar_thank_you_desc">Tukesi auttaa pitämään %1$s ilmaisena ja mainoksettomana.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing ei ole juuri nyt saatavilla. Yritä myöhemmin uudelleen.</string>
 </resources>

@@ -1157,4 +1157,21 @@
     <string name="in_app_share_banner_desc">Hjälp andra att upptäcka denna app på Google Play.</string>
     <string name="in_app_share_banner_btn_share">Dela</string>
     <string name="in_app_share_banner_btn_not_now">Inte nu</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Dricksburk</string>
+    <string name="tip_jar_header">Håll %1$s gratis och reklamfri</string>
+    <string name="tip_jar_subtitle">Denna app är helt gratis och reklamfri. Dricks är 100%% frivillig, behandlas säkert via Google Play och låser inte upp några extra funktioner.</string>
+    <string name="tip_jar_tier_small_title">Kaffedricks</string>
+    <string name="tip_jar_tier_small_desc">Ett snabbt tack</string>
+    <string name="tip_jar_tier_medium_title">Lunchdricks</string>
+    <string name="tip_jar_tier_medium_desc">Håller uppdateringar igång</string>
+    <string name="tip_jar_tier_large_title">Stöddricks</string>
+    <string name="tip_jar_tier_large_desc">Stöder nya funktioner utan reklam</string>
+    <string name="tip_jar_btn_tip">Ge dricks</string>
+    <string name="tip_jar_btn_not_now">Inte nu</string>
+    <string name="tip_jar_btn_dont_ask">Fråga inte igen</string>
+    <string name="tip_jar_thank_you_title">Tack!</string>
+    <string name="tip_jar_thank_you_desc">Ditt stöd hjälper till att hålla %1$s gratis och reklamfri.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing är inte tillgängligt just nu. Försök igen senare.</string>
 </resources>

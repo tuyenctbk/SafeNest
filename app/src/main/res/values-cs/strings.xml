@@ -1157,4 +1157,21 @@
     <string name="in_app_share_banner_desc">Pomozte ostatním objevit tuto aplikaci na Google Play.</string>
     <string name="in_app_share_banner_btn_share">Sdílet</string>
     <string name="in_app_share_banner_btn_not_now">Teď ne</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Dýško</string>
+    <string name="tip_jar_header">Udržte %1$s zdarma a bez reklam</string>
+    <string name="tip_jar_subtitle">Tato aplikace je zcela zdarma a bez reklam. Příspěvky jsou 100%% dobrovolné, bezpečně zpracované přes Google Play a neodemknou žádné funkce navíc.</string>
+    <string name="tip_jar_tier_small_title">Na kávu</string>
+    <string name="tip_jar_tier_small_desc">Rychlé poděkování</string>
+    <string name="tip_jar_tier_medium_title">Na oběd</string>
+    <string name="tip_jar_tier_medium_desc">Podporuje další aktualizace</string>
+    <string name="tip_jar_tier_large_title">Velká podpora</string>
+    <string name="tip_jar_tier_large_desc">Pomáhá novým funkcím bez reklam</string>
+    <string name="tip_jar_btn_tip">Přispět</string>
+    <string name="tip_jar_btn_not_now">Teď ne</string>
+    <string name="tip_jar_btn_dont_ask">Znovu se neptat</string>
+    <string name="tip_jar_thank_you_title">Děkujeme!</string>
+    <string name="tip_jar_thank_you_desc">Vaše podpora pomáhá udržet %1$s zdarma a bez reklam.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing je momentálně nedostupný. Zkuste to prosím později.</string>
 </resources>

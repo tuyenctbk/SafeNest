@@ -1157,4 +1157,21 @@
     <string name="in_app_share_banner_desc">Tulungan ang iba na matuklasan ang app na ito sa Google Play.</string>
     <string name="in_app_share_banner_btn_share">Ibahagi</string>
     <string name="in_app_share_banner_btn_not_now">Hindi ngayon</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Tip Jar</string>
+    <string name="tip_jar_header">Panatilihing Libre at Walang Ad ang %1$s</string>
+    <string name="tip_jar_subtitle">Ang app na ito ay ganap na libre at walang ad. Ang mga tip ay 100%% opsyonal, ligtas na pinoproseso sa Google Play, at walang karagdagang feature na binubuksan.</string>
+    <string name="tip_jar_tier_small_title">Tip sa Kape</string>
+    <string name="tip_jar_tier_small_desc">Mabilis na pasasalamat</string>
+    <string name="tip_jar_tier_medium_title">Tip sa Tanghalian</string>
+    <string name="tip_jar_tier_medium_desc">Nagpapatuloy ng mga update</string>
+    <string name="tip_jar_tier_large_title">Tip ng Tagasuporta</string>
+    <string name="tip_jar_tier_large_desc">Para sa bagong feature at walang ad</string>
+    <string name="tip_jar_btn_tip">Magbigay ng Tip</string>
+    <string name="tip_jar_btn_not_now">Hindi ngayon</string>
+    <string name="tip_jar_btn_dont_ask">Huwag nang itanong</string>
+    <string name="tip_jar_thank_you_title">Salamat!</string>
+    <string name="tip_jar_thank_you_desc">Nakakatulong ang iyong suporta para manatiling libre at walang ad ang %1$s.</string>
+    <string name="tip_jar_error_unavailable">Hindi magagamit ang Google Play Billing ngayon. Subukan muli mamaya.</string>
 </resources>

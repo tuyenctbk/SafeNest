@@ -1157,4 +1157,21 @@
     <string name="in_app_share_banner_desc">Aita teistel seda rakendust Google Playst leida.</string>
     <string name="in_app_share_banner_btn_share">Jaga</string>
     <string name="in_app_share_banner_btn_not_now">Mitte praegu</string>
+
+    <!-- Google Play Billing Tip Jar -->
+    <string name="tip_jar_title">Jootrahapurk</string>
+    <string name="tip_jar_header">Hoia %1$s tasuta ja reklaamivaba</string>
+    <string name="tip_jar_subtitle">See rakendus on täiesti tasuta ja reklaamivaba. Jootraha on 100%% vabatahtlik, töödeldakse turvaliselt Google Play kaudu ega ava lisafunktsioone.</string>
+    <string name="tip_jar_tier_small_title">Kohvijootraha</string>
+    <string name="tip_jar_tier_small_desc">Kiire aitäh</string>
+    <string name="tip_jar_tier_medium_title">Lõunajootraha</string>
+    <string name="tip_jar_tier_medium_desc">Aitab uuendusi teha</string>
+    <string name="tip_jar_tier_large_title">Toetaja jootraha</string>
+    <string name="tip_jar_tier_large_desc">Toetab uusi funktsioone reklaamivabalt</string>
+    <string name="tip_jar_btn_tip">Jäta jootraha</string>
+    <string name="tip_jar_btn_not_now">Mitte praegu</string>
+    <string name="tip_jar_btn_dont_ask">Ära enam küsi</string>
+    <string name="tip_jar_thank_you_title">Aitäh!</string>
+    <string name="tip_jar_thank_you_desc">Sinu tugi aitab hoida %1$s tasuta ja reklaamivaba.</string>
+    <string name="tip_jar_error_unavailable">Google Play Billing pole praegu saadaval. Proovi hiljem uuesti.</string>
 </resources>
