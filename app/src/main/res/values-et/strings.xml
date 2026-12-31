@@ -1144,4 +1144,17 @@
     <string name="in_app_update_btn_restart">Taaskäivita</string>
     <string name="in_app_update_btn_dismiss">Sulge</string>
     <string name="in_app_update_installing">Uuenduse installimine…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Hinda seda rakendust</string>
+    <string name="in_app_rate_desc">Jäta Google Plays arvustus</string>
+    <string name="in_app_share_title">Jaga sõbraga</string>
+    <string name="in_app_share_desc">Soovita seda rakendust sõpradele ja perele</string>
+    <string name="in_app_share_chooser_title">Jaga rakendust kaudu</string>
+    <string name="in_app_share_message">Vaata rakendust %1$s! Laadi alla Google Playst: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nJagatud rakenduse %2$s kaudu: %3$s</string>
+    <string name="in_app_share_banner_title">Jaga sõbraga</string>
+    <string name="in_app_share_banner_desc">Aita teistel seda rakendust Google Playst leida.</string>
+    <string name="in_app_share_banner_btn_share">Jaga</string>
+    <string name="in_app_share_banner_btn_not_now">Mitte praegu</string>
 </resources>

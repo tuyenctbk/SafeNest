@@ -1144,4 +1144,17 @@
     <string name="in_app_update_btn_restart">Käynnistä uudelleen</string>
     <string name="in_app_update_btn_dismiss">Sulje</string>
     <string name="in_app_update_installing">Asennetaan päivitystä…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Arvostele sovellus</string>
+    <string name="in_app_rate_desc">Jätä arvostelu Google Playssa</string>
+    <string name="in_app_share_title">Jaa ystävälle</string>
+    <string name="in_app_share_desc">Suosittele tätä sovellusta ystäville ja perheelle</string>
+    <string name="in_app_share_chooser_title">Jaa sovellus</string>
+    <string name="in_app_share_message">Tutustu sovellukseen %1$s! Lataa Google Playsta: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nJaettu sovelluksella %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Jaa ystävälle</string>
+    <string name="in_app_share_banner_desc">Auta muita löytämään tämä sovellus Google Playsta.</string>
+    <string name="in_app_share_banner_btn_share">Jaa</string>
+    <string name="in_app_share_banner_btn_not_now">Ei nyt</string>
 </resources>

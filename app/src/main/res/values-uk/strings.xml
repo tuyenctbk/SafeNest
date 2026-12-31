@@ -1140,4 +1140,17 @@
     <string name="in_app_update_btn_restart">Перезапустити</string>
     <string name="in_app_update_btn_dismiss">Закрити</string>
     <string name="in_app_update_installing">Встановлення оновлення…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Оцінити цей застосунок</string>
+    <string name="in_app_rate_desc">Залиште відгук у Google Play</string>
+    <string name="in_app_share_title">Поділитися з другом</string>
+    <string name="in_app_share_desc">Порекомендуйте цей застосунок друзям і родині</string>
+    <string name="in_app_share_chooser_title">Поділитися застосунком через</string>
+    <string name="in_app_share_message">Спробуйте %1$s! Завантажте в Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nПоділилися через %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Поділитися з другом</string>
+    <string name="in_app_share_banner_desc">Допоможіть іншим відкрити цей застосунок у Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Поділитися</string>
+    <string name="in_app_share_banner_btn_not_now">Не зараз</string>
 </resources>

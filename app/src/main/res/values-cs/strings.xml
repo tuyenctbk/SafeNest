@@ -1144,4 +1144,17 @@
     <string name="in_app_update_btn_restart">Restartovat</string>
     <string name="in_app_update_btn_dismiss">Zavřít</string>
     <string name="in_app_update_installing">Instalace aktualizace…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Ohodnotit aplikaci</string>
+    <string name="in_app_rate_desc">Napsat recenzi na Google Play</string>
+    <string name="in_app_share_title">Sdílet s přítelem</string>
+    <string name="in_app_share_desc">Doporučit aplikaci přátelům a rodině</string>
+    <string name="in_app_share_chooser_title">Sdílet aplikaci přes</string>
+    <string name="in_app_share_message">Vyzkoušejte %1$s! Stáhněte si ji na Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nSdíleno přes %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Sdílet s přítelem</string>
+    <string name="in_app_share_banner_desc">Pomozte ostatním objevit tuto aplikaci na Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Sdílet</string>
+    <string name="in_app_share_banner_btn_not_now">Teď ne</string>
 </resources>

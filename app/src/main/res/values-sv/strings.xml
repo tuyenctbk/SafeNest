@@ -1144,4 +1144,17 @@
     <string name="in_app_update_btn_restart">Starta om</string>
     <string name="in_app_update_btn_dismiss">Avfärda</string>
     <string name="in_app_update_installing">Installerar uppdatering…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Betygsätt denna app</string>
+    <string name="in_app_rate_desc">Lämna en recension på Google Play</string>
+    <string name="in_app_share_title">Dela med en vän</string>
+    <string name="in_app_share_desc">Rekommendera denna app till vänner och familj</string>
+    <string name="in_app_share_chooser_title">Dela app via</string>
+    <string name="in_app_share_message">Kolla in %1$s! Ladda ner på Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nDelat via %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Dela med en vän</string>
+    <string name="in_app_share_banner_desc">Hjälp andra att upptäcka denna app på Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Dela</string>
+    <string name="in_app_share_banner_btn_not_now">Inte nu</string>
 </resources>

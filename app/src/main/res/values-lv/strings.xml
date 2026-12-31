@@ -1144,4 +1144,17 @@
     <string name="in_app_update_btn_restart">Restartēt</string>
     <string name="in_app_update_btn_dismiss">Aizvērt</string>
     <string name="in_app_update_installing">Instalē atjauninājumu…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Novērtējiet šo lietotni</string>
+    <string name="in_app_rate_desc">Atstājiet atsauksmi Google Play</string>
+    <string name="in_app_share_title">Kopīgot ar draugu</string>
+    <string name="in_app_share_desc">Iesakiet šo lietotni draugiem un ģimenei</string>
+    <string name="in_app_share_chooser_title">Kopīgot lietotni, izmantojot</string>
+    <string name="in_app_share_message">Apskatiet %1$s! Lejupielādējiet Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nKopīgots ar %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Kopīgot ar draugu</string>
+    <string name="in_app_share_banner_desc">Palīdziet citiem atrast šo lietotni Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Kopīgot</string>
+    <string name="in_app_share_banner_btn_not_now">Ne tagad</string>
 </resources>

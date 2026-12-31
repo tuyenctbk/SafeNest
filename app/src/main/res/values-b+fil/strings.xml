@@ -1144,4 +1144,17 @@
     <string name="in_app_update_btn_restart">I-restart</string>
     <string name="in_app_update_btn_dismiss">Isara</string>
     <string name="in_app_update_installing">Ini-install ang update…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">I-rate ang app na ito</string>
+    <string name="in_app_rate_desc">Mag-iwan ng review sa Google Play</string>
+    <string name="in_app_share_title">Ibahagi sa kaibigan</string>
+    <string name="in_app_share_desc">Irekomenda ang app na ito sa mga kaibigan at pamilya</string>
+    <string name="in_app_share_chooser_title">Ibahagi ang app gamit ang</string>
+    <string name="in_app_share_message">Subukan ang %1$s! I-download sa Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nIbinahagi gamit ang %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Ibahagi sa kaibigan</string>
+    <string name="in_app_share_banner_desc">Tulungan ang iba na matuklasan ang app na ito sa Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Ibahagi</string>
+    <string name="in_app_share_banner_btn_not_now">Hindi ngayon</string>
 </resources>

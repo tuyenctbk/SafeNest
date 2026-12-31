@@ -1144,4 +1144,17 @@
     <string name="in_app_update_btn_restart">הפעל מחדש</string>
     <string name="in_app_update_btn_dismiss">סגור</string>
     <string name="in_app_update_installing">מתקין עדכון…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">דרג את האפליקציה</string>
+    <string name="in_app_rate_desc">השאר ביקורת ב-Google Play</string>
+    <string name="in_app_share_title">שתף עם חבר</string>
+    <string name="in_app_share_desc">המלץ על האפליקציה לחברים ולמשפחה</string>
+    <string name="in_app_share_chooser_title">שתף אפליקציה באמצעות</string>
+    <string name="in_app_share_message">בדוק את %1$s! הורד מ-Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nשותף באמצעות %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">שתף עם חבר</string>
+    <string name="in_app_share_banner_desc">עזור לאחרים לגלות את האפליקציה ב-Google Play.</string>
+    <string name="in_app_share_banner_btn_share">שתף</string>
+    <string name="in_app_share_banner_btn_not_now">לא עכשיו</string>
 </resources>

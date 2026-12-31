@@ -1144,4 +1144,17 @@
     <string name="in_app_update_btn_restart">Repornește</string>
     <string name="in_app_update_btn_dismiss">Închide</string>
     <string name="in_app_update_installing">Se instalează actualizarea…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Evaluează această aplicație</string>
+    <string name="in_app_rate_desc">Lasă o recenzie pe Google Play</string>
+    <string name="in_app_share_title">Distribuie unui prieten</string>
+    <string name="in_app_share_desc">Recomandă această aplicație prietenilor și familiei</string>
+    <string name="in_app_share_chooser_title">Distribuie aplicația prin</string>
+    <string name="in_app_share_message">Descoperă %1$s! Descarcă pe Google Play: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nDistribuit prin %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Distribuie unui prieten</string>
+    <string name="in_app_share_banner_desc">Ajută și alți utilizatori să descopere această aplicație pe Google Play.</string>
+    <string name="in_app_share_banner_btn_share">Distribuie</string>
+    <string name="in_app_share_banner_btn_not_now">Nu acum</string>
 </resources>

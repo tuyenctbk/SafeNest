@@ -1144,4 +1144,17 @@
     <string name="in_app_update_btn_restart">Paleisti iš naujo</string>
     <string name="in_app_update_btn_dismiss">Uždaryti</string>
     <string name="in_app_update_installing">Diegiamas naujinimas…</string>
+
+    <!-- Google Play In-App Review & Native Sharing -->
+    <string name="in_app_rate_title">Įvertinkite šią programą</string>
+    <string name="in_app_rate_desc">Palikite atsiliepimą „Google Play“</string>
+    <string name="in_app_share_title">Bendrinti su draugu</string>
+    <string name="in_app_share_desc">Rekomenduokite šią programą draugams ir šeimai</string>
+    <string name="in_app_share_chooser_title">Bendrinti programą per</string>
+    <string name="in_app_share_message">Išbandykite %1$s! Atsisiųskite iš „Google Play“: %2$s</string>
+    <string name="in_app_share_result_message">%1$s\n\nBendrinta per %2$s: %3$s</string>
+    <string name="in_app_share_banner_title">Bendrinti su draugu</string>
+    <string name="in_app_share_banner_desc">Padėkite kitiems atrasti šią programą „Google Play“.</string>
+    <string name="in_app_share_banner_btn_share">Bendrinti</string>
+    <string name="in_app_share_banner_btn_not_now">Ne dabar</string>
 </resources>
